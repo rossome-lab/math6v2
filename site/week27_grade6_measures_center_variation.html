@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 27: Measures of Center, Variation &amp; Choosing Summaries (6.SP.3, 6.SP.5a–d)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 32px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.1px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 27: Measures of Center, Variation &amp; Choosing Summaries (6.SP.3, 6.SP.5a–d)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 27, Day 1</h1>
+              <p class="page-subtitle">Measures of Center, Variation &amp; Choosing Summaries &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Center vs. Variation</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:9.4px;">
+              <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:5px; padding:5px 8px;">
+                <div style="font-weight:800; color:#1e3a5f;">Measures of Center</div>
+                <p style="margin:2px 0 0 0;">Summarize all values with <strong>one typical value</strong>: <strong>Mean</strong> (equal/fair share) and <strong>Median</strong> (middle value).</p>
+              </div>
+              <div style="background:#fef3c7; border:1px solid #fcd34d; border-radius:5px; padding:5px 8px;">
+                <div style="font-weight:800; color:#92400e;">Measures of Variation (Spread)</div>
+                <p style="margin:2px 0 0 0;">Describe <strong>how values vary</strong> with one number: <strong>Range</strong> (Max &minus; Min) and <strong>IQR</strong> (Q3 &minus; Q1).</p>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why is the mean called a "fair share"? (2) When a data set has an extreme outlier, why do we prefer the <strong>median</strong> and <strong>IQR</strong> instead of the mean and range?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Find the Mean From a Dot Plot (OST Released Style)</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.4px;">
+            <div style="display:grid; grid-template-columns: 1.05fr 1.25fr; gap:10px; align-items:center;">
+              <div>
+                <p style="margin:0 0 4px 0;">The dot plot shows <strong>8 data values</strong>: 3, 3, 3, 4, 6, 6, 7, 8.</p>
+                <p style="margin:0 0 4px 0;">Add all 8 values and divide by 8 to find the <strong>mean</strong> (fair share). Mark the mean with a triangle on the number line!</p>
+                <div class="math-line">Sum = <span class="write-line" style="min-width:34px;"></span> &nbsp;|&nbsp; Mean = <span class="write-line" style="min-width:34px;"></span></div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 245 70" style="width:236px;">
+                  <line x1="16" y1="52" x2="229" y2="52" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <!-- 3..8: x=32, 68, 104, 140, 176, 212 (36px step) -->
+                  <circle cx="32" cy="44" r="3.6" fill="#2563eb"/><circle cx="32" cy="34" r="3.6" fill="#2563eb"/><circle cx="32" cy="24" r="3.6" fill="#2563eb"/>
+                  <circle cx="68" cy="44" r="3.6" fill="#2563eb"/>
+                  <circle cx="140" cy="44" r="3.6" fill="#2563eb"/><circle cx="140" cy="34" r="3.6" fill="#2563eb"/>
+                  <circle cx="176" cy="44" r="3.6" fill="#2563eb"/>
+                  <circle cx="212" cy="44" r="3.6" fill="#2563eb"/>
+                  <text x="32" y="65" text-anchor="middle" font-size="8.2" font-weight="700">3</text>
+                  <text x="68" y="65" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+                  <text x="104" y="65" text-anchor="middle" font-size="8.2" font-weight="700">5</text>
+                  <text x="140" y="65" text-anchor="middle" font-size="8.2" font-weight="700">6</text>
+                  <text x="176" y="65" text-anchor="middle" font-size="8.2" font-weight="700">7</text>
+                  <text x="212" y="65" text-anchor="middle" font-size="8.2" font-weight="700">8</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">Choosing the Best Summary Based on Shape</span>
+          </div>
+          <div class="callout-navy" style="font-size:9.3px;">
+            <table class="std-table" style="background:#ffffff;">
+              <thead><tr><th>Distribution Shape</th><th>Best Measure of Center</th><th>Best Measure of Variation</th><th>Why?</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Symmetric (no outliers)</strong></td><td><strong>Mean</strong></td><td><strong>Range</strong> (or IQR)</td><td>Data is balanced; mean uses every value fairly.</td></tr>
+                <tr><td><strong>Skewed or has Outliers</strong></td><td><strong>Median</strong></td><td><strong>IQR (Q3 &minus; Q1)</strong></td><td>Median &amp; IQR are not pulled by extreme values.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Center &amp; Variation Checks</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.6px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Center vs. Variation (OST Released Style)</div>
+                <p style="margin:3px 0 0 0;">Leah records goals in 10 hockey games. Circle the correct choice: To summarize all data with a single center value, use [ <strong>median</strong> / <strong>IQR</strong> ]. To describe how values vary, use [ <strong>mean</strong> / <strong>range</strong> ].</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Count Observations (Scaled Key)</div>
+                <p style="margin:3px 0 0 0;">Zoe's dot plot has <strong>11 dots</strong>, and the key says <strong>1 dot = 2 classmates</strong>. How many classmates did Zoe survey?</p>
+              </div>
+              <div class="answer-row">Classmates: <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 27, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Measures of Center, Variation &amp; Attributes &middot; Foundational DOK 1</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.6px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Niko's Shadow Lengths</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Niko records shadow lengths in inches: <strong>52, 37, 22, 7, 11, 19, 31, 48</strong>. To find the change from shortest to longest, which measure should he use?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700;">
+                <div>A. Range</div><div>B. Median</div><div>C. Minimum</div><div>D. Maximum</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. What Does Mean Describe?</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Melissa asks farm visitors how many apples they picked and finds the <strong>mean</strong>. What does the mean describe?</p>
+              <div style="font-size:8.6px; line-height:1.28;">
+                <div><strong>A.</strong> Total apples picked by all visitors</div>
+                <div><strong>B.</strong> Largest number picked by one visitor</div>
+                <div><strong>C.</strong> Average number of apples picked per visitor</div>
+                <div><strong>D.</strong> Most frequent number of apples picked</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Camp Puzzle Data (6.SP.5b)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">36 campers solve a puzzle; the counselor records the time in minutes each camper takes. Which best describes the data collected?</p>
+              <div style="font-size:8.6px; line-height:1.28;">
+                <div><strong>A.</strong> A list of 36 campers' names</div>
+                <div><strong>B.</strong> A list of numbers representing minutes spent</div>
+                <div><strong>C.</strong> A single number representing average time</div>
+                <div><strong>D.</strong> Names grouped under campers' ages</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Rebekah's Survey (6.SP.5a)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Rebekah surveys <strong>6 friends</strong> on weekly reading hours. If each dot equals 1 friend, how many total dots must be on her dot plot?</p>
+            </div>
+            <div class="answer-row">Total dots: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Calculate the Mean (Gas Prices)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Gas prices for 6 days: <strong>$3.09, $3.19, $3.49, $3.49, $3.29, $3.39</strong>. Find the mean price (round to the nearest cent).</p>
+            </div>
+            <div class="scratch-area">Sum &divide; 6:</div>
+            <div class="answer-row">Mean price: $<span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Andrea's Missing Value</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Andrea's dot plot shows pet counts <strong>1, 1, 1, 2, 2, 3</strong>. She is missing one maximum value and knows the <strong>range is 5</strong>. What is the missing value?</p>
+            </div>
+            <div class="scratch-area">Max &minus; Min = 5:</div>
+            <div class="answer-row">Missing value: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Video Lesson Attribute (6.SP.5b)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Each video lesson is <strong>15 minutes</strong>. To count how many students watched <strong>at least 2 hours</strong>, the teacher should count students who watched:</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700; font-size:8.8px;">
+                <div>A. 2 or more lessons</div><div>B. 8 or more lessons</div>
+                <div>C. 15 or more lessons</div><div>D. 30 or more lessons</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Amusement Park Tickets (6.SP.5b)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Each ride ticket costs <strong>$6</strong>. To count how many visitors spent <strong>$30 or more</strong>, the manager should count visitors who bought:</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700; font-size:8.8px;">
+                <div>A. 3 or more tickets</div><div>B. 5 or more tickets</div>
+                <div>C. 6 or more tickets</div><div>D. 30 or more tickets</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 27, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+          <div class="callout-amber" style="font-size:9.6px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Confusing a <strong>measure of center</strong> (mean, median) with a <strong>measure of variation</strong> (range, IQR). (2) Forgetting to include <strong>zeros</strong> when dividing to find the mean (0 is a real observation!). (3) Ignoring a <strong>scaled dot-plot key</strong> like "1 dot = 2 students."
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.6px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Dividing by the Wrong Count</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Five students recorded pets owned: <strong>0, 0, 2, 3, 5</strong>. Sam added 2 + 3 + 5 = 10 and divided by <strong>3</strong> instead of 5. Find the true mean and explain Sam's error.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Fix &amp; explain:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Center vs. Spread Mix-Up</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Ava says the <strong>range</strong> tells her the typical test score in her class. Which measure should she use for a typical score, and what does the range actually tell her?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain clearly:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Choosing Mean With an Outlier</span><span class="item-tag">6.SP.5d</span></div>
+                <p style="margin:0;">Five kids' weekly allowances are <strong>$5, $5, $6, $8, and $51</strong>. Why is the <strong>median ($6)</strong> a better summary than the <strong>mean ($15)</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain clearly:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Scaled Dot Plot Key</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A dot plot has <strong>9 dots</strong> and a key stating <strong>1 dot = 3 books</strong>. Leo said 9 books were read. What is the true number of books?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Fix &amp; explain:</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Own Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1 FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 27, Day 2</h1>
+              <p class="page-subtitle">Measures of Center, Variation &amp; Choosing Summaries &middot; Prerequisite Bridge &amp; Guided DOK 1</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Division &amp; Ordering</span>
+          </div>
+          <div class="grid-2" style="font-size:9.6px;">
+            <div class="card">
+              <div><strong>1.</strong> Compute: <strong>(12 + 15 + 18 + 23) &divide; 4</strong> = <span class="write-line" style="min-width:36px;"></span></div>
+            </div>
+            <div class="card">
+              <div><strong>2.</strong> Find the range of <strong>{7, 14, 21, 35}</strong>: <span class="write-line" style="min-width:36px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:6px 10px;">
+            <div style="font-size:10.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — Comparing Measures Across Data Sets</div>
+            <p style="margin:0; font-size:9.7px;">
+              When new points are added to a data set (especially extreme values), watch how each measure reacts: <strong>range</strong> and <strong>mean</strong> react immediately to extreme values, while <strong>median</strong> and <strong>IQR</strong> stay steady!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Practice -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided DOK 1 Practice</span>
+            <span class="section-heading">OST-Style Items (Work Together)</span>
+          </div>
+
+          <div class="work-box" style="flex:1.15; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Effect of Extremes on Center (OST Released Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">A data set has <strong>Min = 1, Median = 3, Mean = 2, Max = 5</strong>. Two new data points are added: <strong>0</strong> (below the median) and <strong>7</strong> (above the median). Which measure will <strong>remain the same</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px; font-weight:700; color:#1e3a5f;">
+                <div>A. Mean</div><div>B. Range</div><div>C. Median</div><div>D. Maximum</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:26px;">Why does adding one point on each side of the median keep the middle position unchanged?</div>
+          </div>
+
+          <div class="work-box" style="flex:1.15; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Monday vs. Tuesday City Temperatures (OST Released Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Temperatures (&deg;C) in 7 cities: <strong>Monday:</strong> 1, 3, 6, 6, 7, 9, 10 &nbsp;|&nbsp; <strong>Tuesday:</strong> 4, 4, 7, 7, 7, 10, 10.</p>
+              <p style="margin:0 0 4px 0;">Which measure <strong>changes the most</strong> between Monday and Tuesday?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px; font-weight:700; color:#1e3a5f;">
+                <div>A. Mean</div><div>B. Mode</div><div>C. Range</div><div>D. Median</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:26px;">Mon Range = ____, Tue Range = ____; Mon Med = ____, Tue Med = ____:</div>
+          </div>
+
+          <div class="work-box" style="flex:1.05; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Black Bear Sightings Over 5 Years (OST Released Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">A park records black bear sightings for 5 years (64, 90, 105, 113, 140) and calculates the <strong>mean</strong>. What does the mean describe?</p>
+              <div style="font-size:8.9px; line-height:1.3;">
+                <div><strong>A.</strong> The average number of sightings each year over the 5-year period</div>
+                <div><strong>B.</strong> The difference between the highest and lowest yearly sightings</div>
+                <div><strong>C.</strong> The total number of sightings over the entire 5-year period</div>
+                <div><strong>D.</strong> The exact number of sightings in Year 3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 27, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.6px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Find Mean &amp; Median</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the mean and median of: <strong>8, 10, 12, 14, 16</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Mean: <span class="ost-box" style="min-width:36px;"></span> &nbsp; Median: <span class="ost-box" style="min-width:36px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Find Range &amp; IQR</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Ordered data: <strong>4, 7, 9, 12, 15, 19, 24</strong>. Find the <strong>range</strong> and <strong>IQR</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Range: <span class="ost-box" style="min-width:36px;"></span> &nbsp; IQR: <span class="ost-box" style="min-width:36px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Missing Value for a Target Mean</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Four quiz scores are <strong>80, 85, 90, and <em>x</em></strong>. If the <strong>mean is 85</strong>, what is <em>x</em>?</p>
+            </div>
+            <div class="scratch-area">Total of 4 scores = 85 &times; 4:</div>
+            <div class="answer-row"><em>x</em> = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Measure of Variation</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Which two measures describe the <strong>variation (spread)</strong> of a numerical data set?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700;">
+                <div>A. Mean &amp; median</div><div>B. Range &amp; IQR</div>
+                <div>C. Mode &amp; mean</div><div>D. Median &amp; Q2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Best Center for Skewed Data</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Home prices in a town are mostly $180k–$210k, with one mansion at $1,200k. Which pair best summarizes center and spread?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700; font-size:8.8px;">
+                <div>A. Mean &amp; Range</div><div>B. Median &amp; IQR</div>
+                <div>C. Mean &amp; Max</div><div>D. Mode &amp; Min</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Mean Less Than Median</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Which fish-length data set (in.) has a <strong>mean less than the median</strong>?</p>
+              <div style="font-size:8.6px; line-height:1.28;">
+                <div><strong>A.</strong> 6, 9, 9, 10, 10, 13 &nbsp;&nbsp; <strong>B.</strong> 6, 11, 11, 12, 12, 13, 13</div>
+                <div><strong>C.</strong> 6, 7, 8, 9, 10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>D.</strong> 6, 7, 7, 8, 8, 13</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Fair Share Interpretation</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Five friends bring <strong>3, 5, 7, 4, and 6</strong> granola bars and share them equally. How many bars does each friend get?</p>
+            </div>
+            <div class="answer-row">Each friend gets: <span class="ost-box"></span> bars</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Missing Minimum From Range</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A data set has a <strong>maximum of 42</strong> and a <strong>range of 17</strong>. What is the minimum value?</p>
+            </div>
+            <div class="answer-row">Minimum: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 27, Day 3</h1>
+              <p class="page-subtitle">Measures of Center, Variation &amp; Choosing Summaries &middot; Guided DOK 2 &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Complete Statistical Summaries in Context (6.SP.5a–d)</span>
+          </div>
+          <div class="work-box" style="font-size:9.4px; margin-bottom:7px;">
+            <div class="card-top"><span class="prob-num">1. Full Summary of a Data Set</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">Seven students timed their 1-mile run (in minutes): <strong>7, 8, 8, 9, 9, 10, 12</strong>.</p>
+            <p style="margin:3px 0 0 0;">Find the <strong>number of observations</strong>, <strong>mean</strong>, <strong>median</strong>, <strong>range</strong>, and <strong>IQR</strong>.</p>
+            <div class="scratch-area" style="min-height:30px;">Show work (Sum &divide; 7; Q1 &amp; Q3):</div>
+            <div style="font-size:9.2px; font-weight:700; color:#1e3a5f;">n = ____ &nbsp;|&nbsp; Mean = ____ &nbsp;|&nbsp; Median = ____ &nbsp;|&nbsp; Range = ____ &nbsp;|&nbsp; IQR = ____</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.4px;">
+            <div class="card-top"><span class="prob-num">2. Pond Fish Lengths (OST Released Style)</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0;">Pond A has fish lengths <strong>6, 9, 9, 10, 10, 13</strong> (symmetric). Pond B has fish lengths <strong>6, 11, 11, 12, 12, 13, 13</strong> (skewed left). Explain without calculating why Pond B's <strong>mean is less than its median</strong>.</p>
+            <div class="scratch-area" style="min-height:28px;">Explain how the low value (6) pulls the mean:</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In the Skill</span>
+          </div>
+          <div class="grid-2" style="font-size:9.3px;">
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>A.</strong> Mean of {6, 8, 10, 12}: <span class="write-line" style="min-width:36px;"></span></div>
+              <div style="margin-top:4px;"><strong>B.</strong> Median of {6, 8, 10, 12}: <span class="write-line" style="min-width:36px;"></span></div>
+            </div>
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>C.</strong> Symmetric data best center: <span class="write-line" style="min-width:56px;"></span></div>
+              <div style="margin-top:4px;"><strong>D.</strong> Skewed data best center: <span class="write-line" style="min-width:56px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 24–26) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 24–26 Mixed Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.3px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W24. Missing Vertex (6.G.3)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">Three vertices of a rectangle are <strong>(&minus;2, 3)</strong>, <strong>(4, 3)</strong>, and <strong>(4, &minus;2)</strong>. Find the fourth vertex.</p>
+              </div>
+              <div class="answer-row">Fourth vertex: (<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>)</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W25. GAISE Model (6.SP.1)</span><span class="item-tag">Short Answer</span></div>
+                <p style="margin:0;">What is Step 2 of the GAISE statistical problem-solving model?</p>
+              </div>
+              <div class="answer-row">Step 2: <span class="ost-box" style="min-width:86px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W25. Shape (6.SP.2)</span><span class="item-tag">Short Answer</span></div>
+                <p style="margin:0;">If a data set has Mean = 18 and Median = 12, is the distribution likely <strong>symmetric</strong> or <strong>skewed</strong>?</p>
+              </div>
+              <div class="answer-row">Shape: <span class="ost-box" style="min-width:66px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W26. Box Plot IQR (6.SP.4)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">A box plot has Q1 = 14, Median = 19, Q3 = 25. What is the IQR?</p>
+              </div>
+              <div class="answer-row">IQR: <span class="ost-box" style="min-width:44px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 APPLICATION & DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 27, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.3, 6.SP.5a–d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; font-size:9.6px;">
+
+          <!-- DOK 2 #1 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Reaching a Goal Mean</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+              <p style="margin:0;">Devon's first 4 math test scores are <strong>82, 88, 91, and 87</strong>. What score must Devon earn on the <strong>5th test</strong> so that his mean score across all 5 tests is exactly <strong>88</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Total needed for 5 tests = 88 &times; 5 = 440; subtract sum of first 4 tests:</div>
+            <div class="answer-row">5th test score: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- DOK 2 #2 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Comparing Two Teams</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+              <p style="margin:0;">Team A scored <strong>{18, 20, 20, 20, 22}</strong> points per game. Team B scored <strong>{8, 14, 20, 26, 32}</strong> points per game. Both teams have a mean and median of <strong>20</strong>. Which team is more <strong>consistent</strong>, and which measure proves it?</p>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Compare ranges (and IQRs):</div>
+            <div class="answer-row">More consistent team: <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+
+          <!-- DOK 3 Challenge (6.SP.3 & 6.SP.5c–d Synthesis) -->
+          <div class="callout-dok3" style="flex:2.0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="section-bar" style="margin-bottom:4px;">
+                <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+                <span class="section-heading" style="color:#7c2d12;">Outliers, Resistance &amp; Choosing Statistical Summaries</span>
+              </div>
+              <p style="margin:0 0 5px 0; font-size:9.4px;">Seven students collected donations (in dollars) for a food drive:</p>
+              <div style="text-align:center; background:#ffffff; border:1px solid #fdba74; border-radius:6px; padding:5px 10px; margin-bottom:6px; font-weight:800; color:#7c2d12; font-size:10.4px;">
+                $10, &nbsp; $12, &nbsp; $14, &nbsp; $15, &nbsp; $16, &nbsp; $18, &nbsp; $55
+              </div>
+              <p style="margin:0 0 4px 0; font-size:9.3px;"><strong>Part A:</strong> Compute all four summary measures for the 7 donations:</p>
+              <div style="font-weight:700; color:#7c2d12; font-size:9.4px; margin-bottom:6px;">
+                Mean = $<span class="write-line" style="min-width:36px;"></span> &nbsp;|&nbsp; Median = $<span class="write-line" style="min-width:36px;"></span> &nbsp;|&nbsp; Range = $<span class="write-line" style="min-width:36px;"></span> &nbsp;|&nbsp; IQR = $<span class="write-line" style="min-width:36px;"></span>
+              </div>
+              <p style="margin:0 0 4px 0; font-size:9.3px;"><strong>Part B:</strong> Suppose an <strong>8th student</strong> donates <strong>$15</strong> and a <strong>9th student</strong> donates <strong>$95</strong>. Without recalculating the mean, explain what happens to the <strong>mean</strong>, <strong>range</strong>, and <strong>median</strong>.</p>
+              <p style="margin:0 0 4px 0; font-size:9.3px;"><strong>Part C:</strong> A newspaper reporter wants to describe a <strong>typical student's donation</strong> from the original 7 students. Should the reporter use the <strong>mean and range</strong> OR the <strong>median and IQR</strong>? Justify your choice using the shape and outlier.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:2px;">
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Instructional Notes (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 27: Measures of Center, Variation &amp; Choosing Summaries (6.SP.3, 6.SP.5a–d)</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>2. Draw It:</strong> Sum = 3+3+3+4+6+6+7+8 = <strong>40</strong>; Mean = 40 &divide; 8 = <strong>5</strong> (triangle marked at 5).</li>
+            <li><strong>4. Do It:</strong> (1) Center: <strong>median</strong>; Variation: <strong>range</strong>. (2) 11 &times; 2 = <strong>22 classmates</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> A (Range) &nbsp;|&nbsp; <strong>2.</strong> C (Average number of apples picked per visitor) &nbsp;|&nbsp; <strong>3.</strong> B (List of numbers representing minutes spent) &nbsp;|&nbsp; <strong>4.</strong> <strong>6 dots</strong></li>
+            <li><strong>5.</strong> Sum = $19.94; 19.94 &divide; 6 = <strong>$3.32</strong> (accept $3.32 or $3.33) &nbsp;|&nbsp; <strong>6.</strong> 1 + 5 = <strong>6</strong></li>
+            <li><strong>7.</strong> B (8 or more lessons, since 2 hours = 120 min and 120 &divide; 15 = 8) &nbsp;|&nbsp; <strong>8.</strong> B (5 or more tickets, since $30 &divide; $6 = 5)</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> True mean = 10 &divide; 5 = <strong>2 pets</strong>. Zeros are real data points and must be included in the count of observations.</li>
+            <li><strong>2.</strong> Use <strong>mean</strong> or <strong>median</strong> for a typical score; the <strong>range</strong> only tells the total spread (Max &minus; Min).</li>
+            <li><strong>3.</strong> The outlier $51 pulls the mean ($15) far above what 4 of the 5 kids actually get; the median ($6) accurately reflects a typical allowance.</li>
+            <li><strong>4.</strong> 9 dots &times; 3 books per dot = <strong>27 books</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> (1) 68 &divide; 4 = <strong>17</strong>. (2) 35 &minus; 7 = <strong>28</strong>.</li>
+            <li><strong>Guided 1:</strong> C (<strong>Median</strong> — adding one value below 3 and one above 3 keeps 3 in the exact middle).</li>
+            <li><strong>Guided 2:</strong> C (<strong>Range</strong> changes by 3: Mon range = 9, Tue range = 6; mean, median, and mode each change by 1).</li>
+            <li><strong>Guided 3:</strong> A (The average number of sightings each year over the 5-year period).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Mean = <strong>12</strong>, Median = <strong>12</strong> &nbsp;|&nbsp; <strong>2.</strong> Range = <strong>20</strong>, Q1 = 7, Q3 = 19, IQR = <strong>12</strong> &nbsp;|&nbsp; <strong>3.</strong> 340 &minus; 255 = <strong>85</strong> &nbsp;|&nbsp; <strong>4.</strong> B (Range &amp; IQR)</li>
+            <li><strong>5.</strong> B (Median &amp; IQR) &nbsp;|&nbsp; <strong>6.</strong> B (Mean = 11.0 &lt; Median = 12) &nbsp;|&nbsp; <strong>7.</strong> 25 &divide; 5 = <strong>5 bars</strong> &nbsp;|&nbsp; <strong>8.</strong> 42 &minus; 17 = <strong>25</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27 Teacher Key</span>
+        <span>Teacher Key &middot; Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Rubric (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 27: Day 3 DOK 2, Spiral Review &amp; DOK 3 Key</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Spiral Review</h3>
+          <ul class="key-list">
+            <li><strong>Guided DOK 2 #1:</strong> <em>n</em> = <strong>7</strong>; Sum = 63, Mean = <strong>9 min</strong>; Median = <strong>9 min</strong>; Range = 12 &minus; 7 = <strong>5 min</strong>; Q1 = 8, Q3 = 10, IQR = <strong>2 min</strong>.</li>
+            <li><strong>Guided DOK 2 #2:</strong> Pond B has a low outlier (6 in.) compared to the cluster at 11–13 in., which pulls the mean downward below the median (12 in.).</li>
+            <li><strong>DOK 1 Quick Check:</strong> A. <strong>9</strong> &nbsp;|&nbsp; B. <strong>9</strong> &nbsp;|&nbsp; C. <strong>Mean</strong> &nbsp;|&nbsp; D. <strong>Median</strong>.</li>
+            <li><strong>Spiral Review:</strong> W24: <strong>(&minus;2, &minus;2)</strong>. W25 (GAISE): <strong>Collect Data</strong>. W25 (Shape): <strong>Skewed</strong>. W26 (IQR): 25 &minus; 14 = <strong>11</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 &amp; DOK 3 Strategic Thinking</h3>
+          <ul class="key-list">
+            <li><strong>DOK 2 #1:</strong> Sum of first 4 tests = 82 + 88 + 91 + 87 = 348. Total needed = 88 &times; 5 = 440. 5th test = 440 &minus; 348 = <strong>92</strong>.</li>
+            <li><strong>DOK 2 #2:</strong> <strong>Team A</strong> is much more consistent because its range is only <strong>4</strong> (22 &minus; 18) vs. Team B's range of <strong>24</strong> (32 &minus; 8).</li>
+            <li><strong>DOK 3 Part A:</strong> Sum = $140; Mean = 140 &divide; 7 = <strong>$20</strong>; Median = <strong>$15</strong>; Range = 55 &minus; 10 = <strong>$45</strong>; Q1 = $12, Q3 = $18, IQR = <strong>$6</strong>.</li>
+            <li><strong>DOK 3 Part B:</strong> Adding $15 and $95 causes the <strong>mean</strong> to increase sharply (from $20 to $27.78) and the <strong>range</strong> to jump from $45 to $85, while the <strong>median</strong> stays at <strong>$15</strong> (5th value of 9: 10, 12, 14, 15, <strong>15</strong>, 16, 18, 55, 95).</li>
+            <li><strong>DOK 3 Part C (Rubric):</strong> The reporter should use the <strong>median ($15) and IQR ($6)</strong> because the distribution is skewed right by the high outlier ($55), which inflates the mean ($20) and range ($45) above what 6 of the 7 students actually donated.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Ohio Alignment Reminder (6.SP.3, 6.SP.5a–d)</h3>
+          <ul class="key-list">
+            <li><strong>Strict Ohio Variation Scope:</strong> Ohio Grade 6 uses <strong>range and interquartile range (IQR)</strong> only (Mean Absolute Deviation / MAD is not part of Ohio's Grade 6 standards).</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 27 Teacher Key</span>
+        <span>Teacher Key &middot; Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const allPages = document.querySelectorAll('.page');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateVisibility() {
+        const showKey = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !showKey));
+        allPages.forEach(p => p.classList.remove('last-visible'));
+        const visiblePages = Array.from(allPages).filter(p => !p.classList.contains('hidden-key'));
+        if (visiblePages.length > 0) visiblePages[visiblePages.length - 1].classList.add('last-visible');
+        badge.textContent = showKey ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

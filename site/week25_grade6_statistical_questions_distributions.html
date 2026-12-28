@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 25: Statistical Questions, Data Collection &amp; Distributions (6.SP.1, 6.SP.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 34px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.1px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 25: Statistical Questions, Data Collection &amp; Distributions (6.SP.1, 6.SP.2)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 25, Day 1</h1>
+              <p class="page-subtitle">Statistical Questions, Data Collection &amp; Distributions &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Fixed Answer vs. Variability</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:5px; font-size:9.5px;">
+            <div class="card" style="background:#f8fafc;">
+              <div style="font-weight:800; color:#1e3a5f; margin-bottom:2px;">Question A</div>
+              <p style="margin:0;">"How old am I today?"</p>
+            </div>
+            <div class="card" style="background:#eff6ff; border-color:#1e3a5f;">
+              <div style="font-weight:800; color:#1e3a5f; margin-bottom:2px;">Question B</div>
+              <p style="margin:0;">"How old are the students in my school?"</p>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why does Question B produce a <strong>distribution</strong> of different answers while Question A has only one fixed answer? (2) What are the four steps of the <strong>GAISE Statistical Problem-Solving Model</strong>?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Describe Distribution Shapes (Symmetric, Skewed, Clusters, Gaps, Outliers)</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.4px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:center;">
+              <div>
+                <div style="font-weight:800; color:#1e3a5f; text-align:center; margin-bottom:3px;">Dot Plot A (Quiz Scores)</div>
+                <svg viewBox="0 0 210 72" style="width:100%;">
+                  <line x1="16" y1="54" x2="194" y2="54" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <!-- Ticks 5,6,7,8,9: x=35,70,105,140,175 -->
+                  <circle cx="35" cy="46" r="3.6" fill="#2563eb"/>
+                  <circle cx="70" cy="46" r="3.6" fill="#2563eb"/><circle cx="70" cy="36" r="3.6" fill="#2563eb"/>
+                  <circle cx="105" cy="46" r="3.6" fill="#2563eb"/><circle cx="105" cy="36" r="3.6" fill="#2563eb"/><circle cx="105" cy="26" r="3.6" fill="#2563eb"/><circle cx="105" cy="16" r="3.6" fill="#2563eb"/>
+                  <circle cx="140" cy="46" r="3.6" fill="#2563eb"/><circle cx="140" cy="36" r="3.6" fill="#2563eb"/>
+                  <circle cx="175" cy="46" r="3.6" fill="#2563eb"/>
+                  <text x="35" y="67" text-anchor="middle" font-size="8.2" font-weight="700">5</text>
+                  <text x="70" y="67" text-anchor="middle" font-size="8.2" font-weight="700">6</text>
+                  <text x="105" y="67" text-anchor="middle" font-size="8.2" font-weight="700">7</text>
+                  <text x="140" y="67" text-anchor="middle" font-size="8.2" font-weight="700">8</text>
+                  <text x="175" y="67" text-anchor="middle" font-size="8.2" font-weight="700">9</text>
+                </svg>
+                <div style="text-align:center; font-weight:700; color:#1e3a5f; margin-top:2px;">Shape: [ Symmetric / Skewed ] &nbsp;|&nbsp; Peak: <span class="write-line" style="min-width:24px;"></span></div>
+              </div>
+              <div>
+                <div style="font-weight:800; color:#1e3a5f; text-align:center; margin-bottom:3px;">Dot Plot B (Daily Emails — OST Style)</div>
+                <svg viewBox="0 0 210 72" style="width:100%;">
+                  <line x1="12" y1="54" x2="198" y2="54" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <!-- 15..24 (10 ticks: x=20 to 190 step 18.8) -->
+                  <circle cx="20" cy="46" r="3.5" fill="#dc2626"/>
+                  <circle cx="39" cy="46" r="3.5" fill="#dc2626"/>
+                  <circle cx="77" cy="46" r="3.5" fill="#dc2626"/>
+                  <circle cx="96" cy="46" r="3.5" fill="#dc2626"/>
+                  <circle cx="152" cy="46" r="3.5" fill="#dc2626"/><circle cx="152" cy="36" r="3.5" fill="#dc2626"/><circle cx="152" cy="26" r="3.5" fill="#dc2626"/><circle cx="152" cy="16" r="3.5" fill="#dc2626"/>
+                  <circle cx="171" cy="46" r="3.5" fill="#dc2626"/><circle cx="171" cy="36" r="3.5" fill="#dc2626"/>
+                  <text x="20" y="67" text-anchor="middle" font-size="7.8" font-weight="700">15</text>
+                  <text x="58" y="67" text-anchor="middle" font-size="7.8" font-weight="700">17</text>
+                  <text x="96" y="67" text-anchor="middle" font-size="7.8" font-weight="700">19</text>
+                  <text x="133" y="67" text-anchor="middle" font-size="7.8" font-weight="700">21</text>
+                  <text x="171" y="67" text-anchor="middle" font-size="7.8" font-weight="700">23</text>
+                </svg>
+                <div style="text-align:center; font-weight:700; color:#1e3a5f; margin-top:2px;">Shape: [ Symmetric / Skewed ] &nbsp;|&nbsp; Cluster: <span class="write-line" style="min-width:34px;"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">The GAISE Model &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.3px; justify-content:center; gap:5px;">
+              <div style="font-weight:800; color:#1e3a5f; text-transform:uppercase; font-size:9.6px;">4 Steps of the GAISE Model (In Order)</div>
+              <div><strong>1. Formulate Questions</strong> (ask a statistical question)</div>
+              <div><strong>2. Collect Data</strong> (design a survey or experiment)</div>
+              <div><strong>3. Analyze Data</strong> (graphs, center, spread, shape)</div>
+              <div><strong>4. Interpret Results</strong> (draw conclusions in context)</div>
+            </div>
+            <div class="callout-navy" style="font-size:9.1px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.6px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Statistical Question:</strong> Anticipates <strong>variability</strong> (different answers across a group) and is answered by collecting data.</p>
+              <p style="margin:0;"><strong>Distribution:</strong> Shows all data values and how often they occur, described by <strong>center</strong>, <strong>spread</strong>, and <strong>overall shape</strong>.</p>
+              <p style="margin:0;"><strong>Symmetric vs. Skewed:</strong> Symmetric looks balanced like a mirror; skewed has a longer tail stretching to one side.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Statistical Question Checks</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.7px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Statistical or Not?</div>
+                <p style="margin:3px 0 0 0;">"How many states are in the United States?" Explain why this is or is not a statistical question.</p>
+              </div>
+              <div class="answer-row">Circle: &nbsp; Statistical &nbsp;/&nbsp; Not Statistical</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Rewrite as a Statistical Question</div>
+                <p style="margin:3px 0 0 0;">Rewrite "How many pets do I have?" so that it becomes a statistical question for your class:</p>
+              </div>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 25, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Statistical Questions, GAISE Steps &amp; Distributions &middot; Foundational DOK 1</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.6px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Shawn's Soccer Survey</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Shawn wants to ask his soccer team a statistical question. Which question should he ask?</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div><strong>A.</strong> What time does today's game start?</div>
+                <div><strong>B.</strong> What is the location of our next game?</div>
+                <div><strong>C.</strong> How many games did we play last season?</div>
+                <div><strong>D.</strong> How many goals did we score in each game last season?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Ethan's Seventh-Grade Survey</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Ethan asks his class four questions. Which question is a <strong>statistical question</strong>?</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div><strong>A.</strong> What is your favorite subject this year?</div>
+                <div><strong>B.</strong> Who is the principal of Harmon Middle School?</div>
+                <div><strong>C.</strong> How many subjects are there in seventh grade?</div>
+                <div><strong>D.</strong> How many students enrolled at the start of the year?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Examples of Statistical Questions</span><span class="item-tag">Select 2</span></div>
+              <p style="margin:0 0 3px 0;">Select the <strong>two</strong> statistical questions Gary could ask his classmates.</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div>&#9744; <strong>A.</strong> How old is your school?</div>
+                <div>&#9744; <strong>B.</strong> How many pets do you have?</div>
+                <div>&#9744; <strong>C.</strong> What is your favorite flavor of ice cream?</div>
+                <div>&#9744; <strong>D.</strong> In what year was the Declaration of Independence signed?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Order the GAISE Steps</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Which shows the four steps of the GAISE model in the <strong>correct order</strong>?</p>
+              <div style="font-size:8.6px; line-height:1.28;">
+                <div><strong>A.</strong> Collect, Formulate, Analyze, Interpret</div>
+                <div><strong>B.</strong> Formulate, Collect, Analyze, Interpret</div>
+                <div><strong>C.</strong> Formulate, Analyze, Collect, Interpret</div>
+                <div><strong>D.</strong> Interpret, Collect, Formulate, Analyze</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Numerical vs. Categorical Data</span><span class="item-tag">Classify</span></div>
+              <p style="margin:0 0 4px 0;">Label each survey response as <strong>Numerical (N)</strong> or <strong>Categorical (C)</strong>:</p>
+              <div style="font-size:9px; display:flex; flex-direction:column; gap:3px;">
+                <div>a) Minutes spent reading each night: <span class="write-line" style="min-width:28px;"></span></div>
+                <div>b) Favorite lunch item at school: <span class="write-line" style="min-width:28px;"></span></div>
+                <div>c) Height of each player in inches: <span class="write-line" style="min-width:28px;"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Identify Clusters, Gaps &amp; Outliers</span><span class="item-tag">Short Answer</span></div>
+              <p style="margin:0;">A dot plot of shoe sizes has dots at <strong>6, 6, 7, 7, 7, 8, 8, and 14</strong>.</p>
+              <div style="margin-top:4px; font-weight:700; color:#1e3a5f;">Outlier: <span class="write-line" style="min-width:34px;"></span> &nbsp;|&nbsp; Cluster: <span class="write-line" style="min-width:44px;"></span></div>
+              <div style="margin-top:4px; font-weight:700; color:#1e3a5f;">Gap is between <span class="write-line" style="min-width:22px;"></span> and <span class="write-line" style="min-width:22px;"></span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Three Features of a Distribution</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">A numerical data distribution is described by which three features?</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div><strong>A.</strong> Perimeter, area, and volume</div>
+                <div><strong>B.</strong> Center, spread, and overall shape</div>
+                <div><strong>C.</strong> Minimum, sum, and product</div>
+                <div><strong>D.</strong> Title, color, and font size</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Which GAISE Step?</span><span class="item-tag">Short Answer</span></div>
+              <p style="margin:0;">Maya creates a dot plot and calculates the median of her class's homework times. Which step of the GAISE model is Maya performing?</p>
+            </div>
+            <div class="answer-row">GAISE Step: <span class="ost-box" style="min-width:96px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 25, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+          <div class="callout-amber" style="font-size:9.6px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Thinking any question with a <strong>number answer</strong> is statistical (e.g., "How many days are in March?" has one fixed answer: 31, so it is NOT statistical!). (2) Confusing <strong>collecting data from the wrong group</strong> with a fair survey. (3) Assuming the <strong>mean and median are always equal</strong> (that is only true for symmetric distributions!).
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.6px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Number Answer Does Not Mean Statistical</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Owen says "How many students are enrolled in 6th grade?" is a statistical question because the answer is a big number. Explain why Owen is incorrect.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain &amp; fix:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Matching the Survey Group</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Tia wants to know the most popular school lunch at her middle school, so she surveys only 10 students from the basketball team. Why might her data be biased?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain how to improve her plan:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Skewed Distribution &amp; Mean</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A data set has values <strong>2, 3, 3, 4, 28</strong>. Which value is an <strong>outlier</strong>, and does it pull the mean <strong>higher</strong> or <strong>lower</strong> than the median?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Generalizing Limitations</span><span class="item-tag">GAISE Level A</span></div>
+                <p style="margin:0;">Your 6th-grade math class finds that the median sleep time is 8 hours. Why should you be careful claiming ALL students in the entire city sleep 8 hours?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain:</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Own Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1 FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 25, Day 2</h1>
+              <p class="page-subtitle">Data Collection &amp; Describing Distributions &middot; Prerequisite Bridge &amp; Guided DOK 1</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Ordering Numbers &amp; Finding Averages</span>
+          </div>
+          <div class="grid-2" style="font-size:9.6px;">
+            <div class="card">
+              <div><strong>1.</strong> Order from least to greatest: <strong>9, 5, 7, 6, 8</strong></div>
+              <div style="margin-top:4px;">Order: <span class="write-line" style="min-width:130px;"></span></div>
+            </div>
+            <div class="card">
+              <div><strong>2.</strong> Add <strong>4 + 6 + 8 + 10</strong> and divide by <strong>4</strong>:</div>
+              <div style="margin-top:4px;">Equal share (mean): <span class="write-line" style="min-width:48px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:6px 10px;">
+            <div style="font-size:10.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — Reading Distributions Like a Story</div>
+            <p style="margin:0; font-size:9.7px;">
+              When you put data in order, the <strong>middle value (median)</strong> splits the data into two equal halves (50% below, 50% above). Comparing the <strong>mean</strong> to the <strong>median</strong> tells you whether a distribution is balanced (symmetric) or pulled by a long tail (skewed)!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Practice -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided DOK 1 Practice</span>
+            <span class="section-heading">OST-Style Items (Work Together)</span>
+          </div>
+
+          <div class="work-box" style="flex:1.15; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Michael's Apple Preference Survey (OST Released Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Michael wants to determine the most popular type of apple at his grocery store. Which data-collection method will offer Michael the <strong>most accurate results</strong>?</p>
+              <div style="font-size:9px; line-height:1.34;">
+                <div><strong>A.</strong> Counting the number of people who buy apples on one given day</div>
+                <div><strong>B.</strong> Counting each type of apple on display when the store opens</div>
+                <div><strong>C.</strong> Conducting a survey about favorite apples with 200 people in his grocery store</div>
+                <div><strong>D.</strong> Conducting a survey about favorite apples with 200 people in his neighborhood</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-box" style="flex:1.15; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Jade's Daily Emails (OST Released Style)</span><span class="item-tag">Inline Choice</span></div>
+              <p style="margin:0 0 4px 0;">For 10 days, Jade received these numbers of emails: <strong>15, 16, 18, 19, 22, 22, 22, 22, 23, 23</strong> (shown in Dot Plot B on Page 1).</p>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Compute Mean = (Sum &divide; 10) and Median (average of 5th and 6th values):</div>
+            <div style="font-size:9.4px; font-weight:700; color:#1e3a5f;">
+              The distribution is [ symmetrical / skewed ], and the mean is [ equal to / less than / greater than ] the median.
+            </div>
+          </div>
+
+          <div class="work-box" style="flex:1.05; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Farrah's Student Name Lengths (OST Released Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Farrah records the number of letters in 10 classmates' names: <strong>9, 5, 7, 6, 6, 9, 5, 5, 8, 8</strong>. What does the <strong>median</strong> tell Farrah about her data?</p>
+              <div style="font-size:9px; line-height:1.32;">
+                <div><strong>A.</strong> The distribution is perfectly symmetrical. &nbsp;&nbsp; <strong>B.</strong> A typical name has more than 9 letters.</div>
+                <div><strong>C.</strong> Half of the names have fewer than 7 letters. &nbsp;&nbsp; <strong>D.</strong> The data has a variation of 4 letters.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 25, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.6px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Statistical Question Check</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Which question is a <strong>statistical question</strong>?</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div><strong>A.</strong> How tall is the Eiffel Tower?</div>
+                <div><strong>B.</strong> How many inches are in 1 foot?</div>
+                <div><strong>C.</strong> How tall are the trees in Oak Park?</div>
+                <div><strong>D.</strong> What year was Oak Park opened?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Best Data Collection Plan</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">A library wants to know which book genre middle schoolers check out most. Which method is best?</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div><strong>A.</strong> Ask 5 librarians their favorite genre.</div>
+                <div><strong>B.</strong> Track the genres of 300 books checked out by middle schoolers.</div>
+                <div><strong>C.</strong> Count total shelves in the library.</div>
+                <div><strong>D.</strong> Ask 10 adults leaving the library.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Uniform Distribution</span><span class="item-tag">Short Answer</span></div>
+              <p style="margin:0;">A dot plot shows 3 dots at each number from 1 to 6 (every value occurs equally often). Is this shape <strong>uniform</strong>, <strong>skewed</strong>, or <strong>bimodal</strong>?</p>
+            </div>
+            <div class="answer-row">Shape: <span class="ost-box" style="min-width:74px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Identify the Peak &amp; Range</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Quiz scores: <strong>4, 5, 6, 6, 6, 7, 8, 9</strong>. Find the <strong>peak (mode)</strong> and the <strong>range</strong> (max &minus; min).</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Peak: <span class="ost-box" style="min-width:34px;"></span> &nbsp; Range: <span class="ost-box" style="min-width:34px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. GAISE Step Match</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">After analyzing class test scores, Mr. Ortiz concludes that most students mastered fractions. Which GAISE step is this?</p>
+              <div style="font-size:8.7px; line-height:1.28;">
+                <div><strong>A.</strong> Formulate Questions &nbsp;&nbsp; <strong>B.</strong> Collect Data</div>
+                <div><strong>C.</strong> Analyze Data &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>D.</strong> Interpret Results</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Skewed Right vs. Left</span><span class="item-tag">Inline Choice</span></div>
+              <p style="margin:0;">Most students scored 1, 2, or 3 points, while one student scored 15 points. The tail stretches to the right, so the mean is [ greater than / less than ] the median.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Write a Statistical Question</span><span class="item-tag">Short Answer</span></div>
+              <p style="margin:0;">Write a <strong>numerical</strong> statistical question you could ask the students in your math class:</p>
+            </div>
+            <span class="full-write-line"></span>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Median Meaning</span><span class="item-tag">Short Answer</span></div>
+              <p style="margin:0;">The median number of books read by 20 students over the summer is <strong>5 books</strong>. About how many students read 5 books or fewer?</p>
+            </div>
+            <div class="answer-row">Students: <span class="ost-box" style="min-width:44px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 25, Day 3</h1>
+              <p class="page-subtitle">Statistical Questions &amp; Distributions &middot; Guided DOK 2 &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Designing Studies &amp; Analyzing Distribution Shapes</span>
+          </div>
+          <div class="work-box" style="font-size:9.4px; margin-bottom:7px;">
+            <div class="card-top"><span class="prob-num">1. Designing a GAISE Investigation</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A school club wants to know how many minutes 6th graders spend on homework each night.</p>
+            <p style="margin:3px 0 0 0;"><strong>Part A (Step 1):</strong> Write the statistical question. &nbsp;&nbsp; <strong>Part B (Step 2):</strong> Describe a fair way to collect the data.</p>
+            <div class="scratch-area" style="min-height:36px;">Part A: ________________________________________________<br>Part B: ________________________________________________</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.4px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Two Distributions</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0;">Class A's test scores are tightly clustered from <strong>78 to 86</strong> (symmetric around 82). Class B's test scores range from <strong>50 to 100</strong> (centered around 82). Both classes have the same center (82). How do their <strong>spreads</strong> differ?</p>
+            <div class="scratch-area" style="min-height:30px;">Compare their variability (spread):</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In the Skill</span>
+          </div>
+          <div class="grid-2" style="font-size:9.3px;">
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>A.</strong> Step 1 of GAISE: <span class="write-line" style="min-width:95px;"></span></div>
+              <div style="margin-top:4px;"><strong>B.</strong> Step 4 of GAISE: <span class="write-line" style="min-width:95px;"></span></div>
+            </div>
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>C.</strong> Symmetric shape: Mean is [ = / &lt; / &gt; ] Median</div>
+              <div style="margin-top:4px;"><strong>D.</strong> Outlier in {5, 6, 6, 7, 25}: <span class="write-line" style="min-width:34px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 22–24) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 22–24 Mixed Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.3px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W22. Opposite &amp; Context (6.NS.5)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">A diver ascends from <strong>&minus;18 feet</strong> back to sea level (<strong>0 feet</strong>). How many feet did the diver ascend?</p>
+              </div>
+              <div class="answer-row">Ascended: <span class="ost-box" style="min-width:44px;"></span> feet</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W23. Ordering Negatives (6.NS.7)</span><span class="item-tag">Order</span></div>
+                <p style="margin:0;">Order from <strong>least to greatest</strong>:</p>
+                <div class="math-line">&minus;4.5, &nbsp; |&minus;3|, &nbsp; &minus;2.1, &nbsp; 0</div>
+              </div>
+              <div class="answer-row">Order: <span class="write-line" style="min-width:125px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W24. Coordinate Distance (6.NS.8)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">Find the distance between <strong>(&minus;6, 3)</strong> and <strong>(8, 3)</strong>.</p>
+              </div>
+              <div class="answer-row">Distance: <span class="ost-box" style="min-width:44px;"></span> units</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W24. Rectangle Perimeter (6.G.3)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">A rectangle has vertices <strong>(&minus;1, 4)</strong>, <strong>(4, 4)</strong>, <strong>(4, 1)</strong>, and <strong>(&minus;1, 1)</strong>. Find its perimeter.</p>
+              </div>
+              <div class="answer-row">Perimeter: <span class="ost-box" style="min-width:44px;"></span> units</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 APPLICATION & DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 25, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.SP.1, 6.SP.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; font-size:9.6px;">
+
+          <!-- DOK 2 #1 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Evaluating Survey Questions</span><span class="item-tag">DOK 2 &middot; Select All</span></div>
+              <p style="margin:0 0 4px 0;">Select <strong>all</strong> questions that are statistical questions yielding <strong>numerical data</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:9.1px;">
+                <div>&#9744; <strong>A.</strong> How many hours did each 6th grader sleep last night?</div>
+                <div>&#9744; <strong>B.</strong> What is each student's favorite color?</div>
+                <div>&#9744; <strong>C.</strong> How many pages are in each library book on this shelf?</div>
+                <div>&#9744; <strong>D.</strong> How many minutes are in one hour?</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOK 2 #2 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Describing a Distribution Completely</span><span class="item-tag">DOK 2 &middot; Short Answer</span></div>
+              <p style="margin:0;">Daily high temperatures (&deg;F) for 7 days were: <strong>58, 60, 61, 62, 62, 63, 76</strong>. Describe the distribution's <strong>center (median)</strong>, <strong>spread (range)</strong>, and <strong>shape (skewed or symmetric, plus any outlier)</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:34px;">Median = ____ &nbsp; Range = ____ &nbsp; Shape &amp; Outlier:</div>
+          </div>
+
+          <!-- DOK 3 Challenge (OST Released Style: dok3_released.pdf p. 2 Shape of a Data Set) -->
+          <div class="callout-dok3" style="flex:1.95; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="section-bar" style="margin-bottom:4px;">
+                <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+                <span class="section-heading" style="color:#7c2d12;">Shape of a Data Set &amp; Mean–Median Relationship (OST Released Style)</span>
+              </div>
+              <p style="margin:0 0 5px 0; font-size:9.5px;">Nine students recorded the number of hours they volunteered in one week:</p>
+              <div style="text-align:center; background:#ffffff; border:1px solid #fdba74; border-radius:6px; padding:5px 10px; margin-bottom:6px; font-weight:800; color:#7c2d12; font-size:10.5px;">
+                1, &nbsp; 4, &nbsp; 5, &nbsp; 6, &nbsp; 6, &nbsp; 6, &nbsp; 16, &nbsp; 19, &nbsp; 20
+              </div>
+              <p style="margin:0 0 4px 0; font-size:9.4px;"><strong>Part A:</strong> Calculate the <strong>mean</strong> (round to the nearest hundredth) and the <strong>median</strong> of the volunteer hours.</p>
+              <div class="answer-row" style="justify-content:flex-start; margin-bottom:6px;">
+                Mean &approx; <span class="ost-box" style="min-width:54px;"></span> hours &nbsp;&nbsp;&nbsp; Median = <span class="ost-box" style="min-width:44px;"></span> hours
+              </div>
+              <p style="margin:0 0 5px 0; font-size:9.4px;"><strong>Part B:</strong> Circle the correct choices to complete the conclusion:</p>
+              <div style="font-weight:700; color:#7c2d12; font-size:9.5px; margin-bottom:6px;">
+                Since the mean is [ equal to / greater than / less than ] the median, the data set is [ symmetric / skewed ].
+              </div>
+              <p style="margin:0 0 4px 0; font-size:9.4px;"><strong>Part C:</strong> Explain <strong>why</strong> the high values (16, 19, 20) affect the mean much more than they affect the median. Then create a <strong>new 5-number data set</strong> that is <strong>symmetric</strong> (mean = median = 6).</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:2px;">
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <div style="font-weight:700; color:#7c2d12; font-size:9.4px;">My symmetric 5-number data set (mean = median = 6): <span class="write-line" style="min-width:170px;"></span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Instructional Notes (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 25: Statistical Questions, Data Collection &amp; Distributions (6.SP.1, 6.SP.2)</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Question A has one fixed answer; Question B anticipates variability across students in the school, forming a distribution.</li>
+            <li><strong>2. Draw It:</strong> Dot Plot A: <strong>Symmetric</strong>, peak at <strong>7</strong>. Dot Plot B: <strong>Skewed</strong> (left), cluster at <strong>22–23</strong>.</li>
+            <li><strong>4. Do It:</strong> (1) <strong>Not Statistical</strong> (one fixed answer: 50). (2) Sample: "How many pets does each student in our class have?"</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> D (How many goals did we score in each game last season?)</li>
+            <li><strong>2.</strong> A (What is your favorite subject this year?)</li>
+            <li><strong>3.</strong> Select 2: <strong>B, C</strong></li>
+            <li><strong>4.</strong> B (Formulate, Collect, Analyze, Interpret)</li>
+            <li><strong>5.</strong> a) <strong>N</strong> &nbsp;|&nbsp; b) <strong>C</strong> &nbsp;|&nbsp; c) <strong>N</strong></li>
+            <li><strong>6.</strong> Outlier: <strong>14</strong>; Cluster: <strong>6–8</strong>; Gap: between <strong>8 and 14</strong> (9–13).</li>
+            <li><strong>7.</strong> B (Center, spread, and overall shape) &nbsp;|&nbsp; <strong>8.</strong> <strong>Analyze Data</strong> (Step 3).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Even though the answer is a number, there is only one fixed enrollment count (no variability across responses).</li>
+            <li><strong>2.</strong> Basketball players may not represent the lunch preferences of the whole school; survey a larger, diverse group of students across all grades.</li>
+            <li><strong>3.</strong> Outlier is <strong>28</strong>; it pulls the mean (<strong>8</strong>) much <strong>higher</strong> than the median (<strong>3</strong>).</li>
+            <li><strong>4.</strong> One classroom is a small, specific group and may not reflect sleep habits of different ages or schools across the whole city.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> (1) <strong>5, 6, 7, 8, 9</strong>. (2) 28 &divide; 4 = <strong>7</strong>.</li>
+            <li><strong>Guided 1:</strong> C (Conducting a survey about favorite apples with 200 people in his grocery store).</li>
+            <li><strong>Guided 2:</strong> Mean = 202 &divide; 10 = 20.2; Median = 22. Distribution is <strong>skewed</strong>; mean is <strong>less than</strong> the median.</li>
+            <li><strong>Guided 3:</strong> C (Ordered: 5,5,5,6,6,7,8,8,9,9; median = 6.5, so half of the names have fewer than 7 letters).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> C &nbsp;|&nbsp; <strong>2.</strong> B &nbsp;|&nbsp; <strong>3.</strong> <strong>Uniform</strong> &nbsp;|&nbsp; <strong>4.</strong> Peak = <strong>6</strong>, Range = <strong>5</strong></li>
+            <li><strong>5.</strong> D (Interpret Results) &nbsp;|&nbsp; <strong>6.</strong> <strong>greater than</strong> &nbsp;|&nbsp; <strong>7.</strong> Any numerical question with variability &nbsp;|&nbsp; <strong>8.</strong> <strong>10</strong> students.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25 Teacher Key</span>
+        <span>Teacher Key &middot; Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Rubric (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 25: Day 3 DOK 2, Spiral Review &amp; DOK 3 Key</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Spiral Review</h3>
+          <ul class="key-list">
+            <li><strong>Guided DOK 2 #1:</strong> Part A: "How many minutes did each 6th grader spend on homework last night?" Part B: Survey a large, representative group of 6th graders across different classes.</li>
+            <li><strong>Guided DOK 2 #2:</strong> Class A has a much smaller spread (range = 8, tightly clustered around 82), while Class B has a much larger spread (range = 50, scores vary widely).</li>
+            <li><strong>DOK 1 Quick Check:</strong> A. <strong>Formulate Questions</strong> &nbsp;|&nbsp; B. <strong>Interpret Results</strong> &nbsp;|&nbsp; C. <strong>=</strong> &nbsp;|&nbsp; D. <strong>25</strong>.</li>
+            <li><strong>Spiral Review:</strong> W22: <strong>18 feet</strong>. W23: <strong>&minus;4.5, &minus;2.1, 0, |&minus;3|</strong>. W24 (distance): <strong>14 units</strong>. W24 (perimeter): L=5, W=3, P = <strong>16 units</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 &amp; DOK 3 Strategic Thinking</h3>
+          <ul class="key-list">
+            <li><strong>DOK 2 #1 (Select All):</strong> <strong>A, C</strong> (B is categorical; D has a fixed answer of 60).</li>
+            <li><strong>DOK 2 #2:</strong> Median = <strong>62&deg;F</strong>, Range = 76 &minus; 58 = <strong>18&deg;F</strong>, Shape = <strong>skewed right</strong> with an outlier at <strong>76&deg;F</strong>.</li>
+            <li><strong>DOK 3 Part A:</strong> Sum = 1 + 4 + 5 + 6 + 6 + 6 + 16 + 19 + 20 = 83. Mean = 83 &divide; 9 &approx; <strong>9.22 hours</strong>; Median (5th of 9 values) = <strong>6 hours</strong>.</li>
+            <li><strong>DOK 3 Part B:</strong> Mean is <strong>greater than</strong> the median, so the data set is <strong>skewed</strong>.</li>
+            <li><strong>DOK 3 Part C (Rubric):</strong> The mean uses the sum of every value, so very large numbers (16, 19, 20) pull the average up sharply; the median depends only on the middle position (5th value). Sample symmetric 5-number data sets with mean = median = 6: <strong>{4, 5, 6, 7, 8}</strong> or <strong>{2, 4, 6, 8, 10}</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Ohio Model Curriculum Notes (6.SP.1, 6.SP.2)</h3>
+          <ul class="key-list">
+            <li><strong>GAISE Model (Level A):</strong> Ohio tests both recognizing statistical questions and knowing the 4 GAISE steps in order.</li>
+            <li><strong>Measures of Variation:</strong> Ohio Grade 6 uses <strong>range and IQR</strong> (do not introduce MAD).</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 25 Teacher Key</span>
+        <span>Teacher Key &middot; Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const allPages = document.querySelectorAll('.page');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateVisibility() {
+        const showKey = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !showKey));
+        allPages.forEach(p => p.classList.remove('last-visible'));
+        const visiblePages = Array.from(allPages).filter(p => !p.classList.contains('hidden-key'));
+        if (visiblePages.length > 0) visiblePages[visiblePages.length - 1].classList.add('last-visible');
+        badge.textContent = showKey ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

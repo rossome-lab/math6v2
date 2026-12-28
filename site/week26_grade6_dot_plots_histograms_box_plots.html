@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 26: Dot Plots, Histograms &amp; Box Plots (6.SP.4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 32px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.1px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 26: Dot Plots, Histograms &amp; Box Plots (6.SP.4)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 26, Day 1</h1>
+              <p class="page-subtitle">Dot Plots, Histograms &amp; Box Plots &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.SP.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Reading a Box Plot (5-Number Summary)</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 0.95fr 1.45fr; gap:10px; align-items:center;">
+              <div style="font-size:9.4px;">
+                <p style="margin:0 0 4px 0;">A <strong>box plot</strong> splits a data set into <strong>4 equal quarters (25% each)</strong> using 5 key numbers.</p>
+                <p style="margin:0;">Even if one whisker looks longer than the box, each section still holds <strong>25% of the data</strong>!</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 300 76" style="width:292px;">
+                  <!-- Number line 0..10: x=25..275 (25px per 1) -->
+                  <line x1="18" y1="54" x2="282" y2="54" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="50" y1="49" x2="50" y2="59" stroke="#64748b" stroke-width="1.1"/>
+                  <line x1="100" y1="49" x2="100" y2="59" stroke="#64748b" stroke-width="1.1"/>
+                  <line x1="150" y1="49" x2="150" y2="59" stroke="#64748b" stroke-width="1.1"/>
+                  <line x1="200" y1="49" x2="200" y2="59" stroke="#64748b" stroke-width="1.1"/>
+                  <line x1="250" y1="49" x2="250" y2="59" stroke="#64748b" stroke-width="1.1"/>
+                  <!-- Box plot: Min=2(75), Q1=4(125), Med=5(150), Q3=7(200), Max=9(250) -->
+                  <line x1="75" y1="30" x2="125" y2="30" stroke="#1e3a5f" stroke-width="2"/>
+                  <line x1="200" y1="30" x2="250" y2="30" stroke="#1e3a5f" stroke-width="2"/>
+                  <line x1="75" y1="22" x2="75" y2="38" stroke="#1e3a5f" stroke-width="2"/>
+                  <line x1="250" y1="22" x2="250" y2="38" stroke="#1e3a5f" stroke-width="2"/>
+                  <rect x="125" y="19" width="75" height="22" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2"/>
+                  <line x1="150" y1="19" x2="150" y2="41" stroke="#dc2626" stroke-width="2.4"/>
+                  <!-- Labels -->
+                  <text x="75" y="13" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a5f">Min</text>
+                  <text x="125" y="13" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a5f">Q1</text>
+                  <text x="150" y="13" text-anchor="middle" font-size="7.6" font-weight="800" fill="#dc2626">Med</text>
+                  <text x="200" y="13" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a5f">Q3</text>
+                  <text x="250" y="13" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a5f">Max</text>
+                  <text x="50" y="70" text-anchor="middle" font-size="8" font-weight="700">1</text>
+                  <text x="100" y="70" text-anchor="middle" font-size="8" font-weight="700">3</text>
+                  <text x="150" y="70" text-anchor="middle" font-size="8" font-weight="700">5</text>
+                  <text x="200" y="70" text-anchor="middle" font-size="8" font-weight="700">7</text>
+                  <text x="250" y="70" text-anchor="middle" font-size="8" font-weight="700">9</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) What percent of the data lies inside the box (from Q1 to Q3)? (2) Can you see individual data values in a box plot or histogram the way you can in a dot plot?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Build a Box Plot From a 9-Value Data Set</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.4px;">
+            <p style="margin:0 0 4px 0;">Ordered data (hours of practice): <strong>2, 3, 4, 5, 6, 8, 9, 10, 11</strong>. Find the 5-number summary and draw the box plot above the number line.</p>
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#1e3a5f; margin-bottom:5px; font-size:9.2px;">
+              <span>Min: <span class="write-line" style="min-width:26px;"></span></span>
+              <span>Q1: <span class="write-line" style="min-width:26px;"></span></span>
+              <span>Median: <span class="write-line" style="min-width:26px;"></span></span>
+              <span>Q3: <span class="write-line" style="min-width:26px;"></span></span>
+              <span>Max: <span class="write-line" style="min-width:26px;"></span></span>
+              <span>IQR (Q3 &minus; Q1): <span class="write-line" style="min-width:26px;"></span></span>
+            </div>
+            <div style="display:flex; justify-content:center;">
+              <svg viewBox="0 0 460 58" style="width:445px;">
+                <line x1="20" y1="40" x2="440" y2="40" stroke="#1e3a5f" stroke-width="1.6"/>
+                <!-- Ticks 0..12 step 1: x=32..428 (33px per 1) -->
+                <line x1="32" y1="34" x2="32" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="65" y1="36" x2="65" y2="44" stroke="#64748b" stroke-width="1"/>
+                <line x1="98" y1="34" x2="98" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="131" y1="36" x2="131" y2="44" stroke="#64748b" stroke-width="1"/>
+                <line x1="164" y1="34" x2="164" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="197" y1="36" x2="197" y2="44" stroke="#64748b" stroke-width="1"/>
+                <line x1="230" y1="34" x2="230" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="263" y1="36" x2="263" y2="44" stroke="#64748b" stroke-width="1"/>
+                <line x1="296" y1="34" x2="296" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="329" y1="36" x2="329" y2="44" stroke="#64748b" stroke-width="1"/>
+                <line x1="362" y1="34" x2="362" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="395" y1="36" x2="395" y2="44" stroke="#64748b" stroke-width="1"/>
+                <line x1="428" y1="34" x2="428" y2="46" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="32" y="55" text-anchor="middle" font-size="8.2" font-weight="700">0</text>
+                <text x="98" y="55" text-anchor="middle" font-size="8.2" font-weight="700">2</text>
+                <text x="164" y="55" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+                <text x="230" y="55" text-anchor="middle" font-size="8.2" font-weight="700">6</text>
+                <text x="296" y="55" text-anchor="middle" font-size="8.2" font-weight="700">8</text>
+                <text x="362" y="55" text-anchor="middle" font-size="8.2" font-weight="700">10</text>
+                <text x="428" y="55" text-anchor="middle" font-size="8.2" font-weight="700">12</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">Comparing the Three Grade 6 Data Displays</span>
+          </div>
+          <div class="callout-navy" style="font-size:9.2px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div>
+              <div style="font-weight:800; color:#1e3a5f;">Dot Plot (Line Plot)</div>
+              <p style="margin:2px 0 0 0;">Shows <strong>every individual value</strong> as a dot above a number line. Best for small data sets.</p>
+            </div>
+            <div>
+              <div style="font-weight:800; color:#1e3a5f;">Histogram</div>
+              <p style="margin:2px 0 0 0;">Groups numerical data into <strong>equal intervals</strong> (bars touch) with frequency on the <em>y</em>-axis. Best for large data sets.</p>
+            </div>
+            <div>
+              <div style="font-weight:800; color:#1e3a5f;">Box Plot</div>
+              <p style="margin:2px 0 0 0;">Shows <strong>5-number summary</strong> (Min, Q1, Med, Q3, Max) in four 25% quarters. Best for comparing medians and IQRs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Display Reading</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.6px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Read the Box Plot (Discuss It)</div>
+                <p style="margin:3px 0 0 0;">From the box plot in Section 1 (Min=2, Q1=4, Med=5, Q3=7, Max=9), find the <strong>range</strong> and <strong>IQR</strong>.</p>
+              </div>
+              <div class="answer-row">Range: <span class="ost-box" style="min-width:38px;"></span> &nbsp; IQR: <span class="ost-box" style="min-width:38px;"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Choose the Best Display</div>
+                <p style="margin:3px 0 0 0;">Which display lets you see the <strong>exact median</strong> immediately without calculating? Circle: &nbsp; <strong>Histogram &nbsp;/&nbsp; Box Plot</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE (6 PROBLEMS WITH VISUALS) -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 26, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Reading Dot Plots, Histograms &amp; Box Plots &middot; Foundational DOK 1</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.SP.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:10px; flex:1; font-size:9.5px;">
+
+          <!-- #1 OST Released: Televisions Sold Each Day -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Televisions Sold (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+              <svg viewBox="0 0 245 78" style="width:100%; margin:2px 0;">
+                <line x1="20" y1="60" x2="230" y2="60" stroke="#1e3a5f" stroke-width="1.4"/>
+                <!-- Scale 1..10: x=30..210 (20px per 1) -->
+                <!-- Brand A: min=2(50), Q1=2.5(60), med=3(70), Q3=5.5(120), max=7(150) at y=20 -->
+                <text x="16" y="23" font-size="7.5" font-weight="800" fill="#2563eb">A</text>
+                <line x1="50" y1="20" x2="60" y2="20" stroke="#2563eb" stroke-width="1.6"/>
+                <line x1="120" y1="20" x2="150" y2="20" stroke="#2563eb" stroke-width="1.6"/>
+                <line x1="50" y1="15" x2="50" y2="25" stroke="#2563eb" stroke-width="1.6"/>
+                <line x1="150" y1="15" x2="150" y2="25" stroke="#2563eb" stroke-width="1.6"/>
+                <rect x="60" y="13" width="60" height="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+                <line x1="70" y1="13" x2="70" y2="27" stroke="#1e3a5f" stroke-width="2.2"/>
+                <!-- Brand B: min=4(90), Q1=4.5(100), med=7(150), Q3=7.5(160), max=9(190) at y=44 -->
+                <text x="16" y="47" font-size="7.5" font-weight="800" fill="#dc2626">B</text>
+                <line x1="90" y1="44" x2="100" y2="44" stroke="#dc2626" stroke-width="1.6"/>
+                <line x1="160" y1="44" x2="190" y2="44" stroke="#dc2626" stroke-width="1.6"/>
+                <line x1="90" y1="39" x2="90" y2="49" stroke="#dc2626" stroke-width="1.6"/>
+                <line x1="190" y1="39" x2="190" y2="49" stroke="#dc2626" stroke-width="1.6"/>
+                <rect x="100" y="37" width="60" height="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+                <line x1="150" y1="37" x2="150" y2="51" stroke="#991b1b" stroke-width="2.2"/>
+                <text x="30" y="73" text-anchor="middle" font-size="7.6" font-weight="700">1</text>
+                <text x="70" y="73" text-anchor="middle" font-size="7.6" font-weight="700">3</text>
+                <text x="110" y="73" text-anchor="middle" font-size="7.6" font-weight="700">5</text>
+                <text x="150" y="73" text-anchor="middle" font-size="7.6" font-weight="700">7</text>
+                <text x="190" y="73" text-anchor="middle" font-size="7.6" font-weight="700">9</text>
+              </svg>
+              <p style="margin:2px 0 0 0;">What is the <strong>difference in the medians</strong> of Brand B and Brand A?</p>
+            </div>
+            <div class="answer-row">Difference: <span class="ost-box"></span> TVs</div>
+          </div>
+
+          <!-- #2 Reading a Histogram -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Reading a Histogram</span><span class="item-tag">Equation Response</span></div>
+              <svg viewBox="0 0 240 82" style="width:100%; margin:2px 0;">
+                <!-- Axes -->
+                <line x1="30" y1="10" x2="30" y2="62" stroke="#1e3a5f" stroke-width="1.5"/>
+                <line x1="30" y1="62" x2="225" y2="62" stroke="#1e3a5f" stroke-width="1.5"/>
+                <!-- Bars: 0-9(3), 10-19(6), 20-29(5), 30-39(2); scale 8px per 1 freq -->
+                <rect x="38" y="38" width="42" height="24" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.2"/>
+                <rect x="80" y="14" width="42" height="48" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.2"/>
+                <rect x="122" y="22" width="42" height="40" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.2"/>
+                <rect x="164" y="46" width="42" height="16" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="59" y="34" text-anchor="middle" font-size="7.5" font-weight="800">3</text>
+                <text x="101" y="11" text-anchor="middle" font-size="7.5" font-weight="800">6</text>
+                <text x="143" y="19" text-anchor="middle" font-size="7.5" font-weight="800">5</text>
+                <text x="185" y="42" text-anchor="middle" font-size="7.5" font-weight="800">2</text>
+                <text x="59" y="74" text-anchor="middle" font-size="7.4" font-weight="700">0–9</text>
+                <text x="101" y="74" text-anchor="middle" font-size="7.4" font-weight="700">10–19</text>
+                <text x="143" y="74" text-anchor="middle" font-size="7.4" font-weight="700">20–29</text>
+                <text x="185" y="74" text-anchor="middle" font-size="7.4" font-weight="700">30–39</text>
+              </svg>
+              <p style="margin:2px 0 0 0;">How many total observations are shown in the histogram, and how many are <strong>20 or greater</strong>?</p>
+            </div>
+            <div class="answer-row">Total: <span class="ost-box" style="min-width:36px;"></span> &nbsp; 20 or greater: <span class="ost-box" style="min-width:36px;"></span></div>
+          </div>
+
+          <!-- #3 Construct a Dot Plot -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Draw a Dot Plot</span><span class="item-tag">Plot Creation</span></div>
+              <p style="margin:0 0 5px 0;">Plot the number of siblings for 9 students: <strong>0, 1, 1, 1, 2, 2, 3, 4, 4</strong>.</p>
+              <svg viewBox="0 0 230 56" style="width:100%; margin-top:8px;">
+                <line x1="16" y1="40" x2="214" y2="40" stroke="#1e3a5f" stroke-width="1.5"/>
+                <line x1="35" y1="35" x2="35" y2="45" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="75" y1="35" x2="75" y2="45" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="115" y1="35" x2="115" y2="45" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="155" y1="35" x2="155" y2="45" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="195" y1="35" x2="195" y2="45" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="35" y="53" text-anchor="middle" font-size="8.2" font-weight="700">0</text>
+                <text x="75" y="53" text-anchor="middle" font-size="8.2" font-weight="700">1</text>
+                <text x="115" y="53" text-anchor="middle" font-size="8.2" font-weight="700">2</text>
+                <text x="155" y="53" text-anchor="middle" font-size="8.2" font-weight="700">3</text>
+                <text x="195" y="53" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+              </svg>
+            </div>
+            <div class="answer-row">Median siblings: <span class="ost-box" style="min-width:38px;"></span></div>
+          </div>
+
+          <!-- #4 Find Quartiles -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Five-Number Summary</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find Min, Q1, Median, Q3, and Max for the 7 ordered quiz scores:</p>
+              <div class="math-line" style="text-align:center; margin:4px 0;">10, &nbsp; 12, &nbsp; 14, &nbsp; 15, &nbsp; 18, &nbsp; 20, &nbsp; 24</div>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Circle the median first, then find the medians of the lower &amp; upper halves:</div>
+            <div style="font-size:8.9px; font-weight:700; color:#1e3a5f;">Min: ___ &nbsp; Q1: ___ &nbsp; Med: ___ &nbsp; Q3: ___ &nbsp; Max: ___</div>
+          </div>
+
+          <!-- #5 Histogram Frequency Table -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Complete a Frequency Table</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 4px 0;">Sort these 10 test scores into the intervals: <strong>62, 68, 71, 74, 79, 82, 85, 88, 91, 95</strong>.</p>
+              <table class="std-table">
+                <thead><tr><th>Interval</th><th>60–69</th><th>70–79</th><th>80–89</th><th>90–99</th></tr></thead>
+                <tbody><tr><td><strong>Frequency</strong></td><td style="height:22px;"></td><td></td><td></td><td></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- #6 Box Plot Quartile Percentages -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Box Plot Quarters</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">In a box plot of <strong>40 students'</strong> jump heights, how many students are represented <strong>between Q1 and Q3</strong> (inside the box)?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; padding-left:4px; font-weight:700;">
+                <div>A. 10 students</div><div>B. 20 students</div><div>C. 30 students</div><div>D. 40 students</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 26, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.SP.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+          <div class="callout-amber" style="font-size:9.6px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Thinking a <strong>longer whisker or box</strong> contains <em>more data points</em> (every quarter holds 25% of the data; a longer section just means those values are more spread out!). (2) Trying to read <strong>exact individual values</strong> from a histogram bar. (3) Forgetting to <strong>order the data</strong> before finding Q1, Median, and Q3.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.6px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Longer Whisker Myth</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">On a box plot of 200 runners, the right whisker is twice as long as the left whisker. Eli claims more runners are in the right whisker. Explain why Eli is wrong.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain clearly:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Histogram Interval Limits</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">A histogram bar for the interval <strong>20–29</strong> has a height of <strong>8</strong>. Can you tell how many people scored exactly <strong>25</strong>? Explain why or why not.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain clearly:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Unordered Data Mistake</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Nina found the median of <strong>8, 2, 10, 4, 6</strong> by picking the middle number <strong>10</strong>. Find the true median and explain Nina's mistake.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Fix &amp; explain:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Equal Histogram Intervals</span><span class="item-tag">Plot Design</span></div>
+                <p style="margin:0;">A student makes histogram intervals <strong>0–5, 6–10, 11–20</strong>. Why is this not a valid histogram?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain:</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Own Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1 FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 26, Day 2</h1>
+              <p class="page-subtitle">Dot Plots, Histograms &amp; Box Plots &middot; Prerequisite Bridge &amp; Guided DOK 1</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.SP.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Midpoints &amp; Benchmark Percents</span>
+          </div>
+          <div class="grid-2" style="font-size:9.6px;">
+            <div class="card">
+              <div><strong>1.</strong> Find the number halfway between <strong>6</strong> and <strong>9</strong>: <span class="write-line" style="min-width:34px;"></span></div>
+              <div style="margin-top:4px;"><strong>2.</strong> Find the number halfway between <strong>12</strong> and <strong>15</strong>: <span class="write-line" style="min-width:34px;"></span></div>
+            </div>
+            <div class="card">
+              <div><strong>3.</strong> What is <strong>25% of 80</strong>? <span class="write-line" style="min-width:38px;"></span></div>
+              <div style="margin-top:4px;"><strong>4.</strong> What is <strong>75% of 80</strong>? <span class="write-line" style="min-width:38px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:6px 10px;">
+            <div style="font-size:10.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — Halves, Quarters &amp; Histograms</div>
+            <p style="margin:0; font-size:9.7px;">
+              Finding Q1 and Q3 is just finding the <strong>median of each half</strong> (averaging two middle numbers when a half has an even count). Every quartile marks a benchmark percent: Q1 = <strong>25%</strong>, Median = <strong>50%</strong>, Q3 = <strong>75%</strong>!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Practice -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided DOK 1 Practice</span>
+            <span class="section-heading">Constructing Histograms &amp; Matching Dot Plots</span>
+          </div>
+
+          <div class="work-box" style="flex:1.25; font-size:9.5px;">
+            <div class="card-top"><span class="prob-num">1. Draw a Histogram From a Frequency Table</span><span class="item-tag">Plot Creation</span></div>
+            <div style="display:grid; grid-template-columns: 1fr 1.25fr; gap:10px; align-items:center;">
+              <div>
+                <p style="margin:0 0 5px 0;">Use the table of daily push-ups to draw the 4 touching bars on the histogram:</p>
+                <table class="std-table">
+                  <thead><tr><th>Push-Ups</th><th>0–9</th><th>10–19</th><th>20–29</th><th>30–39</th></tr></thead>
+                  <tbody><tr><td><strong>Students</strong></td><td>2</td><td>5</td><td>4</td><td>1</td></tr></tbody>
+                </table>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 230 96" style="width:220px;">
+                  <!-- Gridlines for freq 1..6 -->
+                  <line x1="32" y1="14" x2="212" y2="14" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="32" y1="25" x2="212" y2="25" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="32" y1="36" x2="212" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="32" y1="47" x2="212" y2="47" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="32" y1="58" x2="212" y2="58" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="32" y1="69" x2="212" y2="69" stroke="#e2e8f0" stroke-width="1"/>
+                  <!-- Axes -->
+                  <line x1="32" y1="10" x2="32" y2="80" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="32" y1="80" x2="216" y2="80" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Y labels -->
+                  <text x="25" y="17" text-anchor="end" font-size="7.5" font-weight="700">6</text>
+                  <text x="25" y="39" text-anchor="end" font-size="7.5" font-weight="700">4</text>
+                  <text x="25" y="61" text-anchor="end" font-size="7.5" font-weight="700">2</text>
+                  <text x="25" y="82" text-anchor="end" font-size="7.5" font-weight="700">0</text>
+                  <!-- X bin labels -->
+                  <text x="58" y="92" text-anchor="middle" font-size="7.5" font-weight="700">0–9</text>
+                  <text x="102" y="92" text-anchor="middle" font-size="7.5" font-weight="700">10–19</text>
+                  <text x="146" y="92" text-anchor="middle" font-size="7.5" font-weight="700">20–29</text>
+                  <text x="190" y="92" text-anchor="middle" font-size="7.5" font-weight="700">30–39</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-box" style="flex:1.1; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Match Survey Data to a Dot Plot (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A class survey of pets per student gave: <strong>0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 5, 5, 6</strong>.</p>
+              <p style="margin:3px 0 0 0;">How many total students were surveyed, which number of pets has the tallest stack of dots, and where is there a gap on the dot plot?</p>
+            </div>
+            <div class="answer-row">Total: <span class="ost-box" style="min-width:34px;"></span> &nbsp; Tallest stack: <span class="ost-box" style="min-width:34px;"></span> &nbsp; Gap at: <span class="ost-box" style="min-width:48px;"></span></div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Even-Count Five-Number Summary</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the 5-number summary of these 8 ordered values: <strong>4, 6, 8, 10, 14, 16, 18, 22</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:26px;">Split into lower half (4, 6, 8, 10) and upper half (14, 16, 18, 22):</div>
+            <div style="font-size:9.2px; font-weight:700; color:#1e3a5f;">Min = ____ &nbsp; Q1 = ____ &nbsp; Med = ____ &nbsp; Q3 = ____ &nbsp; Max = ____ &nbsp; IQR = ____</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 26, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.SP.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.6px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Box Plot Range &amp; IQR</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A box plot has <strong>Min = 12</strong>, <strong>Q1 = 18</strong>, <strong>Med = 22</strong>, <strong>Q3 = 27</strong>, <strong>Max = 35</strong>. Find the range and IQR.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Range: <span class="ost-box" style="min-width:38px;"></span> &nbsp; IQR: <span class="ost-box" style="min-width:38px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Percentile Check</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">In a box plot of 60 fish lengths, <strong>Q3 = 18 inches</strong>. About how many fish are <strong>18 inches or shorter</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700;">
+                <div>A. 15 fish</div><div>B. 30 fish</div><div>C. 45 fish</div><div>D. 60 fish</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Histogram Interval Count</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A histogram has bar heights <strong>4, 9, 7, 5</strong> for intervals 0–4, 5–9, 10–14, and 15–19. How many values are <strong>less than 10</strong>?</p>
+            </div>
+            <div class="scratch-area">Add the bars for 0–4 and 5–9:</div>
+            <div class="answer-row">Values &lt; 10: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Median From a Data List</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the median of: <strong>11, 5, 9, 14, 7, 12</strong>.</p>
+            </div>
+            <div class="scratch-area">Order first:</div>
+            <div class="answer-row">Median: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Best Display for Individual Values</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Which display allows you to calculate the <strong>exact mean</strong> of a data set?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700;">
+                <div>A. Dot plot</div><div>B. Histogram</div><div>C. Box plot</div><div>D. All three</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Find Q1 and Q3</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Ordered data: <strong>3, 5, 7, 8, 10, 12, 15, 19, 20</strong>. Find <strong>Q1</strong> and <strong>Q3</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Q1: <span class="ost-box" style="min-width:38px;"></span> &nbsp; Q3: <span class="ost-box" style="min-width:38px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Histogram Gap Meaning</span><span class="item-tag">Short Answer</span></div>
+              <p style="margin:0;">In a histogram of ages (intervals 0–9, 10–19, 20–29, 30–39), there is <strong>no bar</strong> above 20–29. What does that mean?</p>
+            </div>
+            <span class="full-write-line"></span>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Upper 25% Range</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A box plot has <strong>Min = 20, Q1 = 26, Med = 31, Q3 = 38, Max = 50</strong>. What is the range of the <strong>highest 25%</strong> of values?</p>
+            </div>
+            <div class="answer-row">Upper 25% range: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 26, Day 3</h1>
+              <p class="page-subtitle">Dot Plots, Histograms &amp; Box Plots &middot; Guided DOK 2 &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.SP.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Comparing Box Plots &amp; Interpreting Histograms</span>
+          </div>
+          <div class="work-box" style="font-size:9.4px; margin-bottom:7px;">
+            <div class="card-top"><span class="prob-num">1. Comparing Two Box Plots (Brand A vs. Brand B)</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">Refer to the two TV Sales box plots on Page 2: <strong>Brand A</strong> (Min=2, Q1=2.5, Med=3, Q3=5.5, Max=7) and <strong>Brand B</strong> (Min=4, Q1=4.5, Med=7, Q3=7.5, Max=9).</p>
+            <p style="margin:3px 0 0 0;"><strong>Part A:</strong> Compare their <strong>IQRs</strong> (middle 50% spread). &nbsp;&nbsp; <strong>Part B:</strong> Which brand typically sells more TVs per day, and how do you know?</p>
+            <div class="scratch-area" style="min-height:32px;">Brand A IQR = ____ &nbsp; Brand B IQR = ____ &nbsp; Comparison:</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.4px;">
+            <div class="card-top"><span class="prob-num">2. Locating the Median Interval in a Histogram</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0;">A histogram of <strong>15 race times</strong> has bar heights: <strong>10–14 min (3)</strong>, <strong>15–19 min (4)</strong>, <strong>20–24 min (6)</strong>, <strong>25–29 min (2)</strong>. Which interval contains the <strong>median (8th value)</strong>?</p>
+            <div class="scratch-area" style="min-height:26px;">Count cumulative frequencies (3, then 3+4=7, then ...):</div>
+            <div class="answer-row">Median interval: <span class="ost-box" style="min-width:68px;"></span> min</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In the Skill</span>
+          </div>
+          <div class="grid-2" style="font-size:9.3px;">
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>A.</strong> Percent of data from Min to Q1: <span class="write-line" style="min-width:34px;"></span>%</div>
+              <div style="margin-top:4px;"><strong>B.</strong> Percent of data from Q1 to Max: <span class="write-line" style="min-width:34px;"></span>%</div>
+            </div>
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>C.</strong> IQR formula: <span class="write-line" style="min-width:74px;"></span></div>
+              <div style="margin-top:4px;"><strong>D.</strong> Range formula: <span class="write-line" style="min-width:74px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 23–25) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 23–25 Mixed Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.3px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W23. Absolute Value (6.NS.7)</span><span class="item-tag">Fill-In</span></div>
+                <p style="margin:0;">Write <strong>&lt;</strong>, <strong>&gt;</strong>, or <strong>=</strong> in the blank:</p>
+                <div class="math-line">|&minus;8.5| <span class="write-line" style="min-width:26px;"></span> |7.9|</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W24. Vertical Distance (6.NS.8)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">Find the distance between <strong>(3, &minus;7)</strong> and <strong>(3, 5)</strong>.</p>
+              </div>
+              <div class="answer-row">Distance: <span class="ost-box" style="min-width:44px;"></span> units</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W24. Right Triangle Area (6.G.3)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">A right triangle has vertices <strong>(0, 0)</strong>, <strong>(8, 0)</strong>, and <strong>(0, 5)</strong>. Find its area.</p>
+              </div>
+              <div class="answer-row">Area: <span class="ost-box" style="min-width:44px;"></span> sq units</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W25. Statistical Question (6.SP.1)</span><span class="item-tag">Short Answer</span></div>
+                <p style="margin:0;">Is "How many minutes did each student wait for the bus today?" a statistical question? Circle: &nbsp; <strong>YES / NO</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 APPLICATION & DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 26, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.SP.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; font-size:9.6px;">
+
+          <!-- DOK 2 #1 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Box Plot From Unordered Data</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+              <p style="margin:0;">Points scored by a basketball player in 9 games: <strong>18, 10, 14, 22, 12, 16, 20, 12, 24</strong>. Find the <strong>Median</strong> and the <strong>IQR</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Order all 9 scores first, then find Q1, Median, and Q3:</div>
+            <div class="answer-row">Median: <span class="ost-box" style="min-width:44px;"></span> &nbsp; IQR: <span class="ost-box" style="min-width:44px;"></span></div>
+          </div>
+
+          <!-- DOK 2 #2 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. True or False About a Box Plot</span><span class="item-tag">DOK 2 &middot; Select All</span></div>
+              <p style="margin:0 0 4px 0;">A box plot of <strong>80 test scores</strong> has Min = 52, Q1 = 70, Median = 80, Q3 = 88, Max = 98. Select <strong>all</strong> true statements.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:9px;">
+                <div>&#9744; <strong>A.</strong> The range of the scores is 46 points.</div>
+                <div>&#9744; <strong>B.</strong> About 40 students scored 80 or higher.</div>
+                <div>&#9744; <strong>C.</strong> The IQR is 18 points.</div>
+                <div>&#9744; <strong>D.</strong> The mean of the scores must be 80.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOK 3 Challenge (OST Released Style: dok3_released.pdf p. 9 Box Plot of Ages) -->
+          <div class="callout-dok3" style="flex:2.0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="section-bar" style="margin-bottom:4px;">
+                <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+                <span class="section-heading" style="color:#7c2d12;">Constructing a Box Plot From Conditions (OST Released Style)</span>
+              </div>
+              <p style="margin:0 0 5px 0; font-size:9.4px;">A survey of <strong>1,000 people</strong> at a community event produced a distribution of ages with these three properties:</p>
+              <ul style="margin:0 0 6px 0; padding-left:18px; font-size:9.3px;">
+                <li>The <strong>range</strong> of all ages is <strong>25 years</strong>, with a <strong>minimum age of 35</strong>.</li>
+                <li><strong>More than half</strong> of the people surveyed were <strong>45 years old or younger</strong>.</li>
+                <li>The <strong>lowest 25%</strong> of ages had a range of <strong>5 years</strong>.</li>
+              </ul>
+              <p style="margin:0 0 4px 0; font-size:9.3px;"><strong>Part A:</strong> Determine the exact values for <strong>Min, Q1, and Max</strong>, and choose a valid <strong>Median</strong> and <strong>Q3</strong>. Draw your box plot on the number line below.</p>
+              <div style="display:flex; justify-content:center; margin:4px 0 6px 0;">
+                <svg viewBox="0 0 460 54" style="width:445px;">
+                  <line x1="20" y1="36" x2="440" y2="36" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Scale 30..65 step 5: x=30, 86, 142, 198, 254, 310, 366, 422 (56px per 5 yrs) -->
+                  <line x1="30" y1="30" x2="30" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="86" y1="30" x2="86" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="142" y1="30" x2="142" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="198" y1="30" x2="198" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="254" y1="30" x2="254" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="310" y1="30" x2="310" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="366" y1="30" x2="366" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="422" y1="30" x2="422" y2="42" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <text x="30" y="51" text-anchor="middle" font-size="8.2" font-weight="700">30</text>
+                  <text x="86" y="51" text-anchor="middle" font-size="8.2" font-weight="700">35</text>
+                  <text x="142" y="51" text-anchor="middle" font-size="8.2" font-weight="700">40</text>
+                  <text x="198" y="51" text-anchor="middle" font-size="8.2" font-weight="700">45</text>
+                  <text x="254" y="51" text-anchor="middle" font-size="8.2" font-weight="700">50</text>
+                  <text x="310" y="51" text-anchor="middle" font-size="8.2" font-weight="700">55</text>
+                  <text x="366" y="51" text-anchor="middle" font-size="8.2" font-weight="700">60</text>
+                  <text x="422" y="51" text-anchor="middle" font-size="8.2" font-weight="700">65</text>
+                </svg>
+              </div>
+              <p style="margin:0 0 3px 0; font-size:9.3px;"><strong>Part B:</strong> Explain why a box plot with <strong>Q1 = 45</strong> and <strong>Median = 50</strong> could <strong>NOT</strong> represent this survey.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:2px;">
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Instructional Notes (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 26: Dot Plots, Histograms &amp; Box Plots (6.SP.4)</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Inside the box (Q1 to Q3) holds <strong>50%</strong> of the data. Only dot plots show individual data values.</li>
+            <li><strong>2. Draw It:</strong> Ordered {2, 3, 4, 5, 6, 8, 9, 10, 11}: Min = <strong>2</strong>, Q1 = (3+4)/2 = <strong>3.5</strong>, Median = <strong>6</strong>, Q3 = (9+10)/2 = <strong>9.5</strong>, Max = <strong>11</strong>, IQR = 9.5 &minus; 3.5 = <strong>6</strong>.</li>
+            <li><strong>4. Do It:</strong> (1) Range = 9 &minus; 2 = <strong>7</strong>; IQR = 7 &minus; 4 = <strong>3</strong>. (2) <strong>Box Plot</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Brand B median (7) &minus; Brand A median (3) = <strong>4 TVs</strong>.</li>
+            <li><strong>2.</strong> Total = 3 + 6 + 5 + 2 = <strong>16</strong>; 20 or greater = 5 + 2 = <strong>7</strong>.</li>
+            <li><strong>3.</strong> Dots: 0(1), 1(3), 2(2), 3(1), 4(2). Median (5th of 9 values) = <strong>2</strong> siblings.</li>
+            <li><strong>4.</strong> Min = <strong>10</strong>, Q1 = <strong>12</strong>, Med = <strong>15</strong>, Q3 = <strong>20</strong>, Max = <strong>24</strong>.</li>
+            <li><strong>5.</strong> 60–69: <strong>2</strong>; 70–79: <strong>3</strong>; 80–89: <strong>3</strong>; 90–99: <strong>2</strong>.</li>
+            <li><strong>6.</strong> B (<strong>20 students</strong> = 50% of 40).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Both whiskers hold 25% of the runners (50 runners each); the longer right whisker just means those 50 runners' times are more spread out.</li>
+            <li><strong>2.</strong> No; a histogram only tells how many values fall in the interval 20–29, not individual values.</li>
+            <li><strong>3.</strong> Ordered: 2, 4, 6, 8, 10 &mdash; true median is <strong>6</strong>. Nina forgot to order the values first.</li>
+            <li><strong>4.</strong> Histogram intervals must have equal widths (0–5 has width 6, 6–10 has width 5, 11–20 has width 10).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> (1) <strong>7.5</strong> &nbsp;|&nbsp; (2) <strong>13.5</strong> &nbsp;|&nbsp; (3) <strong>20</strong> &nbsp;|&nbsp; (4) <strong>60</strong>.</li>
+            <li><strong>Guided 1:</strong> Touching bars of heights 2, 5, 4, and 1 above intervals 0–9, 10–19, 20–29, and 30–39.</li>
+            <li><strong>Guided 2:</strong> Total = <strong>15</strong>; Tallest stack = <strong>1 pet</strong> (5 dots); Gap at <strong>3 and 4</strong>.</li>
+            <li><strong>Guided 3:</strong> Min = <strong>4</strong>, Q1 = <strong>7</strong>, Med = <strong>12</strong>, Q3 = <strong>17</strong>, Max = <strong>22</strong>, IQR = <strong>10</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Range = <strong>23</strong>, IQR = <strong>9</strong> &nbsp;|&nbsp; <strong>2.</strong> C (<strong>45 fish</strong> = 75% of 60) &nbsp;|&nbsp; <strong>3.</strong> 4 + 9 = <strong>13</strong> &nbsp;|&nbsp; <strong>4.</strong> Ordered {5,7,9,11,12,14}: Median = <strong>10</strong></li>
+            <li><strong>5.</strong> A (Dot plot) &nbsp;|&nbsp; <strong>6.</strong> Q1 = <strong>6</strong>, Q3 = <strong>17</strong> &nbsp;|&nbsp; <strong>7.</strong> Zero people had ages from 20 to 29 &nbsp;|&nbsp; <strong>8.</strong> 50 &minus; 38 = <strong>12</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26 Teacher Key</span>
+        <span>Teacher Key &middot; Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Rubric (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 26: Day 3 DOK 2, Spiral Review &amp; DOK 3 Key</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Spiral Review</h3>
+          <ul class="key-list">
+            <li><strong>Guided DOK 2 #1:</strong> Brand A IQR = 5.5 &minus; 2.5 = <strong>3</strong>; Brand B IQR = 7.5 &minus; 4.5 = <strong>3</strong> (identical middle-50% spread!). Brand B typically sells more TVs per day (median 7 vs. median 3).</li>
+            <li><strong>Guided DOK 2 #2:</strong> Cumulative counts: 3 (10–14), 7 (through 19), 13 (through 24). The 8th value (median) falls in the <strong>20–24 min</strong> interval.</li>
+            <li><strong>DOK 1 Quick Check:</strong> A. <strong>25%</strong> &nbsp;|&nbsp; B. <strong>75%</strong> &nbsp;|&nbsp; C. <strong>Q3 &minus; Q1</strong> &nbsp;|&nbsp; D. <strong>Max &minus; Min</strong>.</li>
+            <li><strong>Spiral Review:</strong> W23: <strong>&gt;</strong> (8.5 &gt; 7.9). W24 (distance): <strong>12 units</strong>. W24 (area): &frac12;(8)(5) = <strong>20 sq units</strong>. W25: <strong>YES</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 &amp; DOK 3 Strategic Thinking</h3>
+          <ul class="key-list">
+            <li><strong>DOK 2 #1:</strong> Ordered: 10, 12, 12, 14, 16, 18, 20, 22, 24. Median = <strong>16</strong>; Q1 = 12, Q3 = 21; IQR = 21 &minus; 12 = <strong>9</strong>.</li>
+            <li><strong>DOK 2 #2 (Select All):</strong> <strong>A, B, C</strong>. (D is false: you cannot find the exact mean from a box plot.)</li>
+            <li><strong>DOK 3 Part A:</strong>
+              <ul>
+                <li><strong>Min = 35</strong> (given).</li>
+                <li><strong>Max = 60</strong> (35 + range 25 = 60).</li>
+                <li><strong>Q1 = 40</strong> (lowest 25% goes from Min to Q1, so 35 + 5 = 40).</li>
+                <li><strong>Median:</strong> Any value strictly between 40 and 45 (or &le; 45, e.g., <strong>43</strong> or <strong>44</strong>), since more than half were 45 or younger.</li>
+                <li><strong>Q3:</strong> Any value between Median and 60 (e.g., <strong>52</strong>).</li>
+              </ul>
+            </li>
+            <li><strong>DOK 3 Part B (Rubric):</strong> Full credit notes both contradictions: (1) Q1 = 45 would make the lowest 25% have a range of 45 &minus; 35 = 10 years (not 5 years), and (2) Median = 50 means 50% of people were 50 or older, contradicting that more than half were 45 or younger.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 26 Teacher Key</span>
+        <span>Teacher Key &middot; Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const allPages = document.querySelectorAll('.page');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateVisibility() {
+        const showKey = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !showKey));
+        allPages.forEach(p => p.classList.remove('last-visible'));
+        const visiblePages = Array.from(allPages).filter(p => !p.classList.contains('hidden-key'));
+        if (visiblePages.length > 0) visiblePages[visiblePages.length - 1].classList.add('last-visible');
+        badge.textContent = showKey ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
