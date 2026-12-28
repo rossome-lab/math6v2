@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 15: Factors, Multiples &amp; Fraction–Decimal–Percent Equivalents (6.NS.4, 6.RP.3c)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.2px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 15: Factors, Multiples &amp; Fraction–Decimal–Percent Equivalents (6.NS.4, 6.RP.3c)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 15, Day 1</h1>
+              <p class="page-subtitle">Factors, Multiples &amp; Fraction–Decimal–Percent Equivalents &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — GCF, LCM &amp; The Distributive Property</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:5px; font-size:9.5px;">
+            <div class="card" style="background:#f8fafc;">
+              <div class="prob-num" style="margin-bottom:3px;">Factors of 36 and 8 (GCF)</div>
+              <p style="margin:0 0 3px 0;">Factors of 36: 1, 2, 3, <strong>4</strong>, 6, 9, 12, 18, 36</p>
+              <p style="margin:0 0 3px 0;">Factors of 8: 1, 2, <strong>4</strong>, 8 &nbsp;|&nbsp; <strong>GCF = 4</strong></p>
+              <div class="math-line" style="font-size:9.6px;">36 + 8 = 4(9 + 2)</div>
+            </div>
+            <div class="card" style="background:#eff6ff;">
+              <div class="prob-num" style="margin-bottom:3px;">Multiples of 8 and 12 (LCM)</div>
+              <p style="margin:0 0 3px 0;">Multiples of 8: 8, 16, <strong>24</strong>, 32, 40, 48...</p>
+              <p style="margin:0 0 3px 0;">Multiples of 12: 12, <strong>24</strong>, 36, 48...</p>
+              <div class="math-line" style="font-size:9.6px;">LCM(8, 12) = 24</div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why are factors always <strong>&le;</strong> the numbers while multiples are always <strong>&ge;</strong> the numbers? (2) In <strong>4(9 + 2)</strong>, why do 9 and 2 share no common factor greater than 1?
+          </div>
+        </div>
+
+        <!-- 2. Connect It: Distributive Property & FDP -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Connect It</span>
+            <span class="section-heading">Factor Out the GCF &amp; Complete the FDP Chart</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:12px; align-items:center; font-size:9.5px;">
+              <div>
+                <p style="margin:0 0 5px 0;"><strong>1.</strong> Find the GCF of <strong>24 and 36</strong>, then rewrite <strong>24 + 36</strong> using the <strong>Distributive Property</strong>:</p>
+                <div class="math-line" style="font-size:9.5px;">GCF(24, 36) = <span class="ost-box"></span></div>
+                <div class="math-line" style="font-size:9.5px; margin-top:5px;">24 + 36 = <span class="write-line" style="min-width:26px;"></span>(<span class="write-line" style="min-width:24px;"></span> + <span class="write-line" style="min-width:24px;"></span>)</div>
+              </div>
+              <div>
+                <p style="margin:0 0 4px 0;"><strong>2.</strong> Complete the Fraction–Decimal–Percent table:</p>
+                <table class="std-table">
+                  <thead><tr><th>Fraction</th><th>Decimal</th><th>Percent</th></tr></thead>
+                  <tbody>
+                    <tr><td>3/4</td><td style="height:19px;"></td><td>75%</td></tr>
+                    <tr><td>2/5</td><td>0.4</td><td style="height:19px;"></td></tr>
+                    <tr><td style="height:19px;"></td><td>0.125</td><td>12.5%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">The <strong>Greatest Common Factor (GCF)</strong> is the largest whole number that <span class="write-line" style="width:65px;"></span> both numbers evenly.</p>
+              <p style="margin:0;">The <strong>Least Common Multiple (LCM)</strong> is the smallest nonzero multiple shared by two numbers (used to find equal <span class="write-line" style="width:65px;"></span> or totals).</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.7px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Greatest Common Factor (GCF):</strong> Largest factor shared by two whole numbers (&le; 100).</p>
+              <p style="margin:0;"><strong>Least Common Multiple (LCM):</strong> Smallest shared positive multiple of two whole numbers (&le; 12).</p>
+              <p style="margin:0;"><strong>Distributive Property:</strong> <em>a(b + c) = ab + ac</em> (factoring out the GCF leaves <em>b</em> and <em>c</em> with no common factor &gt; 1).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level GCF, LCM &amp; FDP Problems</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. GCF &amp; Distributive Property</div>
+                <p style="margin:3px 0 4px 0;">Rewrite <strong>30 + 24</strong> by factoring out the GCF using the Distributive Property.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">GCF(30, 24) = ___:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:78px;"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Least Common Multiple</div>
+                <p style="margin:3px 0 4px 0;">Find the <strong>least common multiple (LCM)</strong> of <strong>6 and 9</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">List multiples of 6 and 9:</div>
+              <div class="answer-row">LCM(6, 9) = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1/2 PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 15, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Factors, Multiples &amp; FDP Equivalents &middot; OST-Style Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:9.9px;">
+
+          <!-- #1 Mirrors Ohio DOK 2 Released Item: GCF of 24 and 36 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Calculate the GCF (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">What is the <strong>greatest common factor</strong> of <strong>24 and 36</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">List factor pairs of 24 and 36:</div>
+            <div class="answer-row">GCF = <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #2 Mirrors Ohio DOK 2 Released Item: Determining GCF Table Match -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. GCF Table Match (OST Released Style)</span><span class="item-tag">Table Match</span></div>
+              <p style="margin:0 0 4px 0;">Check the box for the <strong>GCF</strong> of each pair of numbers.</p>
+              <table class="std-table">
+                <thead><tr><th>Number Pair</th><th>6</th><th>12</th><th>36</th></tr></thead>
+                <tbody>
+                  <tr><td>36 and 42</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td>36 and 72</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td>36 and 78</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td>36 and 84</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- #3 Mirrors Ohio DOK 2 Released Item: Identify Equivalent Expressions Table Match -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Distributive Property Match (OST Style)</span><span class="item-tag">Table Match</span></div>
+              <p style="margin:0 0 4px 0;">Check the equivalent sum for each expression.</p>
+              <table class="std-table">
+                <thead><tr><th>Expression</th><th>30 + 24</th><th>30 + 27</th><th>42 + 36</th></tr></thead>
+                <tbody>
+                  <tr><td>3(10 + 9)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td>6(5 + 4)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td>6(7 + 6)</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- #4 LCM of two numbers <= 12 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Least Common Multiple</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">What is the <strong>least common multiple (LCM)</strong> of <strong>9 and 12</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">List multiples of 9 and 12:</div>
+            <div class="answer-row">LCM = <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #5 Fraction to Decimal & Percent -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Fraction to Decimal &amp; Percent</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Write <strong>3/8</strong> as both a <strong>decimal</strong> and a <strong>percent</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">Divide 3.000 &divide; 8:</div>
+            <div class="answer-row">Decimal: <span class="ost-box"></span> &nbsp;|&nbsp; Percent: <span class="ost-box"></span>%</div>
+          </div>
+
+          <!-- #6 Select All Equivalent to 7/20 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. FDP Equivalents</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 5px 0;">Select <strong>all</strong> values equivalent to <strong>7/20</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;0.35</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;3.5%</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;35%</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;35/100</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Work:</div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 15, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Mixing up <strong>GCF</strong> (smaller or equal — sharing/dividing) and <strong>LCM</strong> (larger or equal — repeating/matching packs). (2) Factoring out a <strong>common factor</strong> that is NOT the <strong>greatest</strong> common factor. (3) Answering with total items instead of <strong>number of packs</strong> in an LCM word problem.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Confusing GCF and LCM</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">When asked for the <strong>GCF of 6 and 8</strong>, Maya wrote <strong>24</strong>. Explain which one she actually found (GCF or LCM), and write the true GCF.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Explain:</div>
+              <div class="answer-row">GCF(6, 8) = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Not Factoring Out the GCF</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Leo rewrote <strong>48 + 36</strong> as <strong>6(8 + 6)</strong>. Why do 8 and 6 show that 6 is NOT the GCF? Rewrite 48 + 36 using the true GCF.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">GCF(48, 36) = 12:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:78px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Packs vs. Total Items</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Hot dogs come in packs of <strong>10</strong> and buns in packs of <strong>8</strong>. The LCM is <strong>40</strong>. How many <strong>packs</strong> of each do you need to get 40 of each?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">40 &divide; 10 and 40 &divide; 8:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:34px;"></span> hot dog &nbsp;|&nbsp; <span class="ost-box" style="min-width:34px;"></span> bun</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Decimal-to-Percent Shift</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Sam wrote <strong>0.07 = 70%</strong>. Multiply 0.07 by 100 to find the true percent, and write 70% as a decimal.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show both:</div>
+              <div class="answer-row">0.07 = <span class="ost-box" style="min-width:36px;"></span>% &nbsp;|&nbsp; 70% = <span class="ost-box" style="min-width:36px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My GCF / LCM Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 15, Day 2</h1>
+              <p class="page-subtitle">Factors, Multiples &amp; FDP Equivalents &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Factor Pairs, Multiples &amp; Benchmark FDP</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> List all factors of 18.</div>
+              <div class="math-line">1, 2, <span class="write-line" style="min-width:95px;"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> List the first 4 multiples of 12.</div>
+              <div class="math-line">12, <span class="write-line" style="min-width:105px;"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Apply the Distributive Property.</div>
+              <div class="math-line">7(4 + 5) = <span class="ost-box"></span> + <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Write 4/5 as a decimal and percent.</div>
+              <div class="math-line">4/5 = <span class="ost-box"></span> = <span class="ost-box"></span>%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              <strong>GCF</strong> solves "split into the greatest number of identical groups" problems, while <strong>LCM</strong> solves "buy equal totals of two differently sized packs" or "when will two events happen together again?" problems!
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style GCF, LCM &amp; FDP Problems</span>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Pencils & Erasers! -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Pencils and Erasers (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A teacher wants to buy the <strong>same number of pencils as erasers</strong>. Pencils are sold in packs of <strong>12</strong>, and erasers are sold in packs of <strong>8</strong>. What is the <strong>least number of packs</strong> of pencils and packs of erasers the teacher should buy?</p>
+            <div class="scratch-area" style="min-height:44px;">Step 1: LCM(12, 8) = 24 items. &nbsp; Step 2: 24 &divide; 12 packs of pencils; 24 &divide; 8 packs of erasers.</div>
+            <div class="answer-row">Packs of pencils: <span class="ost-box"></span> &nbsp;|&nbsp; Packs of erasers: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Identical Snack Bags (GCF)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A coach has <strong>42 apples</strong> and <strong>56 granola bars</strong> to divide into identical snack bags with nothing left over. What is the <strong>greatest number of snack bags</strong> the coach can make, and how many of each item go in each bag?</p>
+            <div class="scratch-area" style="min-height:44px;">Find GCF(42, 56), then rewrite 42 + 56 using the Distributive Property:</div>
+            <div class="answer-row">Bags: <span class="ost-box"></span> &nbsp;|&nbsp; <span class="ost-box" style="min-width:34px;"></span> apples, <span class="ost-box" style="min-width:34px;"></span> bars</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Ordering Fractions, Decimals &amp; Percents</span><span class="item-tag">Ordering</span></div>
+            <p style="margin:0 0 4px 0;">Convert each value to a <strong>percent</strong> (or decimal), then order from <strong>least to greatest</strong>: &nbsp; <strong>0.62</strong>, &nbsp; <strong>3/5</strong>, &nbsp; <strong>65%</strong>, &nbsp; <strong>5/8</strong>.</p>
+            <div class="scratch-area" style="min-height:38px;">Convert all 4 to decimals/percents:</div>
+            <div class="answer-row">Order: <span class="write-line" style="width:210px;"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 15, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — GCF, LCM, Distributive Property &amp; FDP</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Greatest Common Factor</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the <strong>greatest common factor</strong> of <strong>45 and 75</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your factor pairs:</div>
+            <div class="answer-row">GCF = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Least Common Multiple</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Two buses leave a station at 8:00 a.m. Bus A returns every <strong>6 minutes</strong> and Bus B returns every <strong>10 minutes</strong>. After how many minutes will both buses be at the station together again?</p>
+            </div>
+            <div class="scratch-area" style="min-height:44px;">Find LCM(6, 10):</div>
+            <div class="answer-row"><span class="ost-box"></span> minutes</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Distributive Property</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which expression correctly rewrites <strong>54 + 18</strong> using the <strong>GCF and Distributive Property</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 6(9 + 3)</div>
+                <div><strong>B.</strong> 9(6 + 2)</div>
+                <div><strong>C.</strong> 18(3 + 1)</div>
+                <div><strong>D.</strong> 18(3 + 0)</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:32px;">Check which has the GREATEST common factor:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Factor Out the GCF</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Use the Distributive Property to rewrite <strong>64 + 40</strong> as a product of the GCF and a sum.</p>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">GCF(64, 40) = ___:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:82px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. FDP Conversions</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 4px 0;">Complete the missing Fraction, Decimal, and Percent cells.</p>
+              <table class="std-table">
+                <thead><tr><th>Fraction</th><th>Decimal</th><th>Percent</th></tr></thead>
+                <tbody>
+                  <tr><td>9/20</td><td style="height:20px;"></td><td></td></tr>
+                  <tr><td style="height:20px;"></td><td>0.85</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:24px;">Work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Identify the Property</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Which property is shown by <strong>5(8 + 3) = 40 + 15</strong>?</p>
+              <div style="display:flex; flex-direction:column; gap:3.5px; font-size:9.2px; padding-left:4px;">
+                <div><strong>A.</strong> Commutative Property</div>
+                <div><strong>B.</strong> Associative Property</div>
+                <div><strong>C.</strong> Distributive Property</div>
+                <div><strong>D.</strong> Identity Property</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 15, Day 3</h1>
+              <p class="page-subtitle">Factors, Multiples &amp; FDP Equivalents &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Choosing GCF vs. LCM in Real-World Contexts</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Band Concert Gift Baskets</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A band booster club has <strong>60 water bottles</strong> and <strong>96 protein bars</strong>. They want to make the <strong>greatest possible number of identical gift baskets</strong> using every item.</p>
+            <div class="scratch-area" style="min-height:46px;">Find GCF(60, 96), then express 60 + 96 using the Distributive Property:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Greatest baskets = <span class="ost-box"></span></span>
+              <span>Part B: Distributive form = <span class="ost-box" style="min-width:86px;"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> GCF(18, 27) =</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> LCM(4, 10) =</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> 5/8 as a percent:</div>
+              <div class="answer-row"><span class="ost-box"></span>%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 11–14 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W11. Prism Volume</span><span class="item-tag">6.G.2</span></div>
+                <p style="margin:0 0 4px 0;">Find the volume of a prism measuring <strong>6 in. &times; 2 1/2 in. &times; 3 in.</strong></p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> in.&sup3;</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W12. Decimal Subtraction</span><span class="item-tag">6.NS.3 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">40 &minus; 13.75 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W13. Decimal Multiply &amp; Add</span><span class="item-tag">6.NS.3 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">1.5 &middot; 4 + 2.65 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W14. Multi-Digit Division</span><span class="item-tag">6.NS.2 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">2,448 &divide; 12 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 15, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.4, 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Factors, Multiples &amp; FDP Problems</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Picnic Plates &amp; Napkins (LCM)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Paper plates come in packs of <strong>9</strong> and napkins come in packs of <strong>12</strong>. Marcus wants the <strong>exact same number</strong> of plates and napkins with at least <strong>50 of each</strong>. What is the <strong>least number of packs</strong> of each he can buy?</p>
+            <div class="scratch-area" style="min-height:48px;">LCM(9, 12) = 36, next common multiple &ge; 50 is 72:</div>
+            <div class="answer-row">Plate packs: <span class="ost-box"></span> &nbsp;|&nbsp; Napkin packs: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Quiz Scores (FDP)</span><span class="item-tag">DOK 2 &middot; Comparison</span></div>
+            <p style="margin:0 0 4px 0;">On three quizzes, Kai scored <strong>19/25</strong> on Quiz 1, <strong>0.78</strong> on Quiz 2, and <strong>74%</strong> on Quiz 3. Convert all three to percents and state which quiz was Kai's <strong>highest score</strong>.</p>
+            <div class="scratch-area" style="min-height:46px;">Convert 19/25 and 0.78 to percents:</div>
+            <div class="answer-row">Highest quiz: <span class="ost-box" style="min-width:62px;"></span> (<span class="ost-box" style="min-width:38px;"></span>%)</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Missing Number in Distributive Property</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0 0 4px 0;">Find the missing whole numbers <strong><em>a</em></strong> and <strong><em>b</em></strong> so that <strong><em>a</em></strong> is the <strong>GCF of 72 and 90</strong>:</p>
+            <div class="math-line" style="font-size:9.8px;">72 + 90 = <em>a</em>(4 + <em>b</em>)</div>
+            <div class="scratch-area" style="min-height:40px;">Show your work:</div>
+            <div class="answer-row"><em>a</em> = <span class="ost-box"></span> &nbsp;|&nbsp; <em>b</em> = <span class="ost-box"></span></div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's Prime GCF Released Item!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Prime Number Structure &amp; Design</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Prime GCF &amp; Reverse-Engineering a GCF Pair (OST DOK 3 Released Style)</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A (Generalize &amp; Prove):</strong> Two different <strong>prime numbers</strong> are represented by <strong><em>f</em></strong> and <strong><em>g</em></strong>. What is the <strong>greatest common factor</strong> of <em>f</em> and <em>g</em>? Explain why your answer is always true for any two different prime numbers.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Design):</strong> Choose <strong>two different composite numbers less than 100</strong> whose <strong>GCF is 12</strong> (neither number may be 12). Then rewrite their sum using the <strong>Distributive Property</strong> and prove the two numbers inside the parentheses share no common factor greater than 1.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:70px; color:#9a3412;">Show your proof for Part A and your designed pair + Distributive Property form for Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12;">
+                <span>Part A GCF(<em>f</em>, <em>g</em>) = <span class="write-line" style="min-width:34px;"></span></span>
+                <span>Part B Numbers: <span class="write-line" style="min-width:36px;"></span> and <span class="write-line" style="min-width:36px;"></span> &nbsp;|&nbsp; Form: <span class="write-line" style="width:92px;"></span></span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part A Proof:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 15: Factors, Multiples &amp; FDP</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.NS.4, 6.RP.3c</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Factors divide into a number (&le; the number); multiples are products (&ge; the number). 9 and 2 share no common factor &gt; 1 because 4 is the <em>greatest</em> common factor.</li>
+            <li><strong>2. Connect It:</strong> GCF(24, 36) = <strong>12</strong>; 24 + 36 = <strong>12(2 + 3)</strong>. FDP table: 3/4 = <strong>0.75</strong> = 75%; 2/5 = 0.4 = <strong>40%</strong>; <strong>1/8</strong> = 0.125 = 12.5%.</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>divides</strong>. Blank 2: <strong>denominators / packs</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: <strong>6(5 + 4)</strong>. #2: LCM(6, 9) = <strong>18</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (OST-Style Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. (OST Released):</strong> GCF(24, 36) = <strong>12</strong>.</li>
+            <li><strong>2. GCF Table Match (OST Released):</strong> 36 &amp; 42 &rarr; <strong>6</strong>; 36 &amp; 72 &rarr; <strong>36</strong>; 36 &amp; 78 &rarr; <strong>6</strong>; 36 &amp; 84 &rarr; <strong>12</strong>.</li>
+            <li><strong>3. Distributive Match (OST Released):</strong> 3(10+9) &rarr; <strong>30 + 27</strong>; 6(5+4) &rarr; <strong>30 + 24</strong>; 6(7+6) &rarr; <strong>42 + 36</strong>.</li>
+            <li><strong>4.</strong> LCM(9, 12) = <strong>36</strong>.</li>
+            <li><strong>5.</strong> 3/8 = <strong>0.375</strong> = <strong>37.5%</strong>.</li>
+            <li><strong>6. Select All (= 7/20):</strong> <strong>A (0.35), C (35%), D (35/100)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 24 is the LCM of 6 and 8. True GCF(6, 8) = <strong>2</strong>.</li>
+            <li><strong>2.</strong> 8 and 6 still share a common factor of 2. True form: <strong>12(4 + 3)</strong>.</li>
+            <li><strong>3.</strong> 40 &divide; 10 = <strong>4 hot dog packs</strong>; 40 &divide; 8 = <strong>5 bun packs</strong>.</li>
+            <li><strong>4.</strong> 0.07 = <strong>7%</strong>; 70% = <strong>0.70 (0.7)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: 1, 2, <strong>3, 6, 9, 18</strong> &nbsp;|&nbsp; #2: 12, <strong>24, 36, 48</strong> &nbsp;|&nbsp; #3: <strong>28 + 35</strong> &nbsp;|&nbsp; #4: <strong>0.8 = 80%</strong>.</li>
+            <li><strong>3. Guided #1 (Pencils &amp; Erasers — OST Released):</strong> <strong>2 packs of pencils</strong>, <strong>3 packs of erasers</strong> (LCM = 24).</li>
+            <li><strong>3. Guided #2 (Snack Bags):</strong> GCF(42, 56) = <strong>14 bags</strong>; each bag gets <strong>3 apples</strong> and <strong>4 granola bars</strong> (14(3 + 4)).</li>
+            <li><strong>3. Guided #3 (Ordering FDP):</strong> 3/5 (60%), 0.62 (62%), 5/8 (62.5%), 65% &rarr; <strong>3/5, 0.62, 5/8, 65%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> GCF(45, 75) = <strong>15</strong>.</li>
+            <li><strong>2.</strong> LCM(6, 10) = <strong>30 minutes</strong>.</li>
+            <li><strong>3.</strong> <strong>C (18(3 + 1))</strong>.</li>
+            <li><strong>4.</strong> GCF(64, 40) = 8 &rarr; <strong>8(8 + 5)</strong>.</li>
+            <li><strong>5.</strong> 9/20 = <strong>0.45</strong> = <strong>45%</strong>; <strong>17/20</strong> (or 85/100) = 0.85 = <strong>85%</strong>.</li>
+            <li><strong>6.</strong> <strong>C (Distributive Property)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 15: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.NS.4, 6.RP.3c</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Gift Baskets):</strong> <strong>Part A:</strong> GCF(60, 96) = <strong>12 baskets</strong>. <strong>Part B:</strong> <strong>12(5 + 8)</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> 9 &nbsp;|&nbsp; <strong>B:</strong> 20 &nbsp;|&nbsp; <strong>C:</strong> 62.5%.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W11 (6.G.2):</strong> 6 &times; 2.5 &times; 3 = <strong>45 in.&sup3;</strong>.</li>
+                <li><strong>W12 (6.NS.3):</strong> 40.00 &minus; 13.75 = <strong>26.25</strong>.</li>
+                <li><strong>W13 (6.NS.3):</strong> 1.5 &middot; 4 = 6; 6 + 2.65 = <strong>8.65</strong>.</li>
+                <li><strong>W14 (6.NS.2):</strong> 2,448 &divide; 12 = <strong>204</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Picnic Packs:</strong> Common multiples of 9 and 12 are 36, 72, 108... Least &ge; 50 is <strong>72</strong>. Plate packs = 72 &divide; 9 = <strong>8 packs</strong>; Napkin packs = 72 &divide; 12 = <strong>6 packs</strong>.</li>
+            <li><strong>2. Quiz Scores:</strong> Quiz 1 = 19/25 = 76%; Quiz 2 = 0.78 = 78%; Quiz 3 = 74%. Highest = <strong>Quiz 2 (78%)</strong>.</li>
+            <li><strong>3. Missing Numbers:</strong> GCF(72, 90) = 18 &rarr; <strong><em>a</em> = 18</strong>, <strong><em>b</em> = 5</strong> (18(4 + 5) = 72 + 90).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.NS.4 &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Prime GCF</em>). Requires generalizing a property of prime numbers and constructing a composite pair with an exact GCF of 12.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> <strong>GCF(<em>f</em>, <em>g</em>) = 1.</strong> By definition, a prime number's only factors are 1 and itself. Since <em>f</em> and <em>g</em> are different primes, their only common factor is <strong>1</strong>.</li>
+            <li><strong>Part B:</strong> Multiply 12 by any two relatively prime integers &ge; 2 so both products are &lt; 100. Valid examples:
+              <br>&bull; <strong>24 and 36</strong> &rarr; <strong>12(2 + 3)</strong> (2 and 3 share no factor &gt; 1)
+              <br>&bull; <strong>24 and 60</strong> &rarr; <strong>12(2 + 5)</strong> &nbsp;|&nbsp; <strong>36 and 60</strong> &rarr; <strong>12(3 + 5)</strong> &nbsp;|&nbsp; <strong>60 and 84</strong> &rarr; <strong>12(5 + 7)</strong>
+            </li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate Part A (GCF = 1 with prime-definition proof) + valid Part B pair (&lt; 100, neither 12, true GCF = 12) and Distributive form. <strong>2 pts</strong> = Accurate Part A or Part B (e.g., chose 24 and 48 where GCF is 24 instead of 12). <strong>1 pt</strong> = Identifies GCF = 1 without proof.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum &amp; Test Specs — 6.NS.4)</h3>
+          <p style="margin:0;">Per Ohio's Test Specs, students must recognize the formal name <strong>Distributive Property</strong>, compute GCF for numbers &le; 100, and compute LCM for numbers &le; 12. This directly bridges to Unit 6 algebraic equivalent expressions (6.EE.3).</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 15 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
