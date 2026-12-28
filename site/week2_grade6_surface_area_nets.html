@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 2: Surface Area of Prisms &amp; Pyramids Using Nets (6.G.4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 40px; flex: 1 1 auto; margin: 5px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 5px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.8px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 2: Surface Area of Prisms &amp; Pyramids Using Nets (6.G.4)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">Print Packet</button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH                                   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 2, Day 1</h1>
+              <p class="page-subtitle">Surface Area of Prisms &amp; Pyramids Using Nets &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.G.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Unfolding a Box into a 2D Net</span>
+          </div>
+          <div class="card" style="padding: 8px 11px;">
+            <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: center;">
+              <div>
+                <svg viewBox="0 0 340 128" style="width: 100%; max-width: 330px;">
+                  <!-- Net of 5cm x 3cm x 2cm rectangular prism: outside minimal labels only -->
+                  <rect x="92" y="20" width="80" height="24" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <rect x="44" y="44" width="48" height="42" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <rect x="92" y="44" width="80" height="42" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <rect x="172" y="44" width="48" height="42" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <rect x="220" y="44" width="80" height="42" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <rect x="92" y="86" width="80" height="24" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <!-- Minimal outside edge labels -->
+                  <text x="132" y="14" text-anchor="middle" font-size="9.5" font-weight="700">5 cm</text>
+                  <text x="180" y="35" text-anchor="start" font-size="9.5" font-weight="700">2 cm</text>
+                  <text x="36" y="68" text-anchor="end" font-size="9.5" font-weight="700">3 cm</text>
+                  <text x="68" y="100" text-anchor="middle" font-size="9.5" font-weight="700">2 cm</text>
+                </svg>
+              </div>
+              <div style="font-size: 9.8px; display: flex; flex-direction: column; gap: 6px;">
+                <div><strong>What do you notice about the matching faces?</strong><span class="full-write-line"></span><span class="full-write-line"></span></div>
+                <div><strong>What do you wonder?</strong><span class="full-write-line"></span></div>
+              </div>
+            </div>
+            <div class="callout-amber" style="font-size: 9.2px; padding: 5px 9px; margin-top: 6px;">
+              <strong>Teacher Guiding Questions:</strong> (1) How many total faces make up this rectangular prism net? (2) Why do the faces come in 3 matching pairs?
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Draw &amp; Label a Cube Net</span>
+          </div>
+          <div class="card" style="padding: 8px 11px;">
+            <p style="margin: 0 0 6px 0; font-size: 9.8px;">
+              On the dot grid below, <strong>draw a net of a cube</strong> where every square face has a side length of <strong>4 units</strong>. Label the area inside each square face, then calculate the total surface area of the cube.
+            </p>
+            <div class="grid-2" style="align-items: stretch;">
+              <div class="dot-grid-box" style="min-height: 110px;"></div>
+              <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 9.8px; padding: 4px 2px;">
+                <div><strong>Area of ONE square face:</strong> <span class="ost-box"></span> square units</div>
+                <div><strong>Number of congruent faces:</strong> <span class="ost-box"></span> faces</div>
+                <div><strong>Total Surface Area of the cube:</strong> <span class="ost-box"></span> square units</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items: stretch;">
+            <div class="card" style="font-size: 9.8px; justify-content: center; gap: 9px;">
+              <p style="margin: 0;">A <strong>net</strong> is a flat 2D pattern that folds along its edges to form a <span class="write-line" style="width: 90px;"></span> figure.</p>
+              <p style="margin: 0;">To find the <strong>surface area</strong> from a net, calculate the area of each face and then <span class="write-line" style="width: 95px;"></span> them all together.</p>
+            </div>
+            <div class="callout-navy" style="font-size: 9.3px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+              <div style="font-size: 9.7px; font-weight: 800; color: #1e3a5f; text-transform: uppercase;">Important Vocabulary</div>
+              <p style="margin: 0;"><strong>Surface Area:</strong> The total area of all outside faces of a 3D figure, measured in square units.</p>
+              <p style="margin: 0;"><strong>Prism:</strong> A 3D solid with 2 identical parallel bases connected by rectangular side faces.</p>
+              <p style="margin: 0;"><strong>Pyramid:</strong> A 3D solid with 1 polygon base and triangular side faces meeting at a single point.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It (3 Entry Examples) -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry Examples — Using Nets to Find Surface Area</span>
+          </div>
+          <div class="grid-3" style="flex: 1; font-size: 9.6px;">
+            <div class="card">
+              <div class="prob-num">1. Cube Net (Edge 3 in.)</div>
+              <p style="margin: 2px 0;">A cube net has 6 identical squares, each with a side length of <strong>3 in.</strong> What is its surface area?</p>
+              <div class="scratch-area">Show work:</div>
+              <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+            </div>
+            <div class="card">
+              <div class="prob-num">2. Square Pyramid Net</div>
+              <p style="margin: 2px 0;">A square pyramid net has a <strong>4 cm &times; 4 cm</strong> square base and 4 triangles each with base <strong>4 cm</strong> and height <strong>5 cm</strong>. Find the surface area.</p>
+              <div class="scratch-area">Show work:</div>
+              <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+            </div>
+            <div class="card">
+              <div class="prob-num">3. Name the 3D Solid</div>
+              <p style="margin: 2px 0;">A net is made of <strong>2 identical triangles</strong> and <strong>3 rectangles</strong>. What 3D figure does this net fold into?</p>
+              <div class="scratch-area">Sketch or explain:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width: 96px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: DAY 1 — FOUNDATIONAL DOK 1 PRACTICE (2-COLUMN CARDS)        -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 2, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Surface Area of Prisms &amp; Pyramids Using Nets &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; font-size: 9.6px;">
+
+          <!-- Card 1: Inline Choice (Mirrors Ohio DOK 1 Released Item p. 73) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Net of a Triangular Prism</span><span class="item-tag">Inline Choice</span></div>
+              <p style="margin: 4px 0 8px 0; line-height: 1.55;">Circle the correct number in each bracket to complete the statement about the net of a <strong>triangular prism</strong>:</p>
+              <p style="margin: 0; line-height: 1.65;">The net of a triangular prism consists of <strong>[ 0 / 1 / 2 / 3 / 4 ]</strong> triangles and <strong>[ 0 / 1 / 2 / 3 / 4 ]</strong> rectangles.</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Identify 3D Solid from Net (Mirrors Ohio DOK 1 p. 58) -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">2. Identify the 3D Solid</span><span class="item-tag">Multiple Choice</span></div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <svg viewBox="0 0 110 92" style="width: 96px; flex-shrink: 0;">
+                <!-- Square pyramid net -->
+                <rect x="37" y="31" width="36" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.6"/>
+                <polygon points="37,31 73,31 55,6" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.5"/>
+                <polygon points="37,61 73,61 55,86" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.5"/>
+                <polygon points="37,31 37,61 10,46" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.5"/>
+                <polygon points="73,31 73,61 100,46" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.5"/>
+              </svg>
+              <div style="font-size: 9.2px; display: flex; flex-direction: column; gap: 3px;">
+                <div style="font-weight: 700; margin-bottom: 2px;">Which 3D figure is represented by the net?</div>
+                <div><strong>A.</strong> Rectangular prism</div>
+                <div><strong>B.</strong> Square pyramid</div>
+                <div><strong>C.</strong> Triangular prism</div>
+                <div><strong>D.</strong> Triangular pyramid</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Cube Net SA -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">3. Surface Area of a Cube</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 132 82" style="width: 118px; flex-shrink: 0;">
+                <rect x="44" y="6" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <rect x="20" y="30" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <rect x="44" y="30" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <rect x="68" y="30" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <rect x="92" y="30" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <rect x="44" y="54" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <text x="104" y="25" text-anchor="middle" font-size="9" font-weight="700">5 ft</text>
+                <text x="124" y="45" text-anchor="middle" font-size="9" font-weight="700">5 ft</text>
+              </svg>
+              <div style="flex: 1;">The net of a cube with edge length <strong>5 ft</strong> is shown. What is the surface area of the cube?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 30px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <!-- Card 4: Rectangular Prism Net SA -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">4. Rectangular Prism Net</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 172 90" style="width: 148px; flex-shrink: 0;">
+                <rect x="52" y="16" width="40" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="28" y="32" width="24" height="28" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="52" y="32" width="40" height="28" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="92" y="32" width="24" height="28" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="116" y="32" width="40" height="28" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="52" y="60" width="40" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <!-- Minimal outside edge labels: 4 in., 3 in., 2 in. -->
+                <text x="72" y="11" text-anchor="middle" font-size="8.5" font-weight="700">4 in.</text>
+                <text x="98" y="27" text-anchor="start" font-size="8.5" font-weight="700">2 in.</text>
+                <text x="22" y="49" text-anchor="end" font-size="8.5" font-weight="700">3 in.</text>
+                <text x="40" y="72" text-anchor="middle" font-size="8.5" font-weight="700">2 in.</text>
+              </svg>
+              <div style="flex: 1;">Find the surface area, in square inches, using the labeled net (in inches).</div>
+            </div>
+            <div class="scratch-area" style="min-height: 30px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <!-- Card 5: Face Count Table -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">5. Counting Faces in Nets</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 4px 0;">Complete the table to show the number of triangular and rectangular/square faces in each net.</p>
+            <table class="std-table">
+              <thead><tr><th>3D Solid</th><th>Triangles</th><th>Rectangles/Squares</th></tr></thead>
+              <tbody>
+                <tr><td>Cube</td><td style="height: 20px;"></td><td></td></tr>
+                <tr><td>Square Pyramid</td><td style="height: 20px;"></td><td></td></tr>
+                <tr><td>Triangular Pyramid</td><td style="height: 20px;"></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Card 6: Square Pyramid Net SA -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">6. Square Pyramid Net</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 132 90" style="width: 112px; flex-shrink: 0;">
+                <rect x="44" y="30" width="34" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                <polygon points="44,30 78,30 61,6" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polygon points="44,60 78,60 61,84" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polygon points="44,30 44,60 18,45" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polygon points="78,30 78,60 104,45" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <line x1="61" y1="6" x2="61" y2="30" stroke="#1e3a5f" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="61" y="48" text-anchor="middle" font-size="8.5" font-weight="700">6 m</text>
+                <text x="84" y="20" text-anchor="start" font-size="8.5" font-weight="700">5 m</text>
+              </svg>
+              <div style="flex: 1;">A square pyramid net has a <strong>6 m &times; 6 m</strong> square base and 4 identical triangles with height <strong>5 m</strong>. Find its surface area.</div>
+            </div>
+            <div class="scratch-area" style="min-height: 28px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> m&sup2;</div>
+          </div>
+
+          <!-- Card 7: Select All That Apply -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Rectangular Prism Properties</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin: 0 0 5px 0;">Select <strong>all</strong> true statements about the net of any rectangular prism.</p>
+              <div style="display: flex; flex-direction: column; gap: 4px; font-size: 9.2px;">
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;It has 6 rectangular faces.</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;Opposite faces have equal areas.</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;It always includes 2 triangular faces.</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;Adding all 6 face areas gives the surface area.</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;It has 4 faces in total.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 8: Triangular Prism Net SA (3-4-5 right triangle) -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">8. Triangular Prism Net</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 156 92" style="width: 136px; flex-shrink: 0;">
+                <rect x="46" y="16" width="52" height="18" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="46" y="34" width="52" height="22" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="46" y="56" width="52" height="26" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polygon points="46,34 46,56 22,56" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polygon points="98,34 98,56 122,56" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polyline points="46,50 40,50 40,56" fill="none" stroke="#1e3a5f" stroke-width="1.1"/>
+                <!-- Minimal outside labels: 5 cm top, 3 cm, 4 cm, 5 cm on right -->
+                <text x="72" y="11" text-anchor="middle" font-size="8.2" font-weight="700">5 cm</text>
+                <text x="104" y="28" text-anchor="start" font-size="8.2" font-weight="700">3 cm</text>
+                <text x="128" y="49" text-anchor="start" font-size="8.2" font-weight="700">4 cm</text>
+                <text x="104" y="72" text-anchor="start" font-size="8.2" font-weight="700">5 cm</text>
+              </svg>
+              <div style="flex: 1;">Two right-triangle bases (legs <strong>3 cm</strong> and <strong>4 cm</strong>) and three rectangles (<strong>3&times;5</strong>, <strong>4&times;5</strong>, <strong>5&times;5 cm</strong>). Find the surface area.</div>
+            </div>
+            <div class="scratch-area" style="min-height: 28px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: DAY 1 — MISCONCEPTIONS & CONSOLIDATED NOTES                 -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 2, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div class="callout-amber" style="font-size: 9.6px; margin-bottom: 9px;">
+          <strong>Top 2 Traps to Avoid:</strong> (1) Adding only <strong>3 faces</strong> of a rectangular prism and forgetting its <strong>3 matching opposite faces</strong>. (2) Forgetting to <strong>divide by 2</strong> on triangular faces in pyramids and triangular prisms.
+        </div>
+
+        <div class="section-bar">
+          <span class="section-pill">Spot &amp; Fix</span>
+          <span class="section-heading">Error Analysis — Diagnose the Mistake and Compute the True Surface Area</span>
+        </div>
+
+        <div class="grid-2" style="gap: 10px; margin-bottom: 11px; font-size: 9.5px;">
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">1. Jordan's Rectangular Prism</span><span class="item-tag">Missing Faces</span></div>
+            <p style="margin: 0 0 4px 0;">A rectangular prism net has faces measuring <strong>6 cm &times; 4 cm</strong>, <strong>6 cm &times; 2 cm</strong>, and <strong>4 cm &times; 2 cm</strong> (two of each). Jordan added <strong>24 + 12 + 8 = 44 cm&sup2;</strong>. What did Jordan forget?</p>
+            <div class="scratch-area">Explain mistake &amp; show correct work:</div>
+            <div class="answer-row">Correct Surface Area: <span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">2. Priya's Square Pyramid</span><span class="item-tag">Triangle Area</span></div>
+            <p style="margin: 0 0 4px 0;">A square pyramid net has a <strong>5 in. &times; 5 in.</strong> square base and 4 triangles with base <strong>5 in.</strong> and height <strong>6 in.</strong> Priya wrote <strong>25 + 4(5 &times; 6) = 145 sq in.</strong> Fix Priya's work.</p>
+            <div class="scratch-area">Explain mistake &amp; show correct work:</div>
+            <div class="answer-row">Correct Surface Area: <span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">3. Malik's Cube Net</span><span class="item-tag">Edge vs. Area</span></div>
+            <p style="margin: 0 0 4px 0;">A cube net has 6 square faces, each with an edge length of <strong>7 feet</strong>. Malik wrote <strong>6 &times; 7 = 42 sq ft</strong>. Why is 42 sq ft incorrect, and what is the true surface area?</p>
+            <div class="scratch-area">Explain mistake &amp; show correct work:</div>
+            <div class="answer-row">Correct Surface Area: <span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">4. Elena's Triangular Prism</span><span class="item-tag">Unequal Sides</span></div>
+            <p style="margin: 0 0 4px 0;">A triangular prism net has 2 triangles (base <strong>6 m</strong>, height <strong>4 m</strong>, slanted sides <strong>5 m</strong> and <strong>5 m</strong>) and length <strong>10 m</strong>. Elena assumed all 3 rectangles were <strong>6 &times; 10</strong>. Find the true surface area.</p>
+            <div class="scratch-area">Show all 5 face areas &amp; sum:</div>
+            <div class="answer-row">Correct Surface Area: <span class="ost-box"></span> m&sup2;</div>
+          </div>
+        </div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; border: 2px solid #1e3a5f; border-radius: 8px; padding: 10px 12px; background: #f8fafc;">
+          <div style="font-size: 11.2px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; margin-bottom: 8px;">
+            What I Need to Remember <span style="font-weight: 600; text-transform: none; color: #475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex: 1; align-items: stretch;">
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">My Surface Area Checklist</div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;">
+                <span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">My Labeled Net Sketch</div>
+              <div class="dot-grid-box" style="min-height: 150px;"></div>
+            </div>
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">Don't Fall For This Trap!</div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px; font-size: 10.5px; color: #1e3a5f; font-weight: 700;">
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1          -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 2, Day 2</h1>
+              <p class="page-subtitle">Surface Area of Prisms &amp; Pyramids Using Nets &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.G.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 7px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">2D Face Areas &amp; 3D Face Properties</span>
+          </div>
+          <div class="grid-2" style="gap: 7px; font-size: 9.5px;">
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>1.</strong> What is the area of a square with a side length of <strong>6 cm</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> cm&sup2;</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>2.</strong> What is the area of a rectangle measuring <strong>7 in. by 4 in.</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> sq in.</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>3.</strong> What is the area of a triangle with base <strong>8 ft</strong> and height <strong>5 ft</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> sq ft</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>4.</strong> Evaluate the expression: <strong>2(15) + 2(12) + 2(10)</strong>.</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span></div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>5.</strong> How many total square faces make up the net of a cube?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> faces</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>6.</strong> What 2D shape are all the side (lateral) faces of a pyramid?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px; min-width: 78px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Explicit Bridge -->
+        <div class="callout-navy" style="margin-bottom: 7px; padding: 6px 10px;">
+          <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; margin-bottom: 2px;">2. How This Connects — Nets Turn 3D Surface Area into 2D Areas</div>
+          <p style="margin: 0; font-size: 9.6px;">
+            You already know how to find the area of rectangles and triangles from Week 1. A net simply lays out every face of a 3D solid flat so you can calculate each 2D face area and add them together!
+          </p>
+        </div>
+
+        <!-- 3. Guided DOK 1 Set (4 Full-Width Roomy Work Boxes with Labeled Nets) -->
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">3. Guided DOK 1 Set</span>
+            <span class="section-heading">Calculate Surface Area from Labeled Nets</span>
+          </div>
+
+          <div class="work-box" style="flex: 1; font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">1. Rectangular Prism Net (8 ft &times; 5 ft &times; 3 ft)</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: grid; grid-template-columns: 165px 1fr; gap: 10px; align-items: center;">
+              <svg viewBox="0 0 182 88" style="width: 168px;">
+                <rect x="56" y="15" width="44" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <rect x="30" y="31" width="26" height="28" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <rect x="56" y="31" width="44" height="28" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.3"/>
+                <rect x="100" y="31" width="26" height="28" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <rect x="126" y="31" width="44" height="28" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.3"/>
+                <rect x="56" y="59" width="44" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <!-- Minimal outside edge labels only: 8 ft top, 3 ft flap, 5 ft left -->
+                <text x="78" y="11" text-anchor="middle" font-size="8.5" font-weight="700">8 ft</text>
+                <text x="105" y="26" text-anchor="start" font-size="8.5" font-weight="700">3 ft</text>
+                <text x="24" y="48" text-anchor="end" font-size="8.5" font-weight="700">5 ft</text>
+                <text x="43" y="71" text-anchor="middle" font-size="8.5" font-weight="700">3 ft</text>
+              </svg>
+              <div>
+                <p style="margin: 0;">Use the labeled net (in feet) to find the total surface area of the rectangular prism.</p>
+                <div class="scratch-area" style="min-height: 36px;">List all 6 face areas and add:</div>
+                <div class="answer-row">Surface Area = <span class="ost-box"></span> sq ft</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-box" style="flex: 1; font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">2. Square Pyramid Net (Base 8 cm &times; 8 cm, Triangle Height 7 cm)</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: grid; grid-template-columns: 165px 1fr; gap: 10px; align-items: center;">
+              <svg viewBox="0 0 165 82" style="width: 155px;">
+                <rect x="64" y="27" width="36" height="28" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                <polygon points="64,27 100,27 82,4" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <polygon points="64,55 100,55 82,78" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <polygon points="64,27 64,55 38,41" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <polygon points="100,27 100,55 126,41" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="82" y1="4" x2="82" y2="27" stroke="#1e3a5f" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <text x="82" y="44" text-anchor="middle" font-size="8.2" font-weight="700">8 cm</text>
+                <text x="106" y="19" text-anchor="start" font-size="8.2" font-weight="700">7 cm</text>
+              </svg>
+              <div>
+                <p style="margin: 0;">Find the total surface area, in square centimeters, of the square pyramid shown by its net.</p>
+                <div class="scratch-area" style="min-height: 36px;">Base area + 4 triangle areas:</div>
+                <div class="answer-row">Surface Area = <span class="ost-box"></span> cm&sup2;</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-box" style="flex: 1; font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">3. Cube Net with Decimal Edge (2.5 m)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">The net of a cube consists of 6 congruent square faces, each measuring <strong>2.5 meters by 2.5 meters</strong>. What is the surface area, in square meters, of the cube?</p>
+            <div class="scratch-area" style="min-height: 34px;">One square face area &times; 6:</div>
+            <div class="answer-row">Surface Area = <span class="ost-box"></span> m&sup2;</div>
+          </div>
+
+          <div class="work-box" style="flex: 1; font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">4. Triangular Prism Net (Right Triangle Legs 6 in. &amp; 8 in., Hypotenuse 10 in., Length 10 in.)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A triangular prism net has <strong>2 congruent right triangles</strong> (legs <strong>6 in.</strong> and <strong>8 in.</strong>) and <strong>3 rectangular faces</strong> measuring <strong>6 in. &times; 10 in.</strong>, <strong>8 in. &times; 10 in.</strong>, and <strong>10 in. &times; 10 in.</strong> What is the total surface area?</p>
+            <div class="scratch-area" style="min-height: 34px;">2 triangles + 3 rectangles:</div>
+            <div class="answer-row">Surface Area = <span class="ost-box"></span> sq in.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (2-COLUMN CARDS)  -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 2, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice &middot; OST-Style Items</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; font-size: 9.6px;">
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">1. Rectangular Prism Net</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A rectangular prism net has pairs of faces measuring <strong>7 cm &times; 4 cm</strong>, <strong>7 cm &times; 2 cm</strong>, and <strong>4 cm &times; 2 cm</strong>. What is its surface area?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">2. Cube Net</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A cube net is composed of 6 identical squares, each with a side length of <strong>6 inches</strong>. What is the surface area of the cube?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">3. Square Pyramid Net</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A square pyramid net has a <strong>10 ft &times; 10 ft</strong> square base and 4 identical triangles each with base <strong>10 ft</strong> and height <strong>8 ft</strong>. What is its surface area?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Square Pyramid Faces</span><span class="item-tag">Inline Choice</span></div>
+              <p style="margin: 4px 0 8px 0;">Circle the correct number in each bracket:</p>
+              <p style="margin: 0; line-height: 1.65;">The net of a square pyramid consists of <strong>[ 0 / 1 / 2 / 3 / 4 ]</strong> square and <strong>[ 0 / 1 / 2 / 3 / 4 ]</strong> triangles.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">5. Triangular Prism Net</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A triangular prism net has 2 right-triangle bases (legs <strong>4 m</strong> and <strong>3 m</strong>) and 3 rectangular faces measuring <strong>4 &times; 6 m</strong>, <strong>3 &times; 6 m</strong>, and <strong>5 &times; 6 m</strong>. Find its surface area.</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> m&sup2;</div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">6. Cube Surface Area Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 4px 0;">Complete the table for three different cubes.</p>
+            <table class="std-table">
+              <thead><tr><th>Edge Length (cm)</th><th>One Face (cm&sup2;)</th><th>Surface Area (cm&sup2;)</th></tr></thead>
+              <tbody>
+                <tr><td>2</td><td style="height: 20px;"></td><td></td></tr>
+                <tr><td>4</td><td style="height: 20px;"></td><td></td></tr>
+                <tr><td>10</td><td style="height: 20px;"></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">7. Decimal Prism Net</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A rectangular prism net has pairs of faces measuring <strong>5.5 in. &times; 4 in.</strong>, <strong>5.5 in. &times; 2 in.</strong>, and <strong>4 in. &times; 2 in.</strong> What is the total surface area?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">8. Valid Cube Nets</span><span class="item-tag">Multiple Choice</span></div>
+            <p style="margin: 0 0 4px 0;">Which 6-square net <strong>CANNOT</strong> fold into a closed cube?</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 9px;">
+              <div><strong>A.</strong> 4 squares in a row with 1 flap on top and 1 flap on bottom</div>
+              <div><strong>B.</strong> A 3-step staircase of 6 squares</div>
+              <div><strong>C.</strong> 4 squares in a row with BOTH flaps on the top side</div>
+              <div><strong>D.</strong> A cross shape (3 vertical, 3 horizontal)</div>
+            </div>
+            <div class="answer-row">Letter: <span class="ost-box" style="min-width: 38px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & SPIRAL REVIEW   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 2, Day 3</h1>
+              <p class="page-subtitle">Surface Area of Prisms &amp; Pyramids Using Nets &middot; Guided DOK 2, Quick Check &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.G.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">1. Guided DOK 2 Application</span>
+            <span class="section-heading">Real-World Surface Area Nets</span>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">1. Open-Top Storage Box (5 Faces Only)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <div style="display: grid; grid-template-columns: 155px 1fr; gap: 10px; align-items: center;">
+              <svg viewBox="0 0 168 96" style="width: 156px;">
+                <rect x="52" y="16" width="60" height="18" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="28" y="34" width="24" height="30" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="52" y="34" width="60" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="112" y="34" width="24" height="30" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="52" y="64" width="60" height="18" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <!-- Minimal outside edge labels: 10 in. top, 4 in. flap, 6 in. left -->
+                <text x="82" y="11" text-anchor="middle" font-size="8.5" font-weight="700">10 in.</text>
+                <text x="118" y="28" text-anchor="start" font-size="8.5" font-weight="700">4 in.</text>
+                <text x="22" y="52" text-anchor="end" font-size="8.5" font-weight="700">6 in.</text>
+                <text x="82" y="52" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e3a5f">Base</text>
+              </svg>
+              <div>
+                <p style="margin: 0;">A cardboard storage box has <strong>no top lid</strong>. Its net (in inches) is shown. <strong>Step 1:</strong> Find the bottom base area. <strong>Step 2:</strong> Add all 4 side wall areas. How many square inches of cardboard are needed?</p>
+                <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+                <div class="answer-row">Cardboard Area = <span class="ost-box"></span> sq in.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">2. Camping Tent Net (Triangular Prism Including Floor)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin: 0;">A camping tent (including its floor) folds out into <strong>2 identical triangles</strong> (base <strong>6 ft</strong>, height <strong>4 ft</strong>) and <strong>3 rectangular panels</strong>: a floor of <strong>6 ft &times; 8 ft</strong> and two slanted roof panels each measuring <strong>5 ft &times; 8 ft</strong>. What is the total square footage of fabric needed?</p>
+            <div class="scratch-area" style="min-height: 38px;">Step 1 (2 triangles) + Step 2 (3 rectangles):</div>
+            <div class="answer-row">Total Fabric = <span class="ost-box"></span> sq ft</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In Your Fluency Points</span>
+          </div>
+          <div class="grid-2" style="gap: 7px; font-size: 9.3px;">
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>1.</strong> How many rectangles and triangles are in a triangular prism net?</div>
+              <div class="answer-row"><span class="ost-box" style="min-width: 34px; height: 19px;"></span> rect., <span class="ost-box" style="min-width: 34px; height: 19px;"></span> tri.</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>2.</strong> What is the surface area of a cube made of six <strong>5 cm &times; 5 cm</strong> squares?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> cm&sup2;</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>3.</strong> A square pyramid net has a <strong>4 ft &times; 4 ft</strong> base and four <strong>12 sq ft</strong> triangles. What is its surface area?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> sq ft</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>4.</strong> A rectangular prism net has face pairs of <strong>20</strong>, <strong>15</strong>, and <strong>12 sq in.</strong> What is its total surface area?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> sq in.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Week 1 — 4 Explicit OST-Style Items with Roomy Workspaces) -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Week 1 Review — Area of Parallelograms, Triangles &amp; Composite Figures (6.G.1)</span>
+          </div>
+          <div class="grid-2" style="gap: 8px; flex: 1; font-size: 9.4px;">
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W1-A.</strong> A parallelogram has a base of <strong>14 cm</strong>, a perpendicular height of <strong>6 cm</strong>, and a slanted side of <strong>8 cm</strong>. What is its area?</div>
+              <div class="scratch-area" style="min-height: 26px;">Show work:</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> cm&sup2;</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W1-B.</strong> A right triangle has perpendicular legs measuring <strong>10 inches</strong> and <strong>7 inches</strong>. What is the area of the right triangle?</div>
+              <div class="scratch-area" style="min-height: 26px;">Show work:</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> sq in.</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W1-C.</strong> A parallelogram has an area of <strong>72 square feet</strong> and a base of <strong>9 feet</strong>. What is its perpendicular height?</div>
+              <div class="scratch-area" style="min-height: 26px;">Show work:</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> ft</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W1-D.</strong> A composite banner is made of a <strong>10 m &times; 4 m</strong> rectangle with a triangle (base <strong>10 m</strong>, height <strong>3 m</strong>) on top. What is its total area?</div>
+              <div class="scratch-area" style="min-height: 26px;">Show work:</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> m&sup2;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 2, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Comparing &amp; Applying Surface Area Nets</span>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">1. Comparing Two Cereal Box Nets</span><span class="item-tag">DOK 2 &middot; Comparison</span></div>
+            <p style="margin: 0;"><strong>Box A</strong> unfolds into a rectangular prism net with face pairs measuring <strong>6 in. &times; 4 in.</strong>, <strong>6 in. &times; 2 in.</strong>, and <strong>4 in. &times; 2 in.</strong> <strong>Box B</strong> unfolds into a net with face pairs measuring <strong>5 in. &times; 4 in.</strong>, <strong>5 in. &times; 3 in.</strong>, and <strong>4 in. &times; 3 in.</strong> Which box uses more cardboard, and by how many square inches?</p>
+            <div class="scratch-area" style="min-height: 50px;">Calculate Box A surface area, Box B surface area, and difference:</div>
+            <div class="answer-row">More cardboard: <span class="ost-box" style="min-width: 68px;"></span> by <span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">2. Painting a Square Pyramid Display</span><span class="item-tag">DOK 2 &middot; Multi-Step Cost</span></div>
+            <p style="margin: 0;">A wooden square pyramid display unfolds into a <strong>12 ft &times; 12 ft</strong> square base and 4 congruent triangles, each with base <strong>12 ft</strong> and height <strong>10 ft</strong>. Paint costs <strong>$0.50 per square foot</strong>. What is the total cost to paint all 5 faces?</p>
+            <div class="scratch-area" style="min-height: 50px;">Step 1 (total surface area) &amp; Step 2 (multiply by $0.50):</div>
+            <div class="answer-row">Total Cost = $<span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">3. Triangular Prism Wooden Wedge</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin: 0;">A wooden wedge unfolds into <strong>2 congruent right triangles</strong> (legs <strong>8 cm</strong> and <strong>6 cm</strong>) and <strong>3 rectangular faces</strong> measuring <strong>8 cm &times; 5 cm</strong>, <strong>6 cm &times; 5 cm</strong>, and <strong>10 cm &times; 5 cm</strong>. What is the total surface area, in square centimeters?</p>
+            <div class="scratch-area" style="min-height: 48px;">Show all 5 face areas and total sum:</div>
+            <div class="answer-row">Total Surface Area = <span class="ost-box"></span> cm&sup2;</div>
+          </div>
+        </div>
+
+        <!-- MANDATORY DOK 3 STRATEGIC THINKING SECTION -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+            <span class="section-heading">Working Backwards &amp; Justifying a Conjecture</span>
+          </div>
+          <div class="callout-dok3" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; font-size: 9.5px;">
+            <div class="card-top">
+              <span class="prob-num" style="color: #7c2d12;">4. Net of a Cube — Missing Edge &amp; Scaling Conjecture</span>
+              <span class="item-tag" style="background: #ffedd5; border-color: #fdba74; color: #7c2d12;">DOK 3 &middot; Make &amp; Justify Conjecture</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 165px 1fr; gap: 12px; align-items: center; margin-bottom: 6px;">
+              <!-- Mirrors Ohio DOK 3 Released Item "Net of a Cube" (p. 5) -->
+              <svg viewBox="0 0 165 114" style="width: 160px;">
+                <rect x="52" y="8" width="30" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.7"/>
+                <rect x="22" y="38" width="30" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.7"/>
+                <rect x="52" y="38" width="30" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.7"/>
+                <rect x="82" y="38" width="30" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.7"/>
+                <rect x="112" y="38" width="30" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.7"/>
+                <rect x="52" y="68" width="30" height="30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.7"/>
+                <text x="152" y="57" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c2d12">x ft</text>
+              </svg>
+              <div style="display: flex; flex-direction: column; gap: 5px;">
+                <p style="margin: 0;">The net of a cube with a total surface area of <strong>150 square feet</strong> is shown, where each square face has side length <strong><em>x</em> feet</strong>.</p>
+                <p style="margin: 0;"><strong>Part A:</strong> What is the value of <em>x</em>, in feet? <span class="ost-box" style="height: 20px;"></span> feet</p>
+                <p style="margin: 0;"><strong>Part B:</strong> Explain how you found <em>x</em>. Then <strong>make and justify a conjecture</strong>: if the edge length <em>x</em> is doubled to <strong>10 feet</strong>, will the surface area double, or change by a different factor? Use mathematical evidence to justify your answer.</p>
+              </div>
+            </div>
+            <div style="background: #ffffff; border: 1.25px solid #fdba74; border-radius: 6px; padding: 6px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: TEACHER ANSWER KEY (PAGES 1–4)                              -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 2 (Pages 1–4)</div>
+          </div>
+          <span class="std-badge" style="background: #ffffff;">Ohio Standard: 6.G.4</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> The net has 6 rectangular faces in 3 congruent pairs: 2(15) + 2(10) + 2(6) = 30 + 20 + 12 = <strong>62 cm&sup2;</strong>.</li>
+            <li><strong>2. Draw It:</strong> One face = 4 &times; 4 = <strong>16 sq units</strong>; <strong>6</strong> faces; Total Surface Area = 6 &times; 16 = <strong>96 square units</strong>.</li>
+            <li><strong>3. Define It:</strong> (1) <strong>3D (three-dimensional)</strong>; (2) <strong>add</strong>.</li>
+            <li><strong>4. Do It:</strong> 1) 6 &times; 9 = <strong>54 sq in.</strong> &nbsp;|&nbsp; 2) 16 + 4(10) = <strong>56 cm&sup2;</strong> &nbsp;|&nbsp; 3) <strong>Triangular prism</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>2</strong> triangles and <strong>3</strong> rectangles.</li>
+            <li><strong>2.</strong> <strong>B</strong> (Square pyramid).</li>
+            <li><strong>3.</strong> 6 &times; (5 &times; 5) = 6 &times; 25 = <strong>150 sq ft</strong>.</li>
+            <li><strong>4.</strong> 2(12) + 2(8) + 2(6) = 24 + 16 + 12 = <strong>52 sq in.</strong></li>
+            <li><strong>5.</strong> Cube: <strong>0</strong> triangles, <strong>6</strong> rectangles/squares; Square Pyramid: <strong>4</strong> triangles, <strong>1</strong> rectangle/square; Triangular Pyramid: <strong>4</strong> triangles, <strong>0</strong> rectangles/squares.</li>
+            <li><strong>6.</strong> Base 36 + 4 triangles (&frac12; &times; 6 &times; 5 = 15 each &rarr; 60) = <strong>96 m&sup2;</strong>.</li>
+            <li><strong>7.</strong> <strong>A, B, D</strong>.</li>
+            <li><strong>8.</strong> 2 triangles (&frac12; &times; 3 &times; 4 = 6 each &rarr; 12) + rectangles (15 + 20 + 25 = 60) = <strong>72 cm&sup2;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1. Jordan:</strong> Forgot the 3 opposite matching faces. Correct SA = 2(24) + 2(12) + 2(8) = <strong>88 cm&sup2;</strong>.</li>
+            <li><strong>2. Priya:</strong> Forgot to divide by 2 on the triangular faces. Each triangle = &frac12;(5)(6) = 15 sq in. Correct SA = 25 + 4(15) = <strong>85 sq in.</strong></li>
+            <li><strong>3. Malik:</strong> Multiplied by edge length (7) instead of face area (7 &times; 7 = 49). Correct SA = 6 &times; 49 = <strong>294 sq ft</strong>.</li>
+            <li><strong>4. Elena:</strong> The two slanted sides of the triangle are 5 m, so two rectangles are 5 &times; 10 = 50 m&sup2; and one is 6 &times; 10 = 60 m&sup2;. Two triangles = 2(&frac12; &times; 6 &times; 4) = 24 m&sup2;. Total = 24 + 60 + 50 + 50 = <strong>184 m&sup2;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> 1) <strong>36 cm&sup2;</strong> &nbsp;|&nbsp; 2) <strong>28 sq in.</strong> &nbsp;|&nbsp; 3) <strong>20 sq ft</strong> &nbsp;|&nbsp; 4) <strong>74</strong> &nbsp;|&nbsp; 5) <strong>6 faces</strong> &nbsp;|&nbsp; 6) <strong>Triangles</strong>.</li>
+            <li><strong>Guided DOK 1:</strong>
+              <br>1) 2(40) + 2(24) + 2(15) = 80 + 48 + 30 = <strong>158 sq ft</strong>.
+              <br>2) 64 + 4(&frac12; &times; 8 &times; 7) = 64 + 112 = <strong>176 cm&sup2;</strong>.
+              <br>3) 6 &times; (2.5 &times; 2.5) = 6 &times; 6.25 = <strong>37.5 m&sup2;</strong>.
+              <br>4) 2(&frac12; &times; 6 &times; 8) + 60 + 80 + 100 = 48 + 240 = <strong>288 sq in.</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2 Teacher Answer Key</span>
+        <span>Key Page 1 of 2 (Page 8)</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 9: TEACHER ANSWER KEY (PAGES 5–7 + DOK 3 RUBRIC)               -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page last-visible" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 2 (Pages 5–7 &amp; DOK 3 Rubric)</div>
+          </div>
+          <span class="std-badge" style="background: #ffffff;">Ohio Standard: 6.G.4</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 2(28) + 2(14) + 2(8) = 56 + 28 + 16 = <strong>100 cm&sup2;</strong>.</li>
+            <li><strong>2.</strong> 6 &times; 36 = <strong>216 sq in.</strong></li>
+            <li><strong>3.</strong> 100 + 4(40) = <strong>260 sq ft</strong>.</li>
+            <li><strong>4.</strong> <strong>1</strong> square and <strong>4</strong> triangles.</li>
+            <li><strong>5.</strong> 2(6) + 24 + 18 + 30 = 12 + 72 = <strong>84 m&sup2;</strong>.</li>
+            <li><strong>6.</strong> Table: edge 2 &rarr; <strong>4, 24</strong>; edge 4 &rarr; <strong>16, 96</strong>; edge 10 &rarr; <strong>100, 600</strong>.</li>
+            <li><strong>7.</strong> 2(22) + 2(11) + 2(8) = 44 + 22 + 16 = <strong>82 sq in.</strong></li>
+            <li><strong>8.</strong> <strong>C</strong> (both flaps on the same side overlap when folded, leaving the opposite face open).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Week 1 Spiral Review</h3>
+          <ul class="key-list">
+            <li><strong>1. Open-Top Box:</strong> Bottom = 60; walls = 2(40) + 2(24) = 80 + 48 = 128; Total = 60 + 128 = <strong>188 sq in.</strong></li>
+            <li><strong>2. Camping Tent:</strong> 2 triangles = 2(&frac12; &times; 6 &times; 4) = 24; 3 rectangles = 48 + 40 + 40 = 128; Total = <strong>152 sq ft</strong>.</li>
+            <li><strong>Quick Check:</strong> 1) <strong>3</strong> rect., <strong>2</strong> tri. &nbsp;|&nbsp; 2) <strong>150 cm&sup2;</strong> &nbsp;|&nbsp; 3) <strong>64 sq ft</strong> &nbsp;|&nbsp; 4) <strong>94 sq in.</strong></li>
+            <li><strong>Spiral Review (Week 1 — 6.G.1):</strong> W1-A: 14 &times; 6 = <strong>84 cm&sup2;</strong> &nbsp;|&nbsp; W1-B: &frac12; &times; 10 &times; 7 = <strong>35 sq in.</strong> &nbsp;|&nbsp; W1-C: 72 &divide; 9 = <strong>8 ft</strong> &nbsp;|&nbsp; W1-D: 40 + 15 = <strong>55 m&sup2;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 Application</h3>
+          <ul class="key-list">
+            <li><strong>1. Cereal Boxes:</strong> Box A = 2(24) + 2(12) + 2(8) = 88 sq in.; Box B = 2(20) + 2(15) + 2(12) = 94 sq in. <strong>Box B</strong> uses more cardboard by <strong>6 sq in.</strong></li>
+            <li><strong>2. Pyramid Paint Cost:</strong> SA = 144 + 4(&frac12; &times; 12 &times; 10) = 144 + 240 = 384 sq ft; Cost = 384 &times; $0.50 = <strong>$192.00</strong>.</li>
+            <li><strong>3. Wooden Wedge:</strong> 2(&frac12; &times; 8 &times; 6) + 40 + 30 + 50 = 48 + 120 = <strong>168 cm&sup2;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color: #9a3412; background: #fff7ed;">
+          <h3 style="color: #7c2d12; border-bottom-color: #fdba74;">Page 7 — DOK 3 Strategic Thinking Exemplar &amp; Rubric (#4)</h3>
+          <ul class="key-list">
+            <li><strong>DOK 3 Descriptor Alignment:</strong> Webb/Hess Level 3 <em>(c) Make and/or justify conjectures</em> &amp; <em>(k) Solve a multiple-step problem and provide support with a mathematical explanation that justifies the answer</em>.</li>
+            <li><strong>Part A Exact Answer:</strong> <strong><em>x</em> = 5 feet</strong>.</li>
+            <li><strong>Part B Exemplar Explanation:</strong> Because a cube has 6 congruent square faces, divide the total surface area by 6 to find the area of one square face: 150 &divide; 6 = 25 sq ft. Since 5 &times; 5 = 25, each edge is <strong>5 feet</strong>.</li>
+            <li><strong>Conjecture &amp; Justification:</strong> If <em>x</em> doubles to 10 feet, each face becomes 10 &times; 10 = 100 sq ft, so the total surface area is 6 &times; 100 = <strong>600 sq ft</strong>. That is <strong>4 times as large</strong> (600 &divide; 150 = 4), NOT double, because doubling both the length and width of every square multiplies each face's area by 2 &times; 2 = 4.</li>
+            <li><strong>Scoring Rubric (2 pts):</strong> <strong>2 pts</strong> = Correct <em>x</em> = 5 + clear explanation + correct 4&times; conjecture with numerical evidence (600 sq ft). <strong>1 pt</strong> = Correct <em>x</em> = 5 with partial/incomplete scaling justification.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 2 Teacher Answer Key</span>
+        <span>Key Page 2 of 2 (Page 9)</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateKeyVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach((el) => el.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateKeyVisibility);
+      updateKeyVisibility();
+    })();
+  </script>
+</body>
+</html>

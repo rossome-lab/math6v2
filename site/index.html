@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hub-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #152b47 100%);
+      color: #ffffff;
+      padding: 28px 20px 26px;
+      border-bottom: 4px solid #38bdf8;
+    }
+
+    .hub-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hub-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 6px;
+    }
+
+    .hub-title {
+      margin: 0;
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hub-subtitle {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: #e2e8f0;
+      max-width: 680px;
+    }
+
+    .hub-main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .packet-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      background-color: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .packet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .packet-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .packet-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .week-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background-color: #1e3a5f;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .std-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e3a5f;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .skill-title {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .calc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      line-height: 1.25;
+    }
+
+    .calc-badge--allowed {
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .calc-badge--try-first {
+      background-color: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .calc-badge--none {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .open-btn:hover {
+      background-color: #152b47;
+    }
+
+    .open-btn:active {
+      transform: translateY(1px);
+    }
+
+    .open-btn:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    .hub-footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 28px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .hub-header {
+        padding: 22px 16px 20px;
+      }
+      .hub-main {
+        padding: 18px 16px 32px;
+      }
+      .packet-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hub-header">
+    <div class="hub-header-inner">
+      <div class="hub-eyebrow">Ohio Learning Standards · Grade 6</div>
+      <h1 class="hub-title">Grade 6 Targeted Math Instruction</h1>
+      <p class="hub-subtitle">Weekly printable practice packets designed to build conceptual understanding, foundational fluency, and problem-solving confidence.</p>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <div class="section-header">
+      <h2 class="section-title">Weekly Packets</h2>
+      <span class="packet-count">3 Packets Available</span>
+    </div>
+
+    <div class="packet-grid">
+      <!-- Week 1 -->
+      <article class="packet-card">
+        <div class="card-top">
+          <div class="card-meta-row">
+            <span class="week-label">Week 1</span>
+            <span class="std-badge">Ohio Standard: 6.G.1</span>
+          </div>
+          <h3 class="skill-title">Area of Parallelograms &amp; Triangles</h3>
+          <div class="badge-row">
+            <span class="calc-badge calc-badge--allowed">Calculator Allowed</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="open-btn" href="week1_grade6_area_parallelograms_triangles.html">
+            <span>Open Packet</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Week 2 -->
+      <article class="packet-card">
+        <div class="card-top">
+          <div class="card-meta-row">
+            <span class="week-label">Week 2</span>
+            <span class="std-badge">Ohio Standard: 6.G.4</span>
+          </div>
+          <h3 class="skill-title">Surface Area of Prisms &amp; Pyramids Using Nets</h3>
+          <div class="badge-row">
+            <span class="calc-badge calc-badge--try-first">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="open-btn" href="week2_grade6_surface_area_nets.html">
+            <span>Open Packet</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Week 3 -->
+      <article class="packet-card">
+        <div class="card-top">
+          <div class="card-meta-row">
+            <span class="week-label">Week 3</span>
+            <span class="std-badge">Ohio Standards: 6.RP.1, 6.RP.3a</span>
+          </div>
+          <h3 class="skill-title">Generating Equivalent Ratios</h3>
+          <div class="badge-row">
+            <span class="calc-badge calc-badge--try-first">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="open-btn" href="week3_grade6_equivalent_ratios.html">
+            <span>Open Packet</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="hub-footer">
+    Grade 6 Targeted Math Instruction · Print-Ready US Letter Packets
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 1: Area of Parallelograms &amp; Triangles (6.G.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       BASE RESET & SCREEN PRESENTATION (BLUEPRINT v2.1)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1;
+      color: #0f172a;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-Only Fixed Toolbar */
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+      padding: 9px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .toolbar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      accent-color: #38bdf8;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #ffffff;
+      color: #1e3a5f;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .print-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* =====================================================================
+       STRICT US LETTER PAGE ARCHITECTURE (ZERO OVERFLOW, >=80% FILL)
+       ===================================================================== */
+    .page {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.38in 0.44in 0.34in 0.44in;
+      box-sizing: border-box;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .page-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .page-footer {
+      flex: 0 0 auto;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 5px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.2px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    /* =====================================================================
+       HEADERS, BADGES & STRUCTURAL PRIMITIVES
+       ===================================================================== */
+    .full-header {
+      border-bottom: 2.5px solid #1e3a5f;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      flex: 0 0 auto;
+    }
+
+    .student-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 10.6px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      border-bottom: 1.25px solid #64748b;
+      height: 12px;
+      vertical-align: bottom;
+    }
+
+    .header-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e3a5f;
+      letter-spacing: -0.015em;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 10.4px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .badge-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .std-badge {
+      background-color: #f1f5f9;
+      border: 1.25px solid #1e3a5f;
+      color: #1e3a5f;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .calc-badge {
+      background-color: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      font-size: 8.6px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .compact-title {
+      font-size: 12.6px;
+      font-weight: 800;
+      color: #1e3a5f;
+      margin: 0;
+    }
+
+    .compact-sub {
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #475569;
+      margin: 1px 0 0 0;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .section-pill {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .section-pill--dok3 {
+      background-color: #7c2d12;
+    }
+
+    .section-heading {
+      font-size: 10.6px;
+      font-weight: 800;
+      color: #1e3a5f;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .callout-navy {
+      background-color: #eff6ff;
+      border: 1.4px solid #1e3a5f;
+      border-left: 5px solid #1e3a5f;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .callout-amber {
+      background-color: #fffbeb;
+      border: 1.4px solid #d97706;
+      border-left: 5px solid #d97706;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .callout-dok3 {
+      background-color: #fff7ed;
+      border: 1.6px solid #9a3412;
+      border-left: 6px solid #9a3412;
+      border-radius: 7px;
+      padding: 8px 11px;
+    }
+
+    .card {
+      border: 1.25px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-box {
+      border: 1.25px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 11px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .scratch-area {
+      border: 1px dashed #cbd5e1;
+      border-radius: 5px;
+      background-color: #f8fafc;
+      min-height: 44px;
+      flex: 1 1 auto;
+      margin: 5px 0;
+      padding: 3px 6px;
+      font-size: 8.2px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .prob-num {
+      font-size: 10.6px;
+      font-weight: 800;
+      color: #1e3a5f;
+    }
+
+    .item-tag {
+      font-size: 7.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .write-line {
+      display: inline-block;
+      border-bottom: 1.25px solid #334155;
+      min-width: 48px;
+      height: 1.05em;
+      vertical-align: baseline;
+    }
+
+    .full-write-line {
+      display: block;
+      width: 100%;
+      border-bottom: 1.1px solid #64748b;
+      height: 18px;
+    }
+
+    .ost-box {
+      display: inline-block;
+      min-width: 54px;
+      height: 22px;
+      border: 1.75px solid #1e3a5f;
+      border-radius: 4px;
+      background: #ffffff;
+      vertical-align: middle;
+      margin: 0 5px;
+    }
+
+    .checkbox-sq {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 1.4px solid #1e3a5f;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-top: 4px;
+    }
+
+    table.std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8px;
+      text-align: center;
+    }
+
+    table.std-table th,
+    table.std-table td {
+      border: 1.15px solid #475569;
+      padding: 4px 6px;
+    }
+
+    table.std-table th {
+      background-color: #f1f5f9;
+      color: #1e3a5f;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .dot-grid-box {
+      background-color: #ffffff;
+      background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1.25px solid #cbd5e1;
+      border-radius: 6px;
+      flex: 1;
+      min-height: 105px;
+    }
+
+    /* =====================================================================
+       SVG ANTI-COLLISION HALOS (MANDATORY)
+       ===================================================================== */
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      fill: #0f172a;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    /* =====================================================================
+       TEACHER KEY STYLING
+       ===================================================================== */
+    .teacher-banner {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .teacher-banner-kicker {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .teacher-banner-title {
+      font-size: 12.6px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .key-section {
+      border: 1.25px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+      font-size: 9.7px;
+    }
+
+    .key-section h3 {
+      margin: 0 0 4px 0;
+      font-size: 10.2px;
+      font-weight: 800;
+      color: #1e3a5f;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2.5px;
+    }
+
+    .key-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .key-list li {
+      margin-bottom: 2.5px;
+    }
+
+    .hidden-key {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       PRINT RULES (EXACT US LETTER)
+       ===================================================================== */
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pages-wrapper {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page.last-visible {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Fixed Toolbar -->
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 1: Area of Parallelograms &amp; Triangles (6.G.1)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">Print Packet</button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH (DISCUSS, DRAW, DEFINE, DO)       -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 1, Day 1</h1>
+              <p class="page-subtitle">Area of Parallelograms &amp; Triangles &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.G.1</span>
+              <span class="calc-badge">Calculator Allowed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Turning a Parallelogram into a Rectangle</span>
+          </div>
+          <div class="card" style="padding: 8px 11px;">
+            <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: center;">
+              <div>
+                <svg viewBox="0 0 390 120" style="width: 100%; max-width: 365px;">
+                  <!-- Parallelogram: base 10 cm, height 6 cm, slanted side 7 cm -->
+                  <polygon points="44,26 154,26 128,94 18,94" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2"/>
+                  <!-- Cut triangle on left highlighted -->
+                  <polygon points="44,26 44,94 18,94" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/>
+                  <!-- Dashed height -->
+                  <line x1="44" y1="26" x2="44" y2="94" stroke="#1e3a5f" stroke-width="1.8" stroke-dasharray="4,3"/>
+                  <polyline points="44,84 54,84 54,94" fill="none" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <!-- Labels -->
+                  <text x="74" y="111" text-anchor="middle" font-size="10" font-weight="700">10 cm (base)</text>
+                  <text x="58" y="64" text-anchor="start" font-size="9.8" font-weight="700" fill="#1e3a5f">6 cm</text>
+                  <text x="152" y="64" text-anchor="start" font-size="9.2" font-weight="600" fill="#64748b">7 cm</text>
+                  <!-- Visual diagram label in open center space -->
+                  <text x="218" y="50" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a5f">Move cut piece</text>
+                  <line x1="186" y1="60" x2="246" y2="60" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <polygon points="246,56 254,60 246,64" fill="#1e3a5f"/>
+                  <!-- Resulting Rectangle: 10 cm by 6 cm -->
+                  <rect x="282" y="26" width="96" height="68" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2"/>
+                  <rect x="352" y="26" width="26" height="68" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/>
+                  <text x="330" y="111" text-anchor="middle" font-size="10" font-weight="700">10 cm</text>
+                  <text x="275" y="64" text-anchor="end" font-size="9.8" font-weight="700" fill="#1e3a5f">6 cm</text>
+                </svg>
+              </div>
+              <div style="font-size: 9.8px; display: flex; flex-direction: column; gap: 6px;">
+                <div><strong>What do you notice?</strong><span class="full-write-line"></span><span class="full-write-line"></span></div>
+                <div><strong>What do you wonder?</strong><span class="full-write-line"></span></div>
+              </div>
+            </div>
+            <div class="callout-amber" style="font-size: 9.2px; padding: 5px 9px; margin-top: 6px;">
+              <strong>Teacher Guiding Questions:</strong> (1) Did the total area change when we moved the shaded triangle? (2) Why did we multiply by <strong>6 cm</strong> instead of the slanted side of <strong>7 cm</strong>?
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Build &amp; Decompose Your Own Visual Model</span>
+          </div>
+          <div class="card" style="padding: 8px 11px;">
+            <p style="margin: 0 0 6px 0; font-size: 9.8px;">
+              On the centimeter grid below, <strong>draw a rectangle</strong> with a base of <strong>6 units</strong> and a height of <strong>4 units</strong>. Then draw a single diagonal line across the rectangle to decompose it into <strong>two identical right triangles</strong>. Label the base, the height, and the area of <strong>one</strong> triangle.
+            </p>
+            <div class="grid-2" style="align-items: stretch;">
+              <div class="dot-grid-box" style="min-height: 112px;"></div>
+              <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 9.8px; padding: 4px 2px;">
+                <div><strong>Area of your rectangle:</strong> <span class="ost-box"></span> square units</div>
+                <div><strong>Area of ONE triangle:</strong> <span class="ost-box"></span> square units</div>
+                <div><strong>Explain why the triangle's area is half the rectangle's area:</strong>
+                  <span class="full-write-line"></span>
+                  <span class="full-write-line"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items: stretch;">
+            <div class="card" style="font-size: 9.9px; justify-content: center; gap: 9px;">
+              <p style="margin: 0;">The <strong>height</strong> of a parallelogram or triangle must always form a <span class="write-line" style="width: 78px;"></span> angle with its base.</p>
+              <p style="margin: 0;">To find the area of any <strong>triangle</strong>, multiply the base by the height and then <span class="write-line" style="width: 96px;"></span>.</p>
+            </div>
+            <div class="callout-navy" style="font-size: 9.4px; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+              <div style="font-size: 9.8px; font-weight: 800; color: #1e3a5f; text-transform: uppercase;">Important Vocabulary</div>
+              <p style="margin: 0;"><strong>Base (<em>b</em>):</strong> Any side of a parallelogram or triangle chosen as the reference edge.</p>
+              <p style="margin: 0;"><strong>Height (<em>h</em>):</strong> The shortest (perpendicular, 90&deg;) distance from the base to the opposite side or vertex.</p>
+              <p style="margin: 0;"><strong>Decompose:</strong> To break a polygon into smaller rectangles or triangles to find its area.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It (3 Entry Examples) -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry Examples — Apply the Area Formulas</span>
+          </div>
+          <div class="grid-3" style="flex: 1; font-size: 9.8px;">
+            <div class="card">
+              <div class="prob-num">1. Parallelogram Area</div>
+              <p style="margin: 3px 0;">Find the area of a parallelogram with a base of <strong>8 in.</strong> and a height of <strong>5 in.</strong></p>
+              <div class="scratch-area">Show work:</div>
+              <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+            </div>
+            <div class="card">
+              <div class="prob-num">2. Right Triangle Area</div>
+              <p style="margin: 3px 0;">Find the area of a right triangle with a base of <strong>6 cm</strong> and a height of <strong>4 cm</strong>.</p>
+              <div class="scratch-area">Show work:</div>
+              <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+            </div>
+            <div class="card">
+              <div class="prob-num">3. Triangle Area</div>
+              <p style="margin: 3px 0;">Find the area of a triangle with a base of <strong>10 ft</strong> and a height of <strong>7 ft</strong>.</p>
+              <div class="scratch-area">Show work:</div>
+              <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: DAY 1 — FOUNDATIONAL DOK 1 PRACTICE (2-COLUMN CARDS)        -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 1, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Area of Parallelograms &amp; Triangles &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.1</span>
+            <span class="calc-badge">Calculator Allowed</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; font-size: 9.8px;">
+
+          <!-- Card 1: Parallelogram with Slanted Distractor -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">1. Parallelogram Area</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 166 86" style="width: 142px; flex-shrink: 0;">
+                <polygon points="36,14 134,14 110,68 12,68" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="36" y1="14" x2="36" y2="68" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polyline points="36,59 45,59 45,68" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="62" y="82" text-anchor="middle" font-size="9.5" font-weight="700">11 m</text>
+                <text x="50" y="45" text-anchor="start" font-size="9.5" font-weight="700">6 m</text>
+                <text x="134" y="47" text-anchor="start" font-size="9" font-weight="600" fill="#475569">8 m</text>
+              </svg>
+              <div style="flex: 1;">What is the area, in square meters, of the parallelogram shown?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> m&sup2;</div>
+          </div>
+
+          <!-- Card 2: Right Triangle (Mirrors Ohio Released Item) -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">2. Right Triangle Area</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 140 86" style="width: 126px; flex-shrink: 0;">
+                <polygon points="38,12 38,68 122,68" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.8"/>
+                <polyline points="38,58 48,58 48,68" fill="none" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="20" y="45" text-anchor="middle" font-size="9.5" font-weight="700">14 cm</text>
+                <text x="80" y="82" text-anchor="middle" font-size="9.5" font-weight="700">6 cm</text>
+              </svg>
+              <div style="flex: 1;">What is the area, in square centimeters (cm&sup2;), of the right triangle shown?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <!-- Card 3: Acute Triangle with Distractor Sides -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">3. Acute Triangle Area</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 166 86" style="width: 142px; flex-shrink: 0;">
+                <polygon points="24,68 140,68 78,14" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="78" y1="14" x2="78" y2="68" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polyline points="78,59 87,59 87,68" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="82" y="82" text-anchor="middle" font-size="9.5" font-weight="700">12 in.</text>
+                <text x="92" y="47" text-anchor="start" font-size="9.5" font-weight="700">5 in.</text>
+                <text x="38" y="34" text-anchor="end" font-size="8.8" fill="#475569">7 in.</text>
+                <text x="122" y="34" text-anchor="start" font-size="8.8" fill="#475569">8 in.</text>
+              </svg>
+              <div style="flex: 1;">What is the area, in square inches, of the triangle shown?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <!-- Card 4: Table Fill-In -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">4. Parallelogram Area Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 5px 0;">Complete the table to show the area of each parallelogram.</p>
+            <table class="std-table" style="margin-bottom: 4px;">
+              <thead>
+                <tr><th>Base (ft)</th><th>Height (ft)</th><th>Area (sq ft)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>7</td><td>4</td><td style="height: 22px;"></td></tr>
+                <tr><td>9</td><td>5</td><td style="height: 22px;"></td></tr>
+                <tr><td>6</td><td>8</td><td style="height: 22px;"></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Card 5: Multi-Select (SATA) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Shapes with Area 24</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin: 0 0 6px 0;">Select <strong>all</strong> figures that have an area of <strong>24 square units</strong>.</p>
+              <div style="display: flex; flex-direction: column; gap: 5px; font-size: 9.4px;">
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;A parallelogram with base 6 units and height 4 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;A triangle with base 8 units and height 6 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;A triangle with base 6 units and height 4 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;A rectangle with length 12 units and width 2 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;A parallelogram with base 8 units and height 4 units</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Obtuse Triangle with Outside Height -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">6. Obtuse Triangle Area</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 158 86" style="width: 140px; flex-shrink: 0;">
+                <polygon points="16,68 96,68 134,16" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="96" y1="68" x2="134" y2="68" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+                <line x1="134" y1="16" x2="134" y2="68" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polyline points="125,68 125,59 134,59" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="56" y="82" text-anchor="middle" font-size="9.5" font-weight="700">9 ft</text>
+                <text x="148" y="46" text-anchor="middle" font-size="9.5" font-weight="700">4 ft</text>
+                <text x="108" y="38" text-anchor="end" font-size="8.8" fill="#475569">6 ft</text>
+              </svg>
+              <div style="flex: 1;">What is the area, in square feet, of the obtuse triangle shown?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <!-- Card 7: Decimal Base Parallelogram -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">7. Decimal Dimensions</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0 0 4px 0;">A parallelogram-shaped tile has a base of <strong>4.5 cm</strong> and a perpendicular height of <strong>4 cm</strong>. What is the area, in square centimeters, of the tile?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <!-- Card 8: Multiple Choice Formula Identification -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Triangle Area Formula</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin: 0 0 8px 0;">Which formula can always be used to find the area, <em>A</em>, of a triangle with base <em>b</em> and perpendicular height <em>h</em>?</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 9.8px; padding-left: 4px;">
+                <div><strong>A.</strong> <em>A</em> = <em>b</em> + <em>h</em></div>
+                <div><strong>B.</strong> <em>A</em> = <em>b</em> &times; <em>h</em></div>
+                <div><strong>C.</strong> <em>A</em> = &frac12; &times; <em>b</em> &times; <em>h</em></div>
+                <div><strong>D.</strong> <em>A</em> = 2 &times; <em>b</em> &times; <em>h</em></div>
+              </div>
+            </div>
+            <div class="answer-row">Circle your choice above or write letter: <span class="ost-box" style="min-width: 38px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: DAY 1 — COMMON MISCONCEPTIONS & CONSOLIDATED NOTES          -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 1, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.1</span>
+            <span class="calc-badge">Calculator Allowed</span>
+          </div>
+        </div>
+
+        <div class="callout-amber" style="font-size: 9.8px; margin-bottom: 9px;">
+          <strong>Top 2 Traps to Avoid:</strong> (1) Multiplying by a <strong>slanted side length</strong> instead of the <strong>perpendicular (90&deg;) height</strong>. (2) Forgetting to <strong>divide by 2</strong> (multiply by &frac12;) when finding the area of a triangle.
+        </div>
+
+        <!-- 4 Error Analysis Cards (2x2 Grid) -->
+        <div class="section-bar">
+          <span class="section-pill">Spot &amp; Fix</span>
+          <span class="section-heading">Error Analysis — Find the Mistake and Show the Correct Area</span>
+        </div>
+
+        <div class="grid-2" style="gap: 10px; margin-bottom: 11px; font-size: 9.6px;">
+          <!-- Error 1 -->
+          <div class="card" style="min-height: 185px;">
+            <div class="card-top"><span class="prob-num">1. Mia's Parallelogram</span><span class="item-tag">Trap #1</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 148 74" style="width: 126px; flex-shrink: 0;">
+                <polygon points="30,12 114,12 94,58 10,58" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="30" y1="12" x2="30" y2="58" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <polyline points="30,50 38,50 38,58" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="54" y="70" text-anchor="middle" font-size="9" font-weight="700">9 cm</text>
+                <text x="44" y="40" text-anchor="start" font-size="9" font-weight="700">4 cm</text>
+                <text x="114" y="40" text-anchor="start" font-size="8.8" fill="#dc2626" font-weight="700">5 cm</text>
+              </svg>
+              <p style="margin: 0;">Mia wrote <strong>9 &times; 5 = 45 cm&sup2;</strong>. Explain Mia's mistake and find the correct area.</p>
+            </div>
+            <div class="scratch-area" style="min-height: 44px;">Mistake &amp; correct work:</div>
+            <div class="answer-row">Correct area: <span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <!-- Error 2 -->
+          <div class="card" style="min-height: 185px;">
+            <div class="card-top"><span class="prob-num">2. Devon's Triangle</span><span class="item-tag">Trap #2</span></div>
+            <p style="margin: 0 0 4px 0;">A triangle has a base of <strong>8 inches</strong> and a perpendicular height of <strong>7 inches</strong>. Devon calculated the area as <strong>8 &times; 7 = 56 square inches</strong>. What step did Devon forget, and what is the correct area?</p>
+            <div class="scratch-area" style="min-height: 54px;">Mistake &amp; correct work:</div>
+            <div class="answer-row">Correct area: <span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <!-- Error 3 -->
+          <div class="card" style="min-height: 185px;">
+            <div class="card-top"><span class="prob-num">3. Carlos's Right Triangle</span><span class="item-tag">Trap #1</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 132 74" style="width: 116px; flex-shrink: 0;">
+                <polygon points="28,12 28,58 112,58" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.6"/>
+                <polyline points="28,50 36,50 36,58" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="15" y="40" text-anchor="middle" font-size="9" font-weight="700">6 ft</text>
+                <text x="70" y="70" text-anchor="middle" font-size="9" font-weight="700">8 ft</text>
+                <text x="80" y="30" text-anchor="start" font-size="8.5" fill="#dc2626" font-weight="700">10 ft</text>
+              </svg>
+              <p style="margin: 0;">Carlos wrote <strong>&frac12; &times; 10 &times; 6 = 30 sq ft</strong>. Why should Carlos NOT use 10 ft as the base with 6 ft?</p>
+            </div>
+            <div class="scratch-area" style="min-height: 44px;">Mistake &amp; correct work:</div>
+            <div class="answer-row">Correct area: <span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <!-- Error 4 -->
+          <div class="card" style="min-height: 185px;">
+            <div class="card-top"><span class="prob-num">4. Sofia's Obtuse Triangle</span><span class="item-tag">Base Length</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 136 74" style="width: 120px; flex-shrink: 0;">
+                <polygon points="12,58 72,58 114,14" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="72" y1="58" x2="114" y2="58" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <line x1="114" y1="14" x2="114" y2="58" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <polyline points="106,58 106,50 114,50" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="42" y="70" text-anchor="middle" font-size="9" font-weight="700">5 m</text>
+                <text x="93" y="70" text-anchor="middle" font-size="8.5" fill="#dc2626" font-weight="700">3 m</text>
+                <text x="125" y="40" text-anchor="middle" font-size="9" font-weight="700">6 m</text>
+              </svg>
+              <p style="margin: 0;">Sofia added <strong>5 + 3 = 8 m</strong> for the base. Why is the true base only <strong>5 m</strong>? Find the correct area.</p>
+            </div>
+            <div class="scratch-area" style="min-height: 44px;">Mistake &amp; correct work:</div>
+            <div class="answer-row">Correct area: <span class="ost-box"></span> m&sup2;</div>
+          </div>
+        </div>
+
+        <!-- BTC Consolidated Notes -->
+        <div style="flex: 1; display: flex; flex-direction: column; border: 2px solid #1e3a5f; border-radius: 8px; padding: 10px 12px; background: #f8fafc;">
+          <div style="font-size: 11.2px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; margin-bottom: 8px;">
+            What I Need to Remember <span style="font-weight: 600; text-transform: none; color: #475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex: 1; align-items: stretch;">
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">My Big Idea</div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">My Own Labeled Example</div>
+              <div class="dot-grid-box" style="min-height: 150px;"></div>
+            </div>
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">Don't Fall For This Trap!</div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px; font-size: 10.5px; color: #1e3a5f; font-weight: 700;">
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1          -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 1, Day 2</h1>
+              <p class="page-subtitle">Area of Parallelograms &amp; Triangles &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.G.1</span>
+              <span class="calc-badge">Calculator Allowed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up (6 Explicit Questions, No Arrows) -->
+        <div style="margin-bottom: 6px;">
+          <div class="section-bar" style="margin-bottom: 4px;">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Rectangle Area, Halving &amp; Perpendicular Lines</span>
+          </div>
+          <div class="grid-2" style="gap: 6px; font-size: 9.4px;">
+            <div class="card" style="padding: 4px 8px;">
+              <div><strong>1.</strong> What is the area of a rectangle with a length of <strong>9 cm</strong> and a width of <strong>4 cm</strong>?</div>
+              <div class="answer-row" style="margin-top: 2px;"><span class="ost-box" style="height: 19px;"></span> cm&sup2;</div>
+            </div>
+            <div class="card" style="padding: 4px 8px;">
+              <div><strong>2.</strong> What is the area of a rectangle with a length of <strong>12 ft</strong> and a width of <strong>5 ft</strong>?</div>
+              <div class="answer-row" style="margin-top: 2px;"><span class="ost-box" style="height: 19px;"></span> sq ft</div>
+            </div>
+            <div class="card" style="padding: 4px 8px;">
+              <div><strong>3.</strong> What is <strong>one-half of 36</strong>?</div>
+              <div class="answer-row" style="margin-top: 2px;"><span class="ost-box" style="height: 19px;"></span></div>
+            </div>
+            <div class="card" style="padding: 4px 8px;">
+              <div><strong>4.</strong> What is <strong>one-half of 54</strong>?</div>
+              <div class="answer-row" style="margin-top: 2px;"><span class="ost-box" style="height: 19px;"></span></div>
+            </div>
+            <div class="card" style="padding: 4px 8px;">
+              <div><strong>5.</strong> What angle measure does a perpendicular height always form with the base?</div>
+              <div class="answer-row" style="margin-top: 2px;"><span class="ost-box" style="height: 19px;"></span> degrees</div>
+            </div>
+            <div class="card" style="padding: 4px 8px;">
+              <div><strong>6.</strong> A rectangle has an area of <strong>48 square inches</strong> and a length of <strong>8 inches</strong>. What is its width?</div>
+              <div class="answer-row" style="margin-top: 2px;"><span class="ost-box" style="height: 19px;"></span> in.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Explicit Bridge -->
+        <div class="callout-navy" style="margin-bottom: 6px; padding: 5px 10px;">
+          <div style="font-size: 9.8px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; margin-bottom: 2px;">2. How This Connects — From Rectangles to Parallelograms &amp; Triangles</div>
+          <p style="margin: 0 0 3px 0; font-size: 9.4px;">
+            Every <strong>parallelogram</strong> can be cut and rearranged into a rectangle with the exact same base and perpendicular height (<strong><em>A</em> = <em>b</em> &times; <em>h</em></strong>). Every <strong>triangle</strong> is exactly half of a parallelogram with the same base and height (<strong><em>A</em> = &frac12; &times; <em>b</em> &times; <em>h</em></strong>).
+          </p>
+          <div style="display: flex; justify-content: space-around; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 8px; font-size: 9.4px; font-weight: 700; color: #1e3a5f;">
+            <span>Rectangle: <em>A</em> = <em>l</em> &times; <em>w</em></span>
+            <span>|</span>
+            <span>Parallelogram: <em>A</em> = <em>b</em> &times; <em>h</em></span>
+            <span>|</span>
+            <span>Triangle: <em>A</em> = &frac12; &times; <em>b</em> &times; <em>h</em></span>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Set (4 Full-Width Roomy Work Boxes) -->
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">3. Guided DOK 1 Set</span>
+            <span class="section-heading">Full-Width Work Boxes — Show Every Step Clearly</span>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.5px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">1. Guided Parallelogram</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A parallelogram has a base of <strong>13 feet</strong>, a perpendicular height of <strong>6 feet</strong>, and a slanted side length of <strong>7.5 feet</strong>. What is the area, in square feet, of the parallelogram?</p>
+            <div class="scratch-area" style="min-height: 28px; margin: 3px 0;">Formula &amp; work:</div>
+            <div class="answer-row" style="margin-top: 2px;">Area = <span class="ost-box" style="height: 19px;"></span> square feet</div>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.5px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">2. Guided Right Triangle with Decimal Height</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A right triangle has a horizontal base of <strong>10 centimeters</strong> and a vertical height of <strong>7.5 centimeters</strong>. What is the area, in square centimeters, of the right triangle?</p>
+            <div class="scratch-area" style="min-height: 28px; margin: 3px 0;">Formula &amp; work:</div>
+            <div class="answer-row" style="margin-top: 2px;">Area = <span class="ost-box" style="height: 19px;"></span> cm&sup2;</div>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.5px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">3. Guided Triangle Garden</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A triangular flower bed has a base of <strong>14 meters</strong> and a perpendicular height of <strong>9 meters</strong>. What is the area, in square meters, of the flower bed?</p>
+            <div class="scratch-area" style="min-height: 28px; margin: 3px 0;">Formula &amp; work:</div>
+            <div class="answer-row" style="margin-top: 2px;">Area = <span class="ost-box" style="height: 19px;"></span> square meters</div>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.5px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">4. Finding a Missing Height</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A parallelogram has an area of <strong>56 square inches</strong> and a base of <strong>8 inches</strong>. What is the perpendicular height, in inches, of the parallelogram?</p>
+            <div class="scratch-area" style="min-height: 28px; margin: 3px 0;">Formula &amp; work:</div>
+            <div class="answer-row" style="margin-top: 2px;">Height = <span class="ost-box" style="height: 19px;"></span> inches</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (2-COLUMN CARDS)  -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 1, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice &middot; OST-Style Items</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.1</span>
+            <span class="calc-badge">Calculator Allowed</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; font-size: 9.8px;">
+
+          <!-- Card 1 -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">1. Decimal Parallelogram</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A parallelogram has a base of <strong>8.5 meters</strong> and a perpendicular height of <strong>4 meters</strong>. What is the area, in square meters, of the parallelogram?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> m&sup2;</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">2. Triangle Area</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A triangle has a base of <strong>16 centimeters</strong> and a perpendicular height of <strong>5 centimeters</strong>. What is the area, in square centimeters, of the triangle?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <!-- Card 3: Right Triangle with Hypotenuse Distractor -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">3. Right Triangle with Three Labels</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 144 82" style="width: 126px; flex-shrink: 0;">
+                <polygon points="32,12 32,64 126,64" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.8"/>
+                <polyline points="32,55 41,55 41,64" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="16" y="42" text-anchor="middle" font-size="9" font-weight="700">9 in.</text>
+                <text x="79" y="77" text-anchor="middle" font-size="9" font-weight="700">12 in.</text>
+                <text x="90" y="34" text-anchor="start" font-size="8.8" fill="#475569">15 in.</text>
+              </svg>
+              <div style="flex: 1;">What is the area, in square inches, of the right triangle shown?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <!-- Card 4: Triangle Table Fill-In -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">4. Triangle Area Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 5px 0;">Complete the table to show the area of each triangle.</p>
+            <table class="std-table">
+              <thead>
+                <tr><th>Base (cm)</th><th>Height (cm)</th><th>Area (cm&sup2;)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>10</td><td>6</td><td style="height: 22px;"></td></tr>
+                <tr><td>8</td><td>9</td><td style="height: 22px;"></td></tr>
+                <tr><td>12</td><td>7</td><td style="height: 22px;"></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Card 5: Parallelogram with Slanted Side -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">5. Banner Parallelogram</span><span class="item-tag">Equation Response</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 160 80" style="width: 136px; flex-shrink: 0;">
+                <polygon points="34,14 130,14 108,62 12,62" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="34" y1="14" x2="34" y2="62" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <polyline points="34,53 43,53 43,62" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="62" y="75" text-anchor="middle" font-size="9" font-weight="700">15 ft</text>
+                <text x="48" y="42" text-anchor="start" font-size="9" font-weight="700">4 ft</text>
+                <text x="132" y="44" text-anchor="start" font-size="8.8" fill="#475569">5 ft</text>
+              </svg>
+              <div style="flex: 1;">What is the area, in square feet, of the parallelogram banner?</div>
+            </div>
+            <div class="scratch-area" style="min-height: 36px;">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <!-- Card 6: Obtuse Triangle -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">6. Obtuse Triangle</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">An obtuse triangle has a base of <strong>7 centimeters</strong> and a perpendicular height of <strong>8 centimeters</strong> measured outside the triangle. What is the area, in square centimeters, of the triangle?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cm&sup2;</div>
+          </div>
+
+          <!-- Card 7: Missing Height of a Triangle -->
+          <div class="card">
+            <div class="card-top"><span class="prob-num">7. Missing Triangle Height</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A triangle has an area of <strong>30 square feet</strong> and a base of <strong>10 feet</strong>. What is the perpendicular height, in feet, of the triangle?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> ft</div>
+          </div>
+
+          <!-- Card 8: Select All That Apply -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Shapes with Area 36</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin: 0 0 6px 0;">Select <strong>all</strong> figures that have an area of <strong>36 square units</strong>.</p>
+              <div style="display: flex; flex-direction: column; gap: 5px; font-size: 9.4px;">
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;A rectangle with length 9 units and width 4 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;A parallelogram with base 12 units and height 3 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;A triangle with base 12 units and height 6 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;A triangle with base 9 units and height 4 units</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;A parallelogram with base 9 units and height 8 units</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & LOOK-AHEAD      -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 1, Day 3</h1>
+              <p class="page-subtitle">Area of Parallelograms &amp; Triangles &middot; Guided DOK 2, Quick Check &amp; Look-Ahead Pre-Teach</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.G.1</span>
+              <span class="calc-badge">Calculator Allowed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 Application (2 Full-Width Roomy Work Boxes) -->
+        <div style="margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">1. Guided DOK 2 Application</span>
+            <span class="section-heading">Decomposing Composite Polygons (OST-Style)</span>
+          </div>
+
+          <!-- DOK 2 #1: L-Shaped Patio (Mirrors Ohio DOK 2 Released Item) -->
+          <div class="work-box" style="font-size: 9.6px;">
+            <div class="card-top"><span class="prob-num">1. Area of an L-Shaped Patio</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <div style="display: grid; grid-template-columns: 155px 1fr; gap: 12px; align-items: center;">
+              <svg viewBox="0 0 155 112" style="width: 150px;">
+                <!-- L-shape: left 10 ft, bottom 8 ft, right 4 ft, inner horizontal 5 ft -->
+                <polygon points="30,12 66,12 66,60 126,60 126,96 30,96" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="66" y1="60" x2="66" y2="96" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <text x="15" y="57" text-anchor="middle" font-size="9.5" font-weight="700">10 ft</text>
+                <text x="78" y="109" text-anchor="middle" font-size="9.5" font-weight="700">8 ft</text>
+                <text x="140" y="81" text-anchor="middle" font-size="9.5" font-weight="700">4 ft</text>
+                <text x="96" y="53" text-anchor="middle" font-size="9.5" font-weight="700">5 ft</text>
+              </svg>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <p style="margin: 0;">An L-shaped patio with side lengths in feet is shown. <strong>Step 1:</strong> Find the missing top width (8 &minus; 5). <strong>Step 2:</strong> Find the area of each rectangle and add them together. What is the total area, in square feet, of the patio?</p>
+                <div class="scratch-area" style="min-height: 46px;">Show both rectangles and total sum:</div>
+                <div class="answer-row">Total Area = <span class="ost-box"></span> square feet</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOK 2 #2: Composite House / Garden -->
+          <div class="work-box" style="font-size: 9.6px;">
+            <div class="card-top"><span class="prob-num">2. Composite Wall (Rectangle + Triangle)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <div style="display: grid; grid-template-columns: 155px 1fr; gap: 12px; align-items: center;">
+              <svg viewBox="0 0 155 104" style="width: 150px;">
+                <!-- Rectangle 12m x 5m (x=22..130, y=46..88) + Triangle height 4m (top at 76,12) -->
+                <rect x="22" y="46" width="108" height="42" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
+                <polygon points="22,46 130,46 76,12" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="76" y1="12" x2="76" y2="46" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <polyline points="76,38 84,38 84,46" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="76" y="101" text-anchor="middle" font-size="9.5" font-weight="700">12 m</text>
+                <text x="11" y="70" text-anchor="middle" font-size="9.5" font-weight="700">5 m</text>
+                <text x="92" y="33" text-anchor="start" font-size="9.5" font-weight="700">4 m</text>
+              </svg>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <p style="margin: 0;">The front of a shed is made of a rectangle and a triangle as shown. <strong>Step 1:</strong> Find the area of the rectangle. <strong>Step 2:</strong> Find the area of the triangle, then add both areas. What is the total area, in square meters?</p>
+                <div class="scratch-area" style="min-height: 46px;">Show rectangle area, triangle area, and sum:</div>
+                <div class="answer-row">Total Area = <span class="ost-box"></span> square meters</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check (4 Explicit Questions, Zero Arrows) -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In Your Fluency Points</span>
+          </div>
+          <div class="grid-2" style="gap: 8px; font-size: 9.5px;">
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>1.</strong> What is the area of a parallelogram with a base of <strong>12 cm</strong> and a height of <strong>7 cm</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 20px;"></span> cm&sup2;</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>2.</strong> What is the area of a triangle with a base of <strong>14 in.</strong> and a height of <strong>6 in.</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 20px;"></span> sq in.</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>3.</strong> A parallelogram has an area of <strong>45 sq ft</strong> and a height of <strong>5 ft</strong>. What is its base?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 20px;"></span> ft</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>4.</strong> A right triangle has perpendicular legs of <strong>5 m</strong> and <strong>12 m</strong> and a slanted side of <strong>13 m</strong>. What is its area?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 20px;"></span> m&sup2;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Unit 1 Look-Ahead Pre-Teach (Proportional Patterns -> Ratios) -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Look-Ahead Pre-Teach</span>
+            <span class="section-heading">Tile Pattern Table — Getting Ready for Ratios</span>
+          </div>
+          <div class="work-box" style="flex: 1; font-size: 9.6px; background: #f8fafc;">
+            <p style="margin: 0 0 6px 0;">
+              A floor designer builds a tile border where <strong>every 1 row</strong> uses <strong>2 blue tiles</strong> and <strong>3 yellow tiles</strong>. Complete the table below for 2, 3, and 5 rows, then answer the two questions.
+            </p>
+            <table class="std-table" style="background: #ffffff; margin-bottom: 7px;">
+              <thead>
+                <tr><th>Number of Rows</th><th>1</th><th>2</th><th>3</th><th>5</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Blue Tiles</th><td>2</td><td style="height: 22px;"></td><td></td><td></td></tr>
+                <tr><th>Yellow Tiles</th><td>3</td><td style="height: 22px;"></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <div class="grid-2" style="gap: 10px; margin-bottom: 6px;">
+              <div><strong>A.</strong> How many yellow tiles are needed when the border uses <strong>10 blue tiles</strong>? <span class="ost-box" style="height: 20px;"></span> yellow tiles</div>
+              <div><strong>B.</strong> If the designer builds a border with <strong>8 rows</strong>, how many blue tiles and yellow tiles are needed? <span class="ost-box" style="min-width: 34px; height: 20px;"></span> blue, <span class="ost-box" style="min-width: 34px; height: 20px;"></span> yellow</div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end;">
+              <div><strong>C.</strong> Describe the multiplicative pattern you used to complete the table and find the tiles for 8 rows:</div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 1, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.G.1</span>
+            <span class="calc-badge">Calculator Allowed</span>
+          </div>
+        </div>
+
+        <!-- Extended DOK 2 (3 Full-Width Roomy Work Boxes) -->
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step &amp; Composite Area Problems</span>
+          </div>
+
+          <!-- Extended DOK 2 #1: Trapezoid Banner -->
+          <div class="work-box" style="font-size: 9.6px;">
+            <div class="card-top"><span class="prob-num">1. Decomposing a Trapezoid Banner</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <div style="display: grid; grid-template-columns: 175px 1fr; gap: 12px; align-items: center;">
+              <svg viewBox="0 0 175 88" style="width: 170px;">
+                <!-- Trapezoid: top 8 in., bottom 14 in. (3 + 8 + 3), height 6 in. -->
+                <polygon points="44,14 132,14 162,68 14,68" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+                <line x1="44" y1="14" x2="44" y2="68" stroke="#1e3a5f" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <line x1="132" y1="14" x2="132" y2="68" stroke="#1e3a5f" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <polyline points="44,60 52,60 52,68" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
+                <text x="88" y="11" text-anchor="middle" font-size="9" font-weight="700">8 in.</text>
+                <text x="29" y="81" text-anchor="middle" font-size="9" font-weight="700">3 in.</text>
+                <text x="88" y="81" text-anchor="middle" font-size="9" font-weight="700">8 in.</text>
+                <text x="147" y="81" text-anchor="middle" font-size="9" font-weight="700">3 in.</text>
+                <text x="60" y="45" text-anchor="start" font-size="9" font-weight="700">6 in.</text>
+              </svg>
+              <div>
+                <p style="margin: 0;">A trapezoid banner is decomposed into one center rectangle and two identical right triangles as shown. What is the total area, in square inches, of the banner?</p>
+                <div class="scratch-area" style="min-height: 44px;">Show work:</div>
+                <div class="answer-row">Total Area = <span class="ost-box"></span> square inches</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extended DOK 2 #2: Comparing Two Triangular Flags -->
+          <div class="work-box" style="font-size: 9.6px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Two Triangular Flags</span><span class="item-tag">DOK 2 &middot; Comparison</span></div>
+            <p style="margin: 0;"><strong>Flag A</strong> is a triangle with a base of <strong>9.5 feet</strong> and a height of <strong>4 feet</strong>. <strong>Flag B</strong> is a triangle with a base of <strong>7.5 feet</strong> and a height of <strong>6 feet</strong>. Which flag has the greater area, and by how many square feet?</p>
+            <div class="scratch-area" style="min-height: 52px;">Find the area of Flag A, the area of Flag B, and the difference:</div>
+            <div class="answer-row">Greater flag: <span class="ost-box" style="min-width: 72px;"></span> by <span class="ost-box"></span> square feet</div>
+          </div>
+
+          <!-- Extended DOK 2 #3: Wall Minus Triangular Window -->
+          <div class="work-box" style="font-size: 9.6px;">
+            <div class="card-top"><span class="prob-num">3. Painting Around a Triangular Window</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin: 0;">A rectangular wall measures <strong>14 feet</strong> long and <strong>9 feet</strong> tall. Inside the wall is a triangular window with a base of <strong>4 feet</strong> and a height of <strong>3 feet</strong> that will not be painted. What is the area, in square feet, of the wall that needs to be painted?</p>
+            <div class="scratch-area" style="min-height: 52px;">Show work (wall area minus window area):</div>
+            <div class="answer-row">Painted Area = <span class="ost-box"></span> square feet</div>
+          </div>
+        </div>
+
+        <!-- MANDATORY DOK 3 STRATEGIC THINKING SECTION -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+            <span class="section-heading">Multi-Step Problem &amp; Mathematical Justification</span>
+          </div>
+          <div class="callout-dok3" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; font-size: 9.6px;">
+            <div class="card-top">
+              <span class="prob-num" style="color: #7c2d12;">4. Area of a Shaded Park Section</span>
+              <span class="item-tag" style="background: #ffedd5; border-color: #fdba74; color: #7c2d12;">DOK 3 &middot; Justify &amp; Compare Methods</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 185px 1fr; gap: 12px; align-items: start; margin-bottom: 6px;">
+              <!-- Mirrors Ohio DOK 3 Released Item "Calculate Area of a Section of Land" -->
+              <svg viewBox="0 0 185 138" style="width: 180px;">
+                <!-- Outer right trapezoid: bottom y=114 from x=28 to x=148 (60 yd: 20 yd = 40px, 40 yd = 80px)
+                     left vertical: 30 yd = 42px -> top-left at (28, 72)
+                     right vertical: 70 yd = 98px -> top-right at (148, 16)
+                     unshaded bottom-left triangle: (28,72), (28,114), (68,114) -->
+                <polygon points="28,72 148,16 148,114 68,114" fill="#cbd5e1" stroke="#1e3a5f" stroke-width="1.8"/>
+                <polygon points="28,72 28,114 68,114" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.8"/>
+                <!-- Right angle markers at bottom-left and bottom-right -->
+                <polyline points="28,105 37,105 37,114" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                <polyline points="139,114 139,105 148,105" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                <!-- Labels -->
+                <text x="14" y="96" text-anchor="middle" font-size="9" font-weight="700">30 yd</text>
+                <text x="48" y="128" text-anchor="middle" font-size="9" font-weight="700">20 yd</text>
+                <text x="108" y="128" text-anchor="middle" font-size="9" font-weight="700">40 yd</text>
+                <text x="166" y="68" text-anchor="middle" font-size="9" font-weight="700">70 yd</text>
+                <text x="108" y="78" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e3a5f">Shaded Grass</text>
+              </svg>
+              <div style="display: flex; flex-direction: column; gap: 5px;">
+                <p style="margin: 0;">The diagram shows a city park plot measured in yards (yd). The unshaded white triangle in the bottom-left corner is a paved playground, and the shaded region is grass.</p>
+                <p style="margin: 0;"><strong>Part A:</strong> What is the area, in square yards, of the <strong>shaded grassy region</strong>? <span class="ost-box" style="height: 21px;"></span> square yards</p>
+                <p style="margin: 0;"><strong>Part B:</strong> Show your multi-step work and write a <strong>mathematical explanation that justifies your answer</strong>. Then explain <strong>a second way</strong> you could decompose the figure into rectangles and triangles to verify your result.</p>
+              </div>
+            </div>
+            <div style="background: #ffffff; border: 1.25px solid #fdba74; border-radius: 6px; padding: 6px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: TEACHER ANSWER KEY (PAGES 1–4)                              -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 1 (Pages 1–4)</div>
+          </div>
+          <span class="std-badge" style="background: #ffffff;">Ohio Standard: 6.G.1</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Cutting and moving the left triangle turns the parallelogram into a 10 cm &times; 6 cm rectangle with area <strong>60 cm&sup2;</strong>. The slanted 7 cm side is NOT perpendicular to the base, so it is not the height.</li>
+            <li><strong>2. Draw It:</strong> Rectangle area = 6 &times; 4 = <strong>24 square units</strong>. One triangle = 24 &divide; 2 = <strong>12 square units</strong>. Two identical right triangles compose the full rectangle, so each triangle is exactly half the rectangle's area.</li>
+            <li><strong>3. Define It:</strong> (1) <strong>90&deg; (or right)</strong> angle; (2) <strong>divide by 2 (or multiply by &frac12;)</strong>.</li>
+            <li><strong>4. Do It:</strong> 1) 8 &times; 5 = <strong>40 sq in.</strong> &nbsp;|&nbsp; 2) &frac12; &times; 6 &times; 4 = <strong>12 cm&sup2;</strong> &nbsp;|&nbsp; 3) &frac12; &times; 10 &times; 7 = <strong>35 sq ft</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 11 &times; 6 = <strong>66 m&sup2;</strong> <em>(8 m is a slanted-side distractor)</em>.</li>
+            <li><strong>2.</strong> &frac12; &times; 6 &times; 14 = <strong>42 cm&sup2;</strong>.</li>
+            <li><strong>3.</strong> &frac12; &times; 12 &times; 5 = <strong>30 sq in.</strong> <em>(7 in. and 8 in. are slanted-side distractors)</em>.</li>
+            <li><strong>4.</strong> Table rows: <strong>28</strong> sq ft; <strong>45</strong> sq ft; <strong>48</strong> sq ft.</li>
+            <li><strong>5.</strong> <strong>A, B, D</strong> <em>(C has area 12; E has area 32)</em>.</li>
+            <li><strong>6.</strong> &frac12; &times; 9 &times; 4 = <strong>18 sq ft</strong> <em>(6 ft is a slanted-side distractor)</em>.</li>
+            <li><strong>7.</strong> 4.5 &times; 4 = <strong>18 cm&sup2;</strong>.</li>
+            <li><strong>8.</strong> <strong>C</strong> (<em>A</em> = &frac12; &times; <em>b</em> &times; <em>h</em>).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1. Mia:</strong> Used the slanted side (5 cm) instead of the perpendicular height (4 cm). Correct area: 9 &times; 4 = <strong>36 cm&sup2;</strong>.</li>
+            <li><strong>2. Devon:</strong> Forgot to divide by 2 (found the area of a parallelogram/rectangle instead of a triangle). Correct area: &frac12; &times; 8 &times; 7 = <strong>28 sq in.</strong></li>
+            <li><strong>3. Carlos:</strong> 10 ft (hypotenuse) and 6 ft are not perpendicular; base and height must meet at a 90&deg; angle (8 ft and 6 ft). Correct area: &frac12; &times; 8 &times; 6 = <strong>24 sq ft</strong>.</li>
+            <li><strong>4. Sofia:</strong> The 3 m dashed segment is outside the triangle and only extends the base line to meet the height; the triangle's own base is 5 m. Correct area: &frac12; &times; 5 &times; 6 = <strong>15 m&sup2;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> 1) <strong>36 cm&sup2;</strong> &nbsp;|&nbsp; 2) <strong>60 sq ft</strong> &nbsp;|&nbsp; 3) <strong>18</strong> &nbsp;|&nbsp; 4) <strong>27</strong> &nbsp;|&nbsp; 5) <strong>90 degrees</strong> &nbsp;|&nbsp; 6) 48 &divide; 8 = <strong>6 in.</strong></li>
+            <li><strong>Guided DOK 1:</strong>
+              <br>1) 13 &times; 6 = <strong>78 sq ft</strong> <em>(ignore slanted 7.5 ft)</em>.
+              <br>2) &frac12; &times; 10 &times; 7.5 = <strong>37.5 cm&sup2;</strong>.
+              <br>3) &frac12; &times; 14 &times; 9 = <strong>63 m&sup2;</strong>.
+              <br>4) 56 &divide; 8 = <strong>7 in.</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1 Teacher Answer Key</span>
+        <span>Key Page 1 of 2 (Page 8)</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 9: TEACHER ANSWER KEY (PAGES 5–7 + DOK 3 RUBRIC)               -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page last-visible" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 1 (Pages 5–7 &amp; DOK 3 Rubric)</div>
+          </div>
+          <span class="std-badge" style="background: #ffffff;">Ohio Standard: 6.G.1</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 8.5 &times; 4 = <strong>34 m&sup2;</strong>.</li>
+            <li><strong>2.</strong> &frac12; &times; 16 &times; 5 = <strong>40 cm&sup2;</strong>.</li>
+            <li><strong>3.</strong> &frac12; &times; 12 &times; 9 = <strong>54 sq in.</strong> <em>(15 in. is the hypotenuse distractor)</em>.</li>
+            <li><strong>4.</strong> Table rows: <strong>30</strong> cm&sup2;; <strong>36</strong> cm&sup2;; <strong>42</strong> cm&sup2;.</li>
+            <li><strong>5.</strong> 15 &times; 4 = <strong>60 sq ft</strong> <em>(5 ft is the slanted-side distractor)</em>.</li>
+            <li><strong>6.</strong> &frac12; &times; 7 &times; 8 = <strong>28 cm&sup2;</strong>.</li>
+            <li><strong>7.</strong> &frac12; &times; 10 &times; <em>h</em> = 30 &rarr; 5<em>h</em> = 30 &rarr; <strong>6 ft</strong>.</li>
+            <li><strong>8.</strong> <strong>A, B, C</strong> <em>(D has area 18; E has area 72)</em>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Look-Ahead Pre-Teach</h3>
+          <ul class="key-list">
+            <li><strong>1. L-Shaped Patio:</strong> Top width = 8 &minus; 5 = 3 ft. Vertical split: (3 &times; 10) + (5 &times; 4) = 30 + 20 = <strong>50 square feet</strong>. <em>(Horizontal split: (3 &times; 6) + (8 &times; 4) = 18 + 32 = 50 sq ft.)</em></li>
+            <li><strong>2. Composite Wall:</strong> Rectangle = 12 &times; 5 = 60 m&sup2;; Triangle = &frac12; &times; 12 &times; 4 = 24 m&sup2;; Total = 60 + 24 = <strong>84 square meters</strong>.</li>
+            <li><strong>Quick Check:</strong> 1) <strong>84 cm&sup2;</strong> &nbsp;|&nbsp; 2) <strong>42 sq in.</strong> &nbsp;|&nbsp; 3) <strong>9 ft</strong> &nbsp;|&nbsp; 4) <strong>30 m&sup2;</strong>.</li>
+            <li><strong>Look-Ahead Pre-Teach:</strong> Blue Tiles: 2, <strong>4, 6, 10</strong>. Yellow Tiles: 3, <strong>6, 9, 15</strong>. <strong>A:</strong> <strong>15 yellow tiles</strong>. <strong>B:</strong> 8 rows need <strong>16 blue tiles</strong> and <strong>24 yellow tiles</strong>. <strong>C:</strong> Multiply the number of rows by 2 for blue tiles and by 3 for yellow tiles.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 Application</h3>
+          <ul class="key-list">
+            <li><strong>1. Trapezoid Banner:</strong> Center rectangle = 8 &times; 6 = 48 sq in.; two side triangles = 2 &times; (&frac12; &times; 3 &times; 6) = 2 &times; 9 = 18 sq in.; Total = 48 + 18 = <strong>66 square inches</strong>.</li>
+            <li><strong>2. Triangular Flags:</strong> Flag A = &frac12; &times; 9.5 &times; 4 = 19 sq ft; Flag B = &frac12; &times; 7.5 &times; 6 = 22.5 sq ft. <strong>Flag B</strong> is greater by 22.5 &minus; 19 = <strong>3.5 square feet</strong>.</li>
+            <li><strong>3. Painted Wall:</strong> Wall = 14 &times; 9 = 126 sq ft; Window = &frac12; &times; 4 &times; 3 = 6 sq ft; Painted area = 126 &minus; 6 = <strong>120 square feet</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color: #9a3412; background: #fff7ed;">
+          <h3 style="color: #7c2d12; border-bottom-color: #fdba74;">Page 7 — DOK 3 Strategic Thinking Exemplar &amp; Rubric (#4)</h3>
+          <ul class="key-list">
+            <li><strong>DOK 3 Descriptor Alignment:</strong> Webb/Hess Level 3 <em>(k) Solve a multiple-step problem and provide support with a mathematical explanation that justifies the answer</em> &amp; <em>(h/b) Describe/compare solution methods when more than one decomposition is possible</em>.</li>
+            <li><strong>Part A Exact Answer:</strong> <strong>2,700 square yards</strong>.</li>
+            <li><strong>Exemplar Method 1 (Outer Figure Minus Unshaded Triangle):</strong>
+              Total bottom width = 20 + 40 = 60 yd. Decompose the outer figure into a bottom rectangle (60 &times; 30 = 1,800 sq yd) and a top right triangle (base 60 yd, height 70 &minus; 30 = 40 yd &rarr; &frac12; &times; 60 &times; 40 = 1,200 sq yd). Full outer area = 1,800 + 1,200 = 3,000 sq yd. Subtract the unshaded playground triangle (&frac12; &times; 20 &times; 30 = 300 sq yd): 3,000 &minus; 300 = <strong>2,700 sq yd</strong>.</li>
+            <li><strong>Exemplar Method 2 (Direct Decomposition of Shaded Region):</strong>
+              Draw a vertical line straight up from the 20 yd / 40 yd split, or draw a horizontal line at 30 yd high: the shaded region consists of (a) a right rectangle on the bottom-right (40 &times; 30 = 1,200 sq yd), (b) a bottom-left shaded triangle (&frac12; &times; 20 &times; 30 = 300 sq yd), and (c) the top triangle (&frac12; &times; 60 &times; 40 = 1,200 sq yd). Sum: 1,200 + 300 + 1,200 = <strong>2,700 sq yd</strong>.</li>
+            <li><strong>Scoring Rubric (2 pts):</strong> <strong>2 pts</strong> = Correct area (2,700 sq yd) + valid step-by-step justification + valid second decomposition method. <strong>1 pt</strong> = Correct area with incomplete justification OR valid multi-step decomposition with one minor arithmetic slip.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 1 Teacher Answer Key</span>
+        <span>Key Page 2 of 2 (Page 9)</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      const badge = document.getElementById('pageSummaryBadge');
+
+      function updateKeyVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach((el) => el.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+
+      toggle.addEventListener('change', updateKeyVisibility);
+      updateKeyVisibility();
+    })();
+  </script>
+</body>
+</html>
