@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 7: Unit Rates, Unit Pricing &amp; Constant Speed (6.RP.2, 6.RP.3b)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 7: Unit Rates, Unit Pricing &amp; Constant Speed (6.RP.2, 6.RP.3b)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 7, Day 1</h1>
+              <p class="page-subtitle">Unit Rates, Unit Pricing &amp; Constant Speed &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Finding the Cost for 1 Item</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.1fr 1.4fr; gap:10px; align-items:center;">
+              <div style="font-size:9.8px;">
+                <p style="margin:0 0 4px 0;">Inara buys <strong>5 tuna sandwiches for $30.00</strong>. Every sandwich costs the same amount.</p>
+                <p style="margin:0;">Use the double number line to find the cost for <strong>1 sandwich</strong> (the <strong>unit price</strong>).</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 330 74" style="width:100%; max-width:325px;">
+                  <text x="4" y="22" font-size="8.8" font-weight="800" fill="#1e3a5f">Dollars ($)</text>
+                  <line x1="68" y1="19" x2="314" y2="19" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <text x="4" y="54" font-size="8.8" font-weight="800" fill="#1e3a5f">Sandwiches</text>
+                  <line x1="68" y1="51" x2="314" y2="51" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <!-- 6 ticks: 74, 120, 166, 212, 258, 304 -->
+                  <line x1="74" y1="13" x2="74" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="120" y1="13" x2="120" y2="25" stroke="#dc2626" stroke-width="1.8"/>
+                  <line x1="166" y1="13" x2="166" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="212" y1="13" x2="212" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="258" y1="13" x2="258" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="304" y1="13" x2="304" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="74" y1="45" x2="74" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="120" y1="45" x2="120" y2="57" stroke="#dc2626" stroke-width="1.8"/>
+                  <line x1="166" y1="45" x2="166" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="212" y1="45" x2="212" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="258" y1="45" x2="258" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="304" y1="45" x2="304" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="74" y="10" text-anchor="middle" font-size="8.6" font-weight="700">$0</text>
+                  <text x="120" y="10" text-anchor="middle" font-size="8.6" font-weight="800" fill="#dc2626">$?</text>
+                  <text x="304" y="10" text-anchor="middle" font-size="8.6" font-weight="700">$30</text>
+                  <text x="74" y="68" text-anchor="middle" font-size="8.6" font-weight="700">0</text>
+                  <text x="120" y="68" text-anchor="middle" font-size="8.6" font-weight="800" fill="#dc2626">1</text>
+                  <text x="166" y="68" text-anchor="middle" font-size="8.6" font-weight="700">2</text>
+                  <text x="212" y="68" text-anchor="middle" font-size="8.6" font-weight="700">3</text>
+                  <text x="258" y="68" text-anchor="middle" font-size="8.6" font-weight="700">4</text>
+                  <text x="304" y="68" text-anchor="middle" font-size="8.6" font-weight="700">5</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) How do we find the cost of 1 sandwich from 5 sandwiches? (2) Once you know the unit price, how can you quickly find the cost of 7 sandwiches?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Find the Unit Rate from a Ratio Table &amp; Scale Up</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:12px; align-items:center;">
+              <div style="font-size:9.6px;">
+                <p style="margin:0 0 5px 0;"><strong>1.</strong> A grocery store sells olive oil at a constant unit price. Divide the cost by the number of bottles to find the <strong>unit rate (cost per 1 bottle)</strong>.</p>
+                <div class="math-line" style="font-size:9.6px;">$21.96 &divide; 3 = $<span class="ost-box"></span> per bottle</div>
+                <p style="margin:6px 0 0 0;"><strong>2.</strong> Use the unit rate to complete the <strong>1 bottle</strong> and <strong>4 bottles</strong> rows in the table.</p>
+              </div>
+              <table class="std-table">
+                <thead><tr><th>Number of Bottles</th><th>Total Cost ($)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td style="height:20px;"></td></tr>
+                  <tr><td>3</td><td>$21.96</td></tr>
+                  <tr><td>4</td><td style="height:20px;"></td></tr>
+                  <tr><td>5</td><td>$36.60</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">A <strong>unit rate</strong> is a rate where the second quantity (the denominator) equals <span class="write-line" style="min-width:34px;"></span>.</p>
+              <p style="margin:0;">To find a unit rate like <em>dollars per pound</em> or <em>miles per hour</em>, <span class="write-line" style="width:65px;"></span> the first quantity by the second quantity.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.3px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.8px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Unit Rate:</strong> A comparison of two quantities where the second quantity is 1 unit (uses words like <em>per</em>, <em>for each</em>, or <em>for every 1</em>).</p>
+              <p style="margin:0;"><strong>Unit Price:</strong> The cost for <strong>1 item</strong> or <strong>1 unit</strong> of weight/volume (example: $2.00 per pound).</p>
+              <p style="margin:0;"><strong>Constant Speed:</strong> Distance traveled per 1 unit of time (formula: <em>speed = distance &divide; time</em>).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Unit Rate Problems</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Apple Picking (Unit Price)</div>
+                <p style="margin:3px 0 4px 0;">Jayden buys <strong>8 pounds of apples</strong> for a total cost of <strong>$16.00</strong>. What is the unit rate in <strong>dollars per pound</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work:</div>
+              <div class="answer-row">$<span class="ost-box"></span> per pound</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Constant Speed</div>
+                <p style="margin:3px 0 4px 0;">A cyclist rides <strong>45 miles in 3 hours</strong> at a constant speed. What is the cyclist's speed in <strong>miles per hour</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work:</div>
+              <div class="answer-row"><span class="ost-box"></span> miles per hour</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 7, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Unit Rates, Unit Pricing &amp; Constant Speed &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <!-- #1 OST Released Style: Identify Unit Rates (Select 3) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Identify Unit Rates</span><span class="item-tag">Select 3 That Apply</span></div>
+              <p style="margin:0 0 5px 0;">Select the <strong>three</strong> statements that describe a <strong>unit rate</strong>.</p>
+              <div style="display:flex; flex-direction:column; gap:4px; font-size:9.2px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;Carrots cost $2 per pound.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;Sylvia buys 5 shirts for $75.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;Juan drives 165 miles in 3 hours.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;A recipe uses 2 cups sugar per gallon of water.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;There are 11 students per group.</div>
+              </div>
+            </div>
+            <div class="answer-row">3 Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+          <!-- #2 OST Released Style: Speed Units -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Units for Speed</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">A formula for constant speed is shown below.</p>
+              <div class="math-line" style="text-align:center; margin-bottom:6px;">speed = distance &divide; time</div>
+              <p style="margin:0 0 5px 0;">Which units are possible for this formula?</p>
+              <div style="display:flex; flex-direction:column; gap:4px; font-size:9.4px; padding-left:4px;">
+                <div><strong>A.</strong> meters per second</div>
+                <div><strong>B.</strong> seconds per centimeter</div>
+                <div><strong>C.</strong> seconds per meter squared</div>
+                <div><strong>D.</strong> kilometers per second squared</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #3 OST Released Style: Fractional Unit Rate (Eugenia's Baking) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Cookie Batches</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Eugenia uses <strong>7 cups of flour</strong> to make <strong>4 batches of cookies</strong>. She uses the same amount for each batch. How many cups of flour does she use for <strong>each batch</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show your work (fraction or decimal):</div>
+            <div class="answer-row"><span class="ost-box"></span> cups per batch</div>
+          </div>
+
+          <!-- #4 OST Released Style: Cereal Unit Price ($0.25/oz) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Cereal Unit Price</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Maya pays <strong>$3.00 for 12 ounces</strong> of cereal. How much does Maya pay <strong>per ounce</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show your division ($3.00 &divide; 12):</div>
+            <div class="answer-row">$<span class="ost-box"></span> per ounce</div>
+          </div>
+
+          <!-- #5 OST Released Style: Theater Tickets -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Theater Tickets</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">The theater club spends <strong>$228 for 12 student tickets</strong>. What is the rate <strong>per student</strong> that the club spends on tickets?</p>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show your work:</div>
+            <div class="answer-row">$<span class="ost-box"></span> per student</div>
+          </div>
+
+          <!-- #6 OST Released Style: Identify Single Unit Rate MC -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Which Is a Unit Rate?</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which statement describes a <strong>unit rate</strong>?</p>
+              <div style="display:flex; flex-direction:column; gap:4px; font-size:9.3px; padding-left:4px;">
+                <div><strong>A.</strong> Alex eats 3 apples.</div>
+                <div><strong>B.</strong> Kyle runs 3 miles over 2 days.</div>
+                <div><strong>C.</strong> Zack reads 3 pages of his book per minute.</div>
+                <div><strong>D.</strong> Michael adds 3 cups sugar for every 2 cups flour.</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 7, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) <strong>Dividing in the wrong order</strong> (always divide the unit before "per" by the unit after "per"). (2) Confusing a <strong>lower total price</strong> with a <strong>lower unit price</strong>. (3) Stopping after finding the unit rate instead of answering the final question.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Dividing in the Wrong Order</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">A cell phone plan offers <strong>250 minutes for $15.00</strong>. Marcus divided <strong>250 &divide; 15 = $16.67</strong> for the cost per minute. Explain his error and find the real cost per minute.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Show the correct division ($15.00 &divide; 250):</div>
+              <div class="answer-row">$<span class="ost-box"></span> per minute</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Better Buy Mistake</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;"><strong>Box A:</strong> 10 oz crackers for $3.00. <strong>Box B:</strong> 16 oz crackers for $4.00. Priya chose Box A because $3.00 &lt; $4.00. Find each <strong>unit price</strong> to see which is actually the better buy.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Box A per oz vs. Box B per oz:</div>
+              <div class="answer-row">Better buy: <span class="ost-box" style="min-width:60px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Stopping at the Unit Rate</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A printer prints <strong>75 pages in 5 minutes</strong>. The question asks: "How many pages in <strong>7 minutes</strong>?" Noah wrote <strong>15</strong> and stopped. Finish the problem for Noah.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Show Step 1 (per minute) and Step 2 (for 7 min):</div>
+              <div class="answer-row"><span class="ost-box"></span> pages</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Mixed Time Units</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Mason types <strong>18 words in 30 seconds</strong>. Is his speed 18 words per minute? Explain and find his true speed in <strong>words per minute</strong> (1 min = 60 sec).</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Show your work:</div>
+              <div class="answer-row"><span class="ost-box"></span> words per min</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Unit Rate Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 7, Day 2</h1>
+              <p class="page-subtitle">Unit Rates, Unit Pricing &amp; Constant Speed &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Division with Whole Numbers &amp; Money Decimals</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Divide to find the quotient.</div>
+              <div class="math-line">180 &divide; 3 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Divide money equally.</div>
+              <div class="math-line">$14.40 &divide; 4 = $<span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Divide by a decimal.</div>
+              <div class="math-line">150 &divide; 2.5 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Multiply to scale up.</div>
+              <div class="math-line">15 &times; 7 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Finding a <strong>unit rate</strong> is just dividing to get <strong>"for every 1"</strong>. Once you have the unit rate, you can multiply to predict any distance, cost, or total at that constant rate.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1/2 Practice -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Unit Rate &amp; Constant Speed Items</span>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Toy Car Speed</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A toy car travels <strong>24 feet in 8 seconds</strong> at a constant speed. At this rate, how many <strong>feet</strong> does the toy car travel in <strong>3 seconds</strong>?</p>
+            <div class="scratch-area" style="min-height:46px;">Step 1: Feet per 1 second = 24 &divide; 8. &nbsp; Step 2: Multiply by 3 seconds.</div>
+            <div class="answer-row">Distance = <span class="ost-box"></span> feet</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Baker's Batter Table</span><span class="item-tag">Table &amp; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A baker uses the same ratio of sugar and flour for a batter. Using <strong>6 ounces of sugar</strong>, how many <strong>ounces of flour</strong> are needed?</p>
+            <table class="std-table" style="margin-bottom:4px;">
+              <thead><tr><th>Sugar (oz)</th><td>2.5</td><td>4</td><td>5.5</td><td>6</td></tr></thead>
+              <tbody><tr><th>Flour (oz)</th><td>10</td><td>16</td><td>22</td><td style="height:21px;"></td></tr></tbody>
+            </table>
+            <div class="scratch-area" style="min-height:26px;">Find flour per 1 oz sugar, then multiply by 6:</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Building a Brick Wall</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A crew is building a brick wall that will be <strong>15 feet tall</strong> when finished. After <strong>2 hours</strong>, the wall is <strong>6 feet tall</strong>. At this same rate, how many <strong>total hours</strong> will it take to finish the wall?</p>
+            <div class="scratch-area" style="min-height:46px;">Step 1: Feet per 1 hour = 6 &divide; 2. &nbsp; Step 2: 15 feet &divide; rate per hour.</div>
+            <div class="answer-row">Total time = <span class="ost-box"></span> hours</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1/2 PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 7, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Unit Rates, Pricing &amp; Speed</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Highway Driving</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A car travels <strong>260 miles in 4 hours</strong> at a constant speed. What is the car's speed in <strong>miles per hour</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> miles per hour</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Juice Boxes</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A 6-pack of juice boxes costs <strong>$4.50</strong>. What is the unit price <strong>per juice box</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your work:</div>
+            <div class="answer-row">$<span class="ost-box"></span> per box</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Cell Phone Plan</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">A prepaid plan gives <strong>200 minutes for $12.00</strong>. What is the cost <strong>per minute</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> $0.06</div>
+                <div><strong>B.</strong> $0.60</div>
+                <div><strong>C.</strong> $1.67</div>
+                <div><strong>D.</strong> $16.67</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Predicting Distance</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A train moves at a constant speed of <strong>55 miles per hour</strong>. How far will the train travel in <strong>4.5 hours</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> miles</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Cooler Update</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Jacob has <strong>5 orange</strong> and <strong>8 cranberry</strong> juice boxes. He removes 1 orange and adds 4 cranberry. Now how many cranberry boxes are there for every <strong>1 orange box</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:44px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> cranberry per 1 orange</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Select Unit Rates</span><span class="item-tag">Select 3 That Apply</span></div>
+              <p style="margin:0 0 4px 0;">Select the <strong>three</strong> statements that describe a <strong>unit rate</strong>.</p>
+              <div style="display:flex; flex-direction:column; gap:3.5px; font-size:9px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;Tim runs 4 miles every 3 days.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;Victor adds 3 cups flour per cup of sugar.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;Laura makes 3 shots out of 5 attempts.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;Mr. Blair plays basketball 3 times per week.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;Grass grows 0.5 inch per week.</div>
+              </div>
+            </div>
+            <div class="answer-row">3 Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 7, Day 3</h1>
+              <p class="page-subtitle">Unit Rates, Unit Pricing &amp; Constant Speed &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 Application (Mirrors Ohio's Soup Bowls Released Item!) -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Two-Step Unit Pricing Application</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Restaurant Soup Cost</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0;">A chef makes <strong>3 large containers of soup</strong> that fill a total of <strong>120 soup bowls</strong>. Each container of soup costs <strong>$30.00</strong> to make. What is the <strong>cost per bowl</strong> for the soup?</p>
+            <div class="scratch-area" style="min-height:48px;">Step 1: Total cost for 3 containers = ___. &nbsp; Step 2: Total cost &divide; 120 bowls.</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Total cost = $<span class="ost-box"></span></span>
+              <span>Part B: Cost per bowl = $<span class="ost-box"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> $24 for 6 tickets. Unit price:</div>
+              <div class="answer-row">$<span class="ost-box"></span> / ticket</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> 180 miles in 3 hr. Speed:</div>
+              <div class="answer-row"><span class="ost-box"></span> mph</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> $1.50 per pen. Cost for 8 pens:</div>
+              <div class="answer-row">$<span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 3–6 OST-Style) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 3–6 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <!-- W3: Equivalent Ratios -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W3. Equivalent Ratios</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;">A fruit salad uses <strong>5 grapes</strong> for every <strong>2 strawberries</strong>. Find the number of grapes for <strong>10 strawberries</strong>.</p>
+                <div class="math-line" style="font-size:9.6px;">5 : 2 = <span class="ost-box"></span> : 10</div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+            <!-- W4: Comparing Ratios -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W4. Comparing Ratios</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;"><strong>Mix A</strong> uses <strong>3 scoops cocoa to 4 cups milk</strong>. <strong>Mix B</strong> uses <strong>5 scoops cocoa to 8 cups milk</strong>. Which mix has <strong>more cocoa per cup of milk</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Scale Mix A to 8 cups of milk:</div>
+              <div class="answer-row">Stronger mix: <span class="ost-box" style="min-width:58px;"></span></div>
+            </div>
+
+            <!-- W5: Part-Part-Whole Tape Diagram -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W5. Tape Diagram</span><span class="item-tag">6.RP.1, 6.RP.3a</span></div>
+                <p style="margin:0 0 3px 0;">A club has <strong>35 members</strong> in a ratio of <strong>2 boys to 3 girls</strong>. How many members are <strong>girls</strong>?</p>
+                <svg viewBox="0 0 230 42" style="width:100%; max-width:215px; margin:2px auto;">
+                  <text x="4" y="15" font-size="8.2" font-weight="700" fill="#1e3a5f">Boys</text>
+                  <rect x="40" y="3" width="32" height="15" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="72" y="3" width="32" height="15" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <text x="4" y="34" font-size="8.2" font-weight="700" fill="#1e3a5f">Girls</text>
+                  <rect x="40" y="22" width="32" height="15" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="72" y="22" width="32" height="15" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="104" y="22" width="32" height="15" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <path d="M 142 3 L 148 3 L 148 37 L 142 37" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                  <text x="154" y="23" font-size="8.4" font-weight="800" fill="#1e3a5f">35 total</text>
+                </svg>
+              </div>
+              <div class="answer-row">Girls = <span class="ost-box"></span></div>
+            </div>
+
+            <!-- W6: Measurement Conversion -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W6. Unit Conversion</span><span class="item-tag">6.RP.3d</span></div>
+                <p style="margin:0 0 4px 0;">A pitcher holds <strong>3 gallons</strong> of water (<strong>1 gal = 4 qt</strong>, <strong>1 qt = 2 pt</strong>). How many <strong>pints</strong> of water does the pitcher hold?</p>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> pints</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 7, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.2, 6.RP.3b</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Rate &amp; Speed Applications</span>
+          </div>
+
+          <!-- DOK 2 #1: Mirrors Ohio's Typing Speed Released Item! -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Comparing Typing Speeds</span><span class="item-tag">DOK 2 &middot; Open Response</span></div>
+            <p style="margin:0 0 4px 0;">Laurie compares her typing speed with Herbert and Mason. <strong>Herbert</strong> types <strong>150 words in 2.5 minutes</strong>. <strong>Mason</strong> types <strong>18 words in 30 seconds</strong>. Laurie types faster than Mason but slower than Herbert. What is a <strong>possible typing speed</strong> for Laurie in <strong>words per minute (wpm)</strong>?</p>
+            <div class="scratch-area" style="min-height:50px;">Find Herbert's wpm and Mason's wpm first:</div>
+            <div class="answer-row">Possible speed for Laurie = <span class="ost-box"></span> wpm</div>
+          </div>
+
+          <!-- DOK 2 #2: Mirrors Ohio's Comparing Times (Sewing Machines) Released Item! -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Factory Sewing Machines</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">Machine A makes <strong>30 mats in 45 minutes</strong>. Machine B makes mats at <strong>twice the rate</strong> of Machine A. How many mats does <strong>Machine B</strong> make in <strong>90 minutes</strong>?</p>
+            <div class="scratch-area" style="min-height:50px;">Show your work:</div>
+            <div class="answer-row">Machine B mats = <span class="ost-box"></span> mats</div>
+          </div>
+
+          <!-- DOK 2 #3: Mirrors Ohio's Election Unit Rate Released Item -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. School Election Votes</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">In a school election, there were <strong>4 votes for Carl</strong> for every <strong>5 votes for Macy</strong>. Macy received <strong>135 votes</strong>. How many votes did <strong>Carl</strong> receive?</p>
+            <div class="scratch-area" style="min-height:48px;">Show your work:</div>
+            <div class="answer-row">Carl's votes = <span class="ost-box"></span> votes</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's Fastest Train + Trail Walk Released Items!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Constant Speed &amp; Arrival Time</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Road Trip to Washington, DC — Speed, Arrival Time &amp; Route Comparison</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                Luca lives <strong>350 miles</strong> from Washington, DC. His family drives at an average speed of <strong>25 miles every 30 minutes</strong>. They leave home at <strong>11:20 a.m.</strong> without stopping.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A:</strong> Find the family's speed in <strong>miles per hour</strong>, the total driving time in hours, and the exact <strong>arrival time</strong> in Washington, DC.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Evaluate &amp; Justify):</strong> Luca's cousin takes a different route that is <strong>385 miles</strong> long, leaves at the same time (11:20 a.m.), and drives at an average speed of <strong>55 miles per hour</strong>. Who arrives first, or do they arrive at the exact same time? Justify your answer mathematically.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:74px; color:#9a3412;">Show your rate, time, and comparison calculations for Part A and Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span>Part A Speed: <span class="write-line" style="width:52px;"></span> mph</span>
+                <span>Arrival Time: <span class="write-line" style="width:72px;"></span></span>
+                <span>Part B Result: <span class="write-line" style="width:110px;"></span></span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Justification:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 7: Unit Rates, Unit Pricing &amp; Constant Speed</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.RP.2, 6.RP.3b</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> $30.00 &divide; 5 = <strong>$6.00 per sandwich</strong>. For 7 sandwiches: 7 &times; $6.00 = $42.00.</li>
+            <li><strong>2. Draw It (Olive Oil):</strong> $21.96 &divide; 3 = <strong>$7.32 per bottle</strong>. Table: 1 bottle = <strong>$7.32</strong>; 4 bottles = 4 &times; $7.32 = <strong>$29.28</strong>.</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>1</strong>. Blank 2: <strong>divide</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: $16 &divide; 8 = <strong>$2.00 per pound</strong>. #2: 45 &divide; 3 = <strong>15 miles per hour</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Identify Unit Rates (Select 3):</strong> <strong>A, D, E</strong> (B is per 5 shirts; C is per 3 hours).</li>
+            <li><strong>2. Units for Speed:</strong> <strong>A (meters per second)</strong> — distance &divide; time.</li>
+            <li><strong>3. Cookie Batches:</strong> 7 &divide; 4 = <strong>7/4 cups</strong> (or <strong>1 3/4</strong> or <strong>1.75</strong> cups per batch).</li>
+            <li><strong>4. Cereal Unit Price:</strong> $3.00 &divide; 12 = <strong>$0.25 per ounce</strong>.</li>
+            <li><strong>5. Theater Tickets:</strong> $228 &divide; 12 = <strong>$19.00 per student</strong>.</li>
+            <li><strong>6. Which Is a Unit Rate?:</strong> <strong>C</strong> (3 pages per minute).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Wrong Order:</strong> Marcus divided minutes by dollars instead of dollars by minutes. $15.00 &divide; 250 = <strong>$0.06 per minute</strong>.</li>
+            <li><strong>2. Better Buy:</strong> Box A = $3.00 &divide; 10 = $0.30/oz; Box B = $4.00 &divide; 16 = $0.25/oz. Better buy: <strong>Box B</strong>.</li>
+            <li><strong>3. Stopping Early:</strong> 75 &divide; 5 = 15 pages/min; 15 &times; 7 = <strong>105 pages</strong>.</li>
+            <li><strong>4. Mixed Time Units:</strong> 30 sec is half a minute, so double 18 words: 18 &times; 2 = <strong>36 words per minute</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>60</strong> &nbsp;|&nbsp; #2: <strong>$3.60</strong> &nbsp;|&nbsp; #3: <strong>60</strong> &nbsp;|&nbsp; #4: <strong>105</strong>.</li>
+            <li><strong>3. Guided #1 (Toy Car):</strong> 24 &divide; 8 = 3 ft/sec; 3 &times; 3 = <strong>9 feet</strong>.</li>
+            <li><strong>3. Guided #2 (Baker's Batter):</strong> 10 &divide; 2.5 = 4 oz flour per 1 oz sugar; 6 &times; 4 = <strong>24 oz flour</strong>.</li>
+            <li><strong>3. Guided #3 (Brick Wall):</strong> 6 &divide; 2 = 3 ft/hr; 15 &divide; 3 = <strong>5 total hours</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Highway Driving:</strong> 260 &divide; 4 = <strong>65 miles per hour</strong>.</li>
+            <li><strong>2. Juice Boxes:</strong> $4.50 &divide; 6 = <strong>$0.75 per box</strong>.</li>
+            <li><strong>3. Cell Phone Plan:</strong> <strong>A ($0.06)</strong> — $12.00 &divide; 200 = $0.06/min.</li>
+            <li><strong>4. Predicting Distance:</strong> 55 &times; 4.5 = <strong>247.5 miles</strong>.</li>
+            <li><strong>5. Cooler Update:</strong> Orange = 5 &minus; 1 = 4; Cranberry = 8 + 4 = 12. 12 &divide; 4 = <strong>3 cranberry per 1 orange</strong>.</li>
+            <li><strong>6. Select Unit Rates (Select 3):</strong> <strong>B, D, E</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 7: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.RP.2, 6.RP.3b</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Soup Cost):</strong> <strong>Part A:</strong> 3 &times; $30 = <strong>$90.00</strong>. <strong>Part B:</strong> $90.00 &divide; 120 = <strong>$0.75 per bowl</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> $4.00 &nbsp;|&nbsp; <strong>B:</strong> 60 mph &nbsp;|&nbsp; <strong>C:</strong> $12.00.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W3 (6.RP.3a):</strong> 2 &times; 5 = 10, so 5 &times; 5 = <strong>25 grapes</strong>.</li>
+                <li><strong>W4 (6.RP.3a):</strong> Mix A (3:4) = 6 cocoa : 8 milk vs. Mix B (5:8). Stronger = <strong>Mix A</strong>.</li>
+                <li><strong>W5 (6.RP.1, 6.RP.3a):</strong> 5 boxes; 35 &divide; 5 = 7 per box; Girls = 3 &times; 7 = <strong>21 girls</strong>.</li>
+                <li><strong>W6 (6.RP.3d):</strong> 1 gal = 8 pt; 3 &times; 8 = <strong>24 pints</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Comparing Typing Speeds:</strong> Herbert = 150 &divide; 2.5 = 60 wpm; Mason = 18 &times; 2 = 36 wpm. Accept <strong>any value strictly between 36 and 60 wpm</strong> (e.g., <strong>40 wpm</strong>, 45 wpm, 50 wpm).</li>
+            <li><strong>2. Factory Sewing Machines:</strong> Machine A makes 60 mats in 90 minutes (30 &times; 2). Machine B works at twice the rate: 60 &times; 2 = <strong>120 mats</strong>.</li>
+            <li><strong>3. School Election Votes:</strong> 135 &divide; 5 = 27 groups; Carl = 4 &times; 27 = <strong>108 votes</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.RP.3b &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Fastest Train / Road Trip</em>). Requires converting a half-hour rate to mph, computing elapsed travel time, and comparing two constant-speed trips.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> 25 miles in 30 minutes = <strong>50 miles per hour</strong>. Total driving time = 350 &divide; 50 = <strong>7 hours</strong>. Leaving at 11:20 a.m. + 7 hours = <strong>6:20 p.m.</strong></li>
+            <li><strong>Part B:</strong> Cousin's driving time = 385 miles &divide; 55 mph = <strong>7 hours</strong>. Leaving at 11:20 a.m. + 7 hours = <strong>6:20 p.m.</strong></li>
+            <li><strong>Conclusion &amp; Justification:</strong> <strong>They arrive at the exact same time (6:20 p.m.).</strong> Although the cousin's route is 35 miles longer, the cousin drives 5 mph faster, so both trips take exactly 7 hours.</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate Part A (50 mph, 7 hr, 6:20 p.m.) + accurate Part B (7 hr, same arrival time) with clear mathematical justification. <strong>2 pts</strong> = Accurate Part A and Part B time with minor clock/explanation slip. <strong>1 pt</strong> = Finds 50 mph or 7 hours for one trip only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum Alignment — 6.RP.2 &amp; 6.RP.3b)</h3>
+          <p style="margin:0;">Reinforce unit-rate language (<em>per</em>, <em>for each</em>, <em>for every 1</em>) and emphasize that equivalent ratios share the exact same unit rate. Encourage students to check reasonableness by asking whether the unit rate should be larger or smaller than the given values.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 7 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 8: Benchmark Percents &amp; Finding Part, Whole, or Percent (6.RP.3c)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 8: Benchmark Percents &amp; Finding Part, Whole, or Percent (6.RP.3c)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 8, Day 1</h1>
+              <p class="page-subtitle">Benchmark Percents &amp; Finding Part, Whole, or Percent &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.RP.3c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Percent Bar Model for 80 Students</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.05fr 1.45fr; gap:10px; align-items:center;">
+              <div style="font-size:9.8px;">
+                <p style="margin:0 0 4px 0;">There are <strong>80 students</strong> in an after-school program (<strong>100%</strong>). The double number line splits 100% into <strong>benchmark percents</strong>.</p>
+                <p style="margin:0;">How can finding <strong>10%</strong> and <strong>25%</strong> help you find <strong>35% of 80</strong> mentally?</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 330 74" style="width:100%; max-width:325px;">
+                  <text x="4" y="22" font-size="8.8" font-weight="800" fill="#1e3a5f">Students</text>
+                  <line x1="58" y1="19" x2="314" y2="19" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <text x="4" y="54" font-size="8.8" font-weight="800" fill="#1e3a5f">Percent</text>
+                  <line x1="58" y1="51" x2="314" y2="51" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <!-- 0%, 25%, 50%, 75%, 100% -> x=66, 126, 186, 246, 306 -->
+                  <line x1="66" y1="13" x2="66" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="126" y1="13" x2="126" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="186" y1="13" x2="186" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="246" y1="13" x2="246" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="306" y1="13" x2="306" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="66" y1="45" x2="66" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="126" y1="45" x2="126" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="186" y1="45" x2="186" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="246" y1="45" x2="246" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="306" y1="45" x2="306" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="66" y="10" text-anchor="middle" font-size="8.6" font-weight="700">0</text>
+                  <text x="126" y="10" text-anchor="middle" font-size="8.6" font-weight="700">20</text>
+                  <text x="186" y="10" text-anchor="middle" font-size="8.6" font-weight="700">40</text>
+                  <text x="246" y="10" text-anchor="middle" font-size="8.6" font-weight="700">60</text>
+                  <text x="306" y="10" text-anchor="middle" font-size="8.6" font-weight="700">80</text>
+                  <text x="66" y="68" text-anchor="middle" font-size="8.6" font-weight="700">0%</text>
+                  <text x="126" y="68" text-anchor="middle" font-size="8.6" font-weight="700">25%</text>
+                  <text x="186" y="68" text-anchor="middle" font-size="8.6" font-weight="700">50%</text>
+                  <text x="246" y="68" text-anchor="middle" font-size="8.6" font-weight="700">75%</text>
+                  <text x="306" y="68" text-anchor="middle" font-size="8.6" font-weight="700">100%</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) What is 10% of 80? (2) Since 35% = 25% + 10%, how many students make up 35% of 80?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Benchmark Percent Table &amp; Finding the Whole</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:12px; align-items:center;">
+              <div style="font-size:9.5px;">
+                <p style="margin:0 0 5px 0;"><strong>1.</strong> A percent bar splits 100% into <strong>five 20% boxes</strong>. If <strong>6 damaged bricks</strong> equal <strong>20%</strong> of all bricks tested, label each box to find <strong>100% (the whole)</strong>.</p>
+                <svg viewBox="0 0 295 54" style="width:100%; max-width:290px;">
+                  <rect x="8" y="16" width="54" height="22" fill="#fed7aa" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="62" y="16" width="54" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="116" y="16" width="54" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="170" y="16" width="54" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="224" y="16" width="54" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="35" y="12" text-anchor="middle" font-size="8.2" font-weight="700">20%</text>
+                  <text x="89" y="12" text-anchor="middle" font-size="8.2" font-weight="700">20%</text>
+                  <text x="143" y="12" text-anchor="middle" font-size="8.2" font-weight="700">20%</text>
+                  <text x="197" y="12" text-anchor="middle" font-size="8.2" font-weight="700">20%</text>
+                  <text x="251" y="12" text-anchor="middle" font-size="8.2" font-weight="700">20%</text>
+                  <text x="35" y="31" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a5f">6</text>
+                  <text x="143" y="50" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1e3a5f">Total (100%) = _____ bricks</text>
+                </svg>
+              </div>
+              <div style="font-size:9.5px;">
+                <p style="margin:0 0 5px 0;"><strong>2.</strong> Complete the benchmark percent table for a whole of <strong>60</strong>.</p>
+                <table class="std-table">
+                  <thead><tr><th>Percent</th><th>100%</th><th>50%</th><th>25%</th><th>10%</th><th>5%</th></tr></thead>
+                  <tbody><tr><th>Value</th><td>60</td><td style="height:21px;"></td><td></td><td></td><td></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;"><strong>Percent</strong> means "out of <span class="write-line" style="min-width:38px;"></span>." Every percent is a part-to-whole ratio comparing a part to 100.</p>
+              <p style="margin:0;">To find <strong>10%</strong> of a number, divide by <span class="write-line" style="min-width:30px;"></span>. To find <strong>25%</strong>, divide by <span class="write-line" style="min-width:30px;"></span>.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.3px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.8px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Percent (%):</strong> A rate per 100 (example: 25% = 25/100 = 0.25 = 1/4).</p>
+              <p style="margin:0;"><strong>Benchmark Percents:</strong> Friendly percents (1%, 5%, 10%, 20%, 25%, 50%, 100%) used to build or estimate any percent.</p>
+              <p style="margin:0;"><strong>Part, Whole, and Percent:</strong> The three linked values in every percent problem (Part / Whole = Percent / 100).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Benchmark Percent Problems</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Find the Part</div>
+                <p style="margin:3px 0 4px 0;">What is <strong>25% of 38</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Hint: Find 50% of 38, then take half again.</div>
+              <div class="answer-row">Answer = <span class="ost-box"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Find the Percent</div>
+                <p style="margin:3px 0 4px 0;">Evelyn borrowed <strong>$30</strong> and paid back <strong>$24</strong>. What <strong>percent</strong> of the debt has she paid back?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work (24 out of 30):</div>
+              <div class="answer-row"><span class="ost-box"></span> %</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 8, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Benchmark Percents &amp; Finding Part, Whole, or Percent &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Percent of a Quantity</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of the expression below.</p>
+              <div class="math-line">20% of 45 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Hint: Find 10% of 45, then double it.</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Percent of a Quantity (Decimal)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the exact value below.</p>
+              <div class="math-line">58% of 18 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show your work (0.58 &times; 18):</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Find the Whole (25%)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;"><strong>9 students</strong> in a class wear glasses. Those 9 students are <strong>25%</strong> of the whole class. How many students are in the whole class?</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show your work (25% &times; 4 = 100%):</div>
+            <div class="answer-row">Total = <span class="ost-box"></span> students</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Find the Percent</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">A quiz has <strong>20 questions</strong>. Noah answered <strong>17 questions</strong> correctly. What percent did he answer correctly?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 17%</div>
+                <div><strong>B.</strong> 70%</div>
+                <div><strong>C.</strong> 85%</div>
+                <div><strong>D.</strong> 90%</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Scale 17/20 to a denominator of 100:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Benchmark Percent Table</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 5px 0;">Complete the table for percents of <strong>200</strong>.</p>
+              <table class="std-table">
+                <thead><tr><th>Percent</th><td>1%</td><td>5%</td><td>10%</td><td>25%</td></tr></thead>
+                <tbody><tr><th>Value</th><td style="height:22px;"></td><td></td><td></td><td></td></tr></tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Show your mental math:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Equivalent Representations</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 5px 0;">Select <strong>all</strong> values equivalent to <strong>40%</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;40/100</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;0.04</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;2/5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;0.4</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Show your work:</div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 8, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Multiplying by the percent when you are actually looking for the <strong>whole</strong>. (2) Writing single-digit percents incorrectly as decimals (<strong>5% = 0.05</strong>, NOT 0.5). (3) Treating the raw count as the percent when the whole is not 100.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Finding the Whole vs. Part</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;"><strong>12 tomatoes</strong> are <strong>60%</strong> of all tomatoes in Karen's garden. To find the whole, Leo multiplied <strong>12 &times; 0.60 = 7.2</strong>. Why is 7.2 impossible, and what is the true total?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Find 10% (divide by 6), then multiply by 10 for 100%:</div>
+              <div class="answer-row">Total = <span class="ost-box"></span> tomatoes</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Decimal Place-Value Trap</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">To find <strong>5% of 80</strong>, Mia computed <strong>0.5 &times; 80 = 40</strong>. Explain her error (what percent is 0.5?) and find the true value of <strong>5% of 80</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+              <div class="answer-row">5% of 80 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Whole Is Not 100</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Sam got <strong>18 out of 25</strong> correct on a test and said his score was <strong>18%</strong>. Scale 18/25 to a fraction out of 100 to find his true score.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+              <div class="answer-row">True score = <span class="ost-box"></span> %</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Percent Over 100%</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">A charity goal was <strong>$50</strong>. Students raised <strong>120%</strong> of the goal. Should their total be more or less than $50? Find 120% of $50.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">100% = $50, 20% = ___:</div>
+              <div class="answer-row">Total raised = $<span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Percent Model</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 8, Day 2</h1>
+              <p class="page-subtitle">Benchmark Percents &amp; Finding Part, Whole, or Percent &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.RP.3c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Fractions with Denominator 100 &amp; Equivalent Ratios</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Write as an equivalent fraction over 100.</div>
+              <div class="math-line">3/4 = <span class="ost-box"></span> / 100</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Write as an equivalent fraction over 100.</div>
+              <div class="math-line">7/20 = <span class="ost-box"></span> / 100</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Divide by 10.</div>
+              <div class="math-line">85 &divide; 10 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Write 0.35 as a percent.</div>
+              <div class="math-line">0.35 = <span class="ost-box"></span> %</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Every percent problem can be organized in a <strong>Part-to-Whole Ratio Table</strong> with <strong>Percent out of 100</strong>. Scale up or down (or find 10% / 1% first) to solve for the missing Part, Whole, or Percent!
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Part, Whole &amp; Percent Items</span>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. After-School Program (Find the Part)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">There are <strong>80 students</strong> in an after-school program. Sixth-grade students make up <strong>35%</strong> of the students. How many sixth-grade students are in the program?</p>
+            <div class="scratch-area" style="min-height:46px;">Method: 10% of 80 = 8, so 30% = 24 and 5% = 4. Add 30% + 5%:</div>
+            <div class="answer-row">Sixth graders = <span class="ost-box"></span> students</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Brick Inspection (Find the Whole)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A report states: "The <strong>6 damaged bricks</strong> represent <strong>20%</strong> of all the bricks tested." How many <strong>total bricks</strong> were tested?</p>
+            <div class="scratch-area" style="min-height:46px;">Use a ratio table (20% = 6 bricks; scale to 100%):</div>
+            <div class="answer-row">Total bricks = <span class="ost-box"></span> bricks</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Possible Values for p and q</span><span class="item-tag">Open Response</span></div>
+            <p style="margin:0 0 4px 0;">The value of <strong><em>p</em></strong> is <strong>60% of <em>q</em></strong>. Write one pair of possible whole-number values for <strong><em>p</em></strong> and <strong><em>q</em></strong>.</p>
+            <div class="scratch-area" style="min-height:42px;">Think: 60% = 60/100 = 6/10 = 3/5. Choose a whole q and find 60% of it:</div>
+            <div class="answer-row"><em>p</em> = <span class="ost-box"></span> &nbsp;|&nbsp; <em>q</em> = <span class="ost-box"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 8, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Finding Part, Whole &amp; Percent</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Find the Part</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">What is <strong>15% of 60</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work (10% + 5%):</div>
+            <div class="answer-row">Answer = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Find the Whole</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;"><strong>18 pages</strong> is <strong>30%</strong> of a book. How many total pages are in the book?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row">Total = <span class="ost-box"></span> pages</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Find the Percent</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A team won <strong>14 out of 20 games</strong>. What <strong>percent</strong> of its games did the team win?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> %</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Store Discount</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">A $40 backpack is <strong>25% off</strong>. How many dollars is the <strong>discount</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> $5</div>
+                <div><strong>B.</strong> $10</div>
+                <div><strong>C.</strong> $15</div>
+                <div><strong>D.</strong> $30</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Library Books</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;"><strong>45%</strong> of the <strong>200 books</strong> on a shelf are graphic novels. How many books are graphic novels?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> books</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Find the Whole (75%)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Maya has saved <strong>$36</strong>, which is <strong>75%</strong> of the price of a skateboard. What is the full price of the skateboard?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Hint: Divide $36 by 3 to find 25%, then multiply by 4:</div>
+            <div class="answer-row">Full price = $<span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 8, Day 3</h1>
+              <p class="page-subtitle">Benchmark Percents &amp; Finding Part, Whole, or Percent &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.RP.3c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 (Mirrors Ohio's Election Participation Released Item!) -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Step Percent Problem</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Town Mayor Election</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0;">In a town, <strong>1,050 people</strong> are eligible to vote. In the mayor's election, <strong>Ms. Smith received 462 votes</strong> and <strong>Mr. Jones received 378 votes</strong>. What <strong>percentage</strong> of the 1,050 eligible people actually voted?</p>
+            <div class="scratch-area" style="min-height:48px;">Step 1: Add total votes cast (462 + 378). &nbsp; Step 2: Divide total votes by 1,050 and write as a percent.</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Total votes = <span class="ost-box"></span></span>
+              <span>Part B: Percent who voted = <span class="ost-box"></span> %</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> 10% of 140 =</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> 50% of 86 =</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> 12 out of 50 as a percent:</div>
+              <div class="answer-row"><span class="ost-box"></span> %</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 4–7 OST-Style) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 4–7 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W4. Comparing Ratios</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;"><strong>Store A</strong> sells <strong>4 granola bars for $3.00</strong>. <strong>Store B</strong> sells <strong>8 granola bars for $5.60</strong>. Which store has the <strong>lower price per bar</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Scale Store A to 8 bars:</div>
+              <div class="answer-row">Lower price: <span class="ost-box" style="min-width:58px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W5. Part-Part-Whole</span><span class="item-tag">6.RP.1, 6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;">A basket holds <strong>36 fruits</strong> in a ratio of <strong>5 apples to 4 oranges</strong>. How many <strong>apples</strong> are in the basket?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Total boxes = 9; 36 &divide; 9 = ___ per box:</div>
+              <div class="answer-row">Apples = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W6. Unit Conversion</span><span class="item-tag">6.RP.3d</span></div>
+                <p style="margin:0 0 4px 0;">A backpack weighs <strong>3.5 kilograms</strong> (<strong>1 kg = 1,000 g</strong>). What is its mass in <strong>grams</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> g</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W7. Constant Speed</span><span class="item-tag">6.RP.3b</span></div>
+                <p style="margin:0 0 4px 0;">A drone flies <strong>120 meters in 8 seconds</strong> at a constant speed. How far does it fly in <strong>5 seconds</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Find meters per 1 second first:</div>
+              <div class="answer-row"><span class="ost-box"></span> meters</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 8, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Percent Applications</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Sale Price After Discount</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">A jacket normally costs <strong>$60.00</strong>. During a weekend sale, the jacket is <strong>30% off</strong>. What is the <strong>sale price</strong> of the jacket after the discount?</p>
+            <div class="scratch-area" style="min-height:50px;">Step 1: Find 30% of $60 (discount). &nbsp; Step 2: Subtract from $60.</div>
+            <div class="answer-row">Sale price = $<span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Garden Harvest (Find the Whole)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Karen picks <strong>15 tomatoes</strong> from her garden. Those 15 tomatoes are <strong>60%</strong> of all the tomatoes in her garden. How many tomatoes were in Karen's garden <strong>before</strong> she picked any?</p>
+            <div class="scratch-area" style="min-height:50px;">Show your ratio table or mental math:</div>
+            <div class="answer-row">Total tomatoes = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Remaining Distance</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">A family is driving <strong>240 miles</strong> to a state park. They have already driven <strong>65%</strong> of the trip. How many miles do they have <strong>left to drive</strong>?</p>
+            <div class="scratch-area" style="min-height:50px;">Show your work (hint: 100% &minus; 65% = 35% left):</div>
+            <div class="answer-row">Miles left = <span class="ost-box"></span> miles</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's Pie Sales Released Item!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Constraints &amp; Mathematical Justification</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Bakery Pie Percentages — Design Multiple Solutions &amp; Justify</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                A bakery sells three types of pie: <strong>apple</strong>, <strong>cherry</strong>, and <strong>peach</strong>. Every pie is one of these three types (total = <strong>100%</strong>), and there are <strong>4 times as many apple pies as peach pies</strong>. Each type makes up more than 0% of the pies.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A (Design):</strong> Find <strong>two different valid sets of percentages</strong> for Apple, Cherry, and Peach pies that satisfy all conditions.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Critique &amp; Justify):</strong> Jordan claims that <strong>Peach pies could be 25%</strong> of the bakery's pies. Explain mathematically why Jordan's claim is <strong>impossible</strong>.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:74px; color:#9a3412;">Show your calculations for Part A and your mathematical proof for Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12;">
+                <span>Set 1: Apple <span class="write-line" style="min-width:28px;"></span>%, Cherry <span class="write-line" style="min-width:28px;"></span>%, Peach <span class="write-line" style="min-width:28px;"></span>%</span>
+                <span>Set 2: Apple <span class="write-line" style="min-width:28px;"></span>%, Cherry <span class="write-line" style="min-width:28px;"></span>%, Peach <span class="write-line" style="min-width:28px;"></span>%</span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part B Proof:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 8: Benchmark Percents &amp; Part/Whole/Percent</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.RP.3c</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> 10% of 80 = 8; 25% of 80 = 20; 35% of 80 = 20 + 8 = <strong>28 students</strong>.</li>
+            <li><strong>2. Draw It:</strong> Five 20% boxes of 6 = 5 &times; 6 = <strong>30 total bricks</strong>. Table for 60: 100% = 60, 50% = <strong>30</strong>, 25% = <strong>15</strong>, 10% = <strong>6</strong>, 5% = <strong>3</strong>.</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>100</strong>. Blank 2: <strong>10</strong>; Blank 3: <strong>4</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: 25% of 38 = <strong>9.5</strong>. #2: 24/30 = 4/5 = 80/100 = <strong>80%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. 20% of 45:</strong> 10% = 4.5, so 20% = <strong>9</strong>.</li>
+            <li><strong>2. 58% of 18:</strong> 0.58 &times; 18 = <strong>10.44</strong>.</li>
+            <li><strong>3. Find the Whole:</strong> 9 &times; 4 = <strong>36 students</strong>.</li>
+            <li><strong>4. Find the Percent:</strong> <strong>C (85%)</strong> — 17/20 = 85/100.</li>
+            <li><strong>5. Benchmark Table (200):</strong> 1% = <strong>2</strong>; 5% = <strong>10</strong>; 10% = <strong>20</strong>; 25% = <strong>50</strong>.</li>
+            <li><strong>6. Equivalent to 40% (Select All):</strong> <strong>A (40/100), C (2/5), D (0.4)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Finding the Whole:</strong> The whole (100%) must be greater than 60% (12). 10% = 12 &divide; 6 = 2, so 100% = <strong>20 tomatoes</strong>.</li>
+            <li><strong>2. Decimal Place Value:</strong> 0.5 is 50%, not 5%. 5% = 0.05; 0.05 &times; 80 = <strong>4</strong>.</li>
+            <li><strong>3. Whole Is Not 100:</strong> 18/25 = 72/100 = <strong>72%</strong>.</li>
+            <li><strong>4. Over 100%:</strong> More than $50. 20% of $50 = $10, so 120% = $50 + $10 = <strong>$60</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>75</strong> &nbsp;|&nbsp; #2: <strong>35</strong> &nbsp;|&nbsp; #3: <strong>8.5</strong> &nbsp;|&nbsp; #4: <strong>35%</strong>.</li>
+            <li><strong>3. Guided #1 (After-School):</strong> 35% of 80 = 24 + 4 = <strong>28 students</strong>.</li>
+            <li><strong>3. Guided #2 (Brick Inspection):</strong> 20% = 6, so 100% = 6 &times; 5 = <strong>30 bricks</strong>.</li>
+            <li><strong>3. Guided #3 (p and q):</strong> Any pair where <em>p</em>/<em>q</em> = 0.60 (e.g., <strong><em>p</em> = 6, <em>q</em> = 10</strong>; <strong><em>p</em> = 3, <em>q</em> = 5</strong>; <strong><em>p</em> = 60, <em>q</em> = 100</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. 15% of 60:</strong> 10% = 6, 5% = 3 &rarr; <strong>9</strong>.</li>
+            <li><strong>2. Find the Whole:</strong> 30% = 18 &rarr; 10% = 6 &rarr; 100% = <strong>60 pages</strong>.</li>
+            <li><strong>3. Find the Percent:</strong> 14/20 = 70/100 = <strong>70%</strong>.</li>
+            <li><strong>4. Store Discount:</strong> <strong>B ($10)</strong> — 25% of $40 = $10.</li>
+            <li><strong>5. Library Books:</strong> 45% of 200 = <strong>90 books</strong>.</li>
+            <li><strong>6. Skateboard Price:</strong> 25% = $36 &divide; 3 = $12; 100% = $12 &times; 4 = <strong>$48</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 8: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.RP.3c</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Election):</strong> <strong>Part A:</strong> 462 + 378 = <strong>840 votes</strong>. <strong>Part B:</strong> 840 &divide; 1,050 = 0.8 = <strong>80%</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> 14 &nbsp;|&nbsp; <strong>B:</strong> 43 &nbsp;|&nbsp; <strong>C:</strong> 24%.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W4 (6.RP.3a):</strong> Store A: 8 bars = $6.00 vs. Store B: $5.60. Lower price = <strong>Store B</strong>.</li>
+                <li><strong>W5 (6.RP.1, 6.RP.3a):</strong> 36 &divide; 9 = 4 per box; Apples = 5 &times; 4 = <strong>20 apples</strong>.</li>
+                <li><strong>W6 (6.RP.3d):</strong> 3.5 &times; 1,000 = <strong>3,500 g</strong>.</li>
+                <li><strong>W7 (6.RP.3b):</strong> 120 &divide; 8 = 15 m/sec; 15 &times; 5 = <strong>75 meters</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Sale Price:</strong> Discount = 30% of $60 = $18; Sale price = $60 &minus; $18 = <strong>$42.00</strong>.</li>
+            <li><strong>2. Garden Harvest:</strong> 60% = 15 &rarr; 20% = 5 &rarr; 100% = 5 &times; 5 = <strong>25 tomatoes</strong>.</li>
+            <li><strong>3. Remaining Distance:</strong> 35% of 240 = 0.35 &times; 240 = <strong>84 miles left</strong> (or 240 &minus; 156 = 84).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.RP.3c &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Pie Sales</em>). Requires satisfying multiplicative and sum-to-100% constraints and proving an upper bound.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> Any two valid triples where <strong>Apple = 4 &times; Peach</strong>, <strong>Apple + Cherry + Peach = 100%</strong>, and all &gt; 0% (meaning Peach &lt; 20%). Examples:
+              <br>&bull; <strong>Peach = 10%, Apple = 40%, Cherry = 50%</strong> (40 + 50 + 10 = 100%)
+              <br>&bull; <strong>Peach = 15%, Apple = 60%, Cherry = 25%</strong> (60 + 25 + 15 = 100%)
+              <br>&bull; <strong>Peach = 5%, Apple = 20%, Cherry = 75%</strong> (20 + 75 + 5 = 100%)
+            </li>
+            <li><strong>Part B Proof:</strong> If Peach = 25%, then Apple = 4 &times; 25% = <strong>100%</strong>. Together, Peach + Apple = <strong>125%</strong>, which already exceeds 100% and leaves less than 0% for Cherry pies. Therefore, Peach must be strictly less than 20%.</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Two valid percentage sets + mathematically sound proof that Peach = 25% makes Apple = 100% (total 125% &gt; 100%). <strong>2 pts</strong> = Two valid sets with weak proof, or one valid set + sound proof. <strong>1 pt</strong> = One valid set only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum Alignment — 6.RP.3c)</h3>
+          <p style="margin:0;">Build percent sense with <strong>benchmark percents (1%, 5%, 10%, 20%, 25%, 50%, 100%)</strong> and visual models (double number lines, tape diagrams, ratio tables) before introducing decimal multiplication shortcuts.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 8 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
