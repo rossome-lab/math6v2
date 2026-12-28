@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 21: Inequalities on Number Lines &amp; Dependent/Independent Variables (6.EE.8, 6.EE.9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.1px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 21: Inequalities on Number Lines &amp; Dependent/Independent Variables (6.EE.8, 6.EE.9)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 21, Day 1</h1>
+              <p class="page-subtitle">Inequalities on Number Lines &amp; Dependent/Independent Variables &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Graphing Strict Inequalities on a Number Line</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.05fr 1.35fr; gap:10px; align-items:center;">
+              <div style="font-size:9.6px;">
+                <p style="margin:0 0 4px 0;">The number line models <strong><em>x</em> &lt; 8</strong> (equivalent to <strong>8 &gt; <em>x</em></strong>). Notice the <strong>open circle</strong> at 8 and the shaded arrow pointing left.</p>
+                <p style="margin:0;">Why is the circle at 8 left <strong>open</strong> instead of shaded in?</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 280 54" style="width:270px;">
+                  <!-- Axis 4, 6, 8, 10, 12 -->
+                  <line x1="20" y1="24" x2="260" y2="24" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Shaded ray left from 8 (x=140) -->
+                  <line x1="26" y1="24" x2="135" y2="24" stroke="#2563eb" stroke-width="4.2"/>
+                  <polygon points="26,18 14,24 26,30" fill="#2563eb"/>
+                  <!-- Ticks: 4(44), 6(92), 8(140), 10(188), 12(236) -->
+                  <line x1="44" y1="18" x2="44" y2="30" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="92" y1="18" x2="92" y2="30" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="140" y1="18" x2="140" y2="30" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="188" y1="18" x2="188" y2="30" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <line x1="236" y1="18" x2="236" y2="30" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <!-- Open circle at 8 -->
+                  <circle cx="140" cy="24" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.4"/>
+                  <!-- Labels -->
+                  <text x="44" y="45" text-anchor="middle" font-size="8.8" font-weight="700">4</text>
+                  <text x="92" y="45" text-anchor="middle" font-size="8.8" font-weight="700">6</text>
+                  <text x="140" y="45" text-anchor="middle" font-size="8.8" font-weight="800" fill="#2563eb">8</text>
+                  <text x="188" y="45" text-anchor="middle" font-size="8.8" font-weight="700">10</text>
+                  <text x="236" y="45" text-anchor="middle" font-size="8.8" font-weight="700">12</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Does 7.99 make <em>x</em> &lt; 8 true? Does 8 make <em>x</em> &lt; 8 true? (2) Why does an arrow show <strong>infinitely many</strong> solutions?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Graph Brendan's Spending (OST Released Style)</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.5px;">
+            <p style="margin:0 0 4px 0;">Brendan spends <strong>more than $14</strong> at an amusement park. Write the inequality, then draw an <strong>open circle</strong> and <strong>shaded arrow</strong> on the number line.</p>
+            <div style="display:grid; grid-template-columns: 0.7fr 1.6fr; gap:10px; align-items:center;">
+              <div class="math-line" style="font-size:9.8px;">Inequality: <span class="ost-box" style="min-width:62px;"></span></div>
+              <svg viewBox="0 0 310 46" style="width:100%; max-width:305px;">
+                <line x1="16" y1="20" x2="294" y2="20" stroke="#1e3a5f" stroke-width="1.6"/>
+                <!-- Ticks 0 to 20 by 2s: x=24..284 (step 26px per 2, 13px per 1) -->
+                <line x1="24" y1="14" x2="24" y2="26" stroke="#1e3a5f" stroke-width="1.4"/>
+                <line x1="50" y1="16" x2="50" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="76" y1="16" x2="76" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="102" y1="16" x2="102" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="128" y1="16" x2="128" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="154" y1="14" x2="154" y2="26" stroke="#1e3a5f" stroke-width="1.4"/>
+                <line x1="180" y1="16" x2="180" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="206" y1="16" x2="206" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="232" y1="16" x2="232" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="258" y1="16" x2="258" y2="24" stroke="#64748b" stroke-width="1"/>
+                <line x1="284" y1="14" x2="284" y2="26" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="24" y="39" text-anchor="middle" font-size="8.2" font-weight="700">0</text>
+                <text x="76" y="39" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+                <text x="128" y="39" text-anchor="middle" font-size="8.2" font-weight="700">8</text>
+                <text x="154" y="39" text-anchor="middle" font-size="8.2" font-weight="700">10</text>
+                <text x="206" y="39" text-anchor="middle" font-size="8.2" font-weight="700">14</text>
+                <text x="258" y="39" text-anchor="middle" font-size="8.2" font-weight="700">18</text>
+                <text x="284" y="39" text-anchor="middle" font-size="8.2" font-weight="700">20</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">An <strong>open circle</strong> on a number line means the boundary number is <strong>not</strong> included (used for <strong>&lt;</strong> and <strong>&gt;</strong>).</p>
+              <p style="margin:0;">In a two-variable equation like <strong><em>d</em> = 550<em>t</em></strong>, the value of the <span class="write-line" style="width:68px;"></span> variable depends on the independent variable.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.1px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.6px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Strict Inequality (<em>x &gt; c</em> or <em>x &lt; c</em>):</strong> Has infinitely many solutions graphed with an open circle at <em>c</em> and a shaded arrow.</p>
+              <p style="margin:0;"><strong>Independent Variable (input, <em>x</em>):</strong> The quantity that changes freely (often time or number of items).</p>
+              <p style="margin:0;"><strong>Dependent Variable (output, <em>y</em>):</strong> The quantity whose value depends on the independent variable (often total cost or distance).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Inequalities &amp; Two-Variable Equations</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Ride Height Rule (OST Style)</div>
+                <p style="margin:2px 0;">A rider must be <strong>shorter than 4 feet</strong> tall to ride. Write an inequality for height <strong><em>x</em></strong>.</p>
+              </div>
+              <div class="answer-row">Inequality: <span class="ost-box" style="min-width:68px;"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Airplane Distance (OST Style)</div>
+                <p style="margin:2px 0;">A plane flies at <strong>550 miles per hour</strong>. Write an equation for distance <strong><em>d</em></strong> after <strong><em>t</em></strong> hours.</p>
+              </div>
+              <div class="answer-row">Equation: <span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL OST-STYLE PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 21, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Inequalities &amp; Dependent/Independent Variables &middot; OST-Style Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:9.8px;">
+
+          <!-- #1 Mirrors Ohio DOK 1 Released Item: Inequalities of 7 Table Match -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Inequalities of 7 (OST Style)</span><span class="item-tag">Table Match</span></div>
+              <table class="std-table">
+                <thead><tr><th>Statement</th><th><em>x</em> &gt; 7</th><th><em>x</em> &lt; 7</th></tr></thead>
+                <tbody>
+                  <tr><td style="text-align:left;">Jose's lunch cost, <em>x</em>, is less than $7.</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td style="text-align:left;">Miles Corey ran, <em>x</em>, is fewer than 7.</td><td>&#9744;</td><td>&#9744;</td></tr>
+                  <tr><td style="text-align:left;">Demetri's drive, <em>x</em>, is longer than 7 min.</td><td>&#9744;</td><td>&#9744;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- #2 Mirrors Ohio DOK 2 Released Item: Priscilla's Class -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Comparing Class Sizes (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">There are <strong>24 students</strong> in Priscilla's class, which is <strong>more</strong> than in Roger's class (<strong><em>x</em></strong> students). Create an inequality representing this situation.</p>
+            </div>
+            <div class="scratch-area" style="min-height:42px;">Remember: Roger has fewer than 24:</div>
+            <div class="answer-row">Inequality: <span class="ost-box" style="min-width:74px;"></span></div>
+          </div>
+
+          <!-- #3 Mirrors Ohio DOK 2 Released Item: Trent's Guitar (t = 3d) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Interpret t = 3d (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Hours practiced, <strong><em>t</em></strong>, after <strong><em>d</em></strong> days is modeled by <strong><em>t</em> = 3<em>d</em></strong>. Which statement is true?</p>
+              <div style="display:flex; flex-direction:column; gap:3px; font-size:8.8px; padding-left:3px;">
+                <div><strong>A.</strong> Hours is always 3 times the number of days.</div>
+                <div><strong>B.</strong> Days is always 3 times the number of hours.</div>
+                <div><strong>C.</strong> Hours is always 3 more than the number of days.</div>
+                <div><strong>D.</strong> Days is always 3 more than the number of hours.</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #4 Mirrors Ohio DOK 2 Released Item: Bike Factory Table -> y = 7.5x -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Factory Bikes Table (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Create an equation relating hours (<strong><em>x</em></strong>) and bikes produced (<strong><em>y</em></strong>).</p>
+              <table class="std-table">
+                <thead><tr><th>Hours (<em>x</em>)</th><td>2</td><td>4</td><td>6</td><td>8</td></tr></thead>
+                <tbody><tr><th>Bikes (<em>y</em>)</th><td>15</td><td>30</td><td>45</td><td>60</td></tr></tbody>
+              </table>
+            </div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:78px;"></span></div>
+          </div>
+
+          <!-- #5 Identify Independent vs. Dependent Variable -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Independent vs. Dependent</span><span class="item-tag">Concept Check</span></div>
+              <p style="margin:0 0 5px 0;">A store sells apples for $2.50 per pound: <strong><em>c</em> = 2.50<em>p</em></strong> (<em>c</em> = total cost, <em>p</em> = pounds).</p>
+              <p style="margin:0 0 4px 0;">&bull; Independent variable: <span class="write-line" style="min-width:58px;"></span></p>
+              <p style="margin:0;">&bull; Dependent variable: <span class="write-line" style="min-width:58px;"></span></p>
+            </div>
+          </div>
+
+          <!-- #6 Read SVG Number Line -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Write Inequality from Graph</span><span class="item-tag">Number Line</span></div>
+              <svg viewBox="0 0 240 44" style="width:100%; max-width:230px; margin:2px auto;">
+                <line x1="16" y1="18" x2="224" y2="18" stroke="#1e3a5f" stroke-width="1.5"/>
+                <line x1="112" y1="18" x2="216" y2="18" stroke="#2563eb" stroke-width="3.8"/>
+                <polygon points="216,13 226,18 216,23" fill="#2563eb"/>
+                <line x1="36" y1="13" x2="36" y2="23" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="72" y1="13" x2="72" y2="23" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="108" y1="13" x2="108" y2="23" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="144" y1="13" x2="144" y2="23" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="180" y1="13" x2="180" y2="23" stroke="#1e3a5f" stroke-width="1.3"/>
+                <circle cx="108" cy="18" r="4.8" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+                <text x="36" y="38" text-anchor="middle" font-size="8.2" font-weight="700">1</text>
+                <text x="72" y="38" text-anchor="middle" font-size="8.2" font-weight="700">3</text>
+                <text x="108" y="38" text-anchor="middle" font-size="8.2" font-weight="800" fill="#2563eb">5</text>
+                <text x="144" y="38" text-anchor="middle" font-size="8.2" font-weight="700">7</text>
+                <text x="180" y="38" text-anchor="middle" font-size="8.2" font-weight="700">9</text>
+              </svg>
+            </div>
+            <div class="answer-row">Inequality: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 21, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Pointing the arrow the <strong>wrong way</strong> when the variable is on the right (remember: <strong>10 &gt; <em>x</em></strong> means <strong><em>x</em> &lt; 10</strong>, so shade LEFT!). (2) Swapping <strong>independent</strong> and <strong>dependent</strong> variables in an equation (writing <em>t</em> = 550<em>d</em> instead of <strong><em>d</em> = 550<em>t</em></strong>). (3) Forgetting that an inequality allows decimals and fractions, not just whole numbers!
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Variable on the Right</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Rewrite <strong>12 &gt; <em>x</em></strong> with <em>x</em> on the left. Should the shaded arrow point <strong>left</strong> or <strong>right</strong> from 12?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Test x = 10 (12 &gt; 10 is True):</div>
+              <div class="answer-row">Rewrite: <span class="ost-box" style="min-width:60px;"></span> &nbsp;|&nbsp; Arrow: LEFT / RIGHT</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Swapped Variables</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Tickets cost $15 each. Leo wrote <strong><em>t</em> = 15<em>c</em></strong> (<em>t</em> = tickets, <em>c</em> = total cost). Test with 2 tickets ($30) and fix the equation.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Total cost depends on number of tickets:</div>
+              <div class="answer-row">Correct: <span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Decimal Solutions Exist!</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Ron must spend <strong>less than $400</strong> on a rental car (<strong><em>x</em> &lt; 400</strong>). Name a possible cost that is <strong>between $399 and $400</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:34px;">Example:</div>
+              <div class="answer-row">$<span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Additive vs. Multiplicative Table</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">A table has points <strong>(1, 5), (2, 6), (3, 7)</strong>. Is the equation <strong><em>y</em> = 5<em>x</em></strong> or <strong><em>y</em> = <em>x</em> + 4</strong>? Check all 3 points.</p>
+              </div>
+              <div class="scratch-area" style="min-height:34px;">Test (2, 6):</div>
+              <div class="answer-row">Equation: <span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Graph / Equation Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 21, Day 2</h1>
+              <p class="page-subtitle">Inequalities &amp; Dependent/Independent Variables &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Unit Rates &amp; Coordinate Rules</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Find the unit rate for 3 rooms costing $37.50.</div>
+              <div class="math-line">$<span class="ost-box"></span> per room</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Find <em>n</em> = 20<em>r</em> when <em>r</em> = 4.</div>
+              <div class="math-line"><em>n</em> = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Tables, graphs, and equations are <strong>three views of the exact same relationship</strong>! In a proportional relationship, the unit rate (<em>y &divide; x</em>) becomes the multiplier in <strong><em>y = kx</em></strong>.
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Two-Variable &amp; Multi-Part Inequality Items</span>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Two Plans (Nikki & Dave) -->
+          <div class="work-box" style="flex:1; font-size:9.6px;">
+            <div class="card-top"><span class="prob-num">1. Two Cleaning Plans (OST Released Style)</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin:0 0 4px 0;">Nikki charges <strong><em>n</em> = 20<em>r</em></strong> dollars for <em>r</em> rooms. Dave charges a constant rate shown in the table. Complete both columns and write Dave's equation.</p>
+            <table class="std-table" style="margin-bottom:4px;">
+              <thead><tr><th>Rooms (<em>r</em>)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody>
+                <tr><th>Nikki's Charge, <em>n</em> ($)</th><td style="height:20px;"></td><td></td><td></td><td></td></tr>
+                <tr><th>Dave's Charge, <em>d</em> ($)</th><td>12.50</td><td style="height:20px;"></td><td>37.50</td><td></td></tr>
+              </tbody>
+            </table>
+            <div class="answer-row">Dave's equation: <em>d</em> = <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Car Rental Budget -->
+          <div class="work-box" style="flex:1; font-size:9.6px;">
+            <div class="card-top"><span class="prob-num">2. Car Rental Budget (OST Released Style)</span><span class="item-tag">Multi-Part</span></div>
+            <p style="margin:0 0 4px 0;">Ron must spend <strong>less than $400</strong> on a rental car.</p>
+            <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:10px; align-items:center;">
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <div><strong>Part A:</strong> Inequality: <span class="ost-box" style="min-width:68px;"></span></div>
+                <div><strong>Part C:</strong> One possible cost: $<span class="ost-box" style="min-width:64px;"></span></div>
+              </div>
+              <div>
+                <div style="font-size:8.6px; font-weight:700; color:#475569; margin-bottom:2px;"><strong>Part B:</strong> Graph on the number line (open circle + arrow):</div>
+                <svg viewBox="0 0 210 38" style="width:100%; max-width:205px;">
+                  <line x1="14" y1="16" x2="196" y2="16" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="105" y1="10" x2="105" y2="22" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <text x="105" y="34" text-anchor="middle" font-size="8.6" font-weight="800">$400</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 21, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Inequalities &amp; Two-Variable Relationships</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:9.9px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Write an Inequality</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A package must weigh <strong>more than 12 ounces</strong> to need extra postage. Write an inequality for weight <strong><em>w</em></strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:44px;">Work:</div>
+            <div class="answer-row">Inequality: <span class="ost-box" style="min-width:70px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Graph x &lt; 6</span><span class="item-tag">Number Line</span></div>
+              <p style="margin:0 0 4px 0;">Draw an open circle and shaded arrow to graph <strong><em>x</em> &lt; 6</strong>.</p>
+              <svg viewBox="0 0 230 40" style="width:100%; max-width:225px; margin:4px auto;">
+                <line x1="14" y1="16" x2="216" y2="16" stroke="#1e3a5f" stroke-width="1.5"/>
+                <line x1="32" y1="11" x2="32" y2="21" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="74" y1="11" x2="74" y2="21" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="116" y1="11" x2="116" y2="21" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="158" y1="11" x2="158" y2="21" stroke="#1e3a5f" stroke-width="1.3"/>
+                <line x1="200" y1="11" x2="200" y2="21" stroke="#1e3a5f" stroke-width="1.3"/>
+                <text x="32" y="35" text-anchor="middle" font-size="8.2" font-weight="700">2</text>
+                <text x="74" y="35" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+                <text x="116" y="35" text-anchor="middle" font-size="8.2" font-weight="700">6</text>
+                <text x="158" y="35" text-anchor="middle" font-size="8.2" font-weight="700">8</text>
+                <text x="200" y="35" text-anchor="middle" font-size="8.2" font-weight="700">10</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Equation from Table (Additive)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Maya is always <strong>3 years older</strong> than Leo. Write an equation for Maya's age (<strong><em>m</em></strong>) in terms of Leo's age (<strong><em>l</em></strong>).</p>
+              <table class="std-table">
+                <thead><tr><th>Leo (<em>l</em>)</th><td>6</td><td>9</td><td>12</td></tr></thead>
+                <tbody><tr><th>Maya (<em>m</em>)</th><td>9</td><td>12</td><td>15</td></tr></tbody>
+              </table>
+            </div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:74px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Equation from Context</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A car drives at a constant speed of <strong>65 miles per hour</strong>. Write an equation for total distance <strong><em>d</em></strong> after <strong><em>t</em></strong> hours.</p>
+            </div>
+            <div class="scratch-area" style="min-height:42px;">Identify independent &amp; dependent:</div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:74px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Identify Dependent Variable</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">The total water <strong><em>w</em></strong> (gallons) pumped into a pool depends on the time <strong><em>m</em></strong> (minutes): <strong><em>w</em> = 8<em>m</em></strong>. Which is the <strong>dependent</strong> variable?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px;">
+                <div><strong>A.</strong> <em>w</em> (gallons)</div>
+                <div><strong>B.</strong> <em>m</em> (minutes)</div>
+                <div><strong>C.</strong> 8</div>
+                <div><strong>D.</strong> 8<em>m</em></div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Equivalent Inequality</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Which inequality is equivalent to <strong><em>p</em> &gt; 15</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 15 &gt; <em>p</em></div>
+                <div><strong>B.</strong> 15 &lt; <em>p</em></div>
+                <div><strong>C.</strong> <em>p</em> &lt; 15</div>
+                <div><strong>D.</strong> <em>p</em> = 15</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 21, Day 3</h1>
+              <p class="page-subtitle">Inequalities &amp; Dependent/Independent Variables &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Connecting Table, Equation &amp; Prediction</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">3D Printer Output</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A 3D printer makes <strong>4 keychains per hour</strong> (<em>h</em> = hours, <em>k</em> = total keychains). Write an equation, identify the independent variable, and predict the output for <strong>6.5 hours</strong>.</p>
+            <div class="scratch-area" style="min-height:42px;">Show your equation and substitution for h = 6.5:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Equation: <span class="ost-box" style="min-width:68px;"></span></span>
+              <span>Independent: <span class="ost-box" style="min-width:44px;"></span></span>
+              <span>At 6.5 hr: <span class="ost-box"></span> keychains</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> "More than 9":</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> "Fewer than 20":</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> $12 per ticket (<em>t</em>) = <em>c</em>:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 17–20 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W17. Write Expression</span><span class="item-tag">6.EE.6</span></div>
+                <p style="margin:0 0 3px 0;">There are <strong>12 eggs per carton</strong>. Write an expression for <strong><em>c</em></strong> cartons.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W18. Equivalent Expression</span><span class="item-tag">6.EE.3</span></div>
+                <p style="margin:0 0 3px 0;">Create an equivalent expression without parentheses for <strong>6(2<em>a</em> + 3)</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W19. Test Solution</span><span class="item-tag">6.EE.5</span></div>
+                <p style="margin:0 0 3px 0;">Is <strong><em>x</em> = 4</strong> a solution to <strong>3<em>x</em> + 2 &gt; 14</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Test x = 4:</div>
+              <div class="answer-row">YES / NO</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W20. One-Step Equation</span><span class="item-tag">6.EE.7</span></div>
+                <p style="margin:0 0 3px 0;">Solve for <strong><em>x</em></strong>:</p>
+                <div class="math-line" style="font-size:9.6px;">(2/3)<em>x</em> = 18</div>
+              </div>
+              <div class="answer-row"><em>x</em> = <span class="ost-box"></span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 21, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.8, 6.EE.9</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Inequality &amp; Two-Variable Applications</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Comparing Two Cell Data Plans</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0 0 4px 0;">Plan A charges <strong><em>c</em> = 15<em>g</em></strong> dollars for <em>g</em> gigabytes. Plan B charges <strong>$12.50 per gigabyte</strong>. Write Plan B's equation and find how much less Plan B costs for <strong>8 gigabytes</strong>.</p>
+            <div class="scratch-area" style="min-height:44px;">Compute both at g = 8 and subtract:</div>
+            <div class="answer-row">Plan B: <span class="ost-box" style="min-width:74px;"></span> &nbsp;|&nbsp; Savings at 8 GB: $<span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Roller Coaster &amp; Bridge Constraints</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A bridge has a strict weight limit: trucks must weigh <strong>less than 18 tons</strong>. Write an inequality for truck weight <strong><em>t</em></strong>, and explain why a truck weighing <strong>18 tons</strong> is NOT allowed.</p>
+            <div class="scratch-area" style="min-height:42px;">Inequality and explanation:</div>
+            <div class="answer-row">Inequality: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's Latrell's Reading Graph Released Item!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Graph Modeling &amp; Rate Comparison</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.5px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">3. Latrell's Reading Graph — Model, Interpret &amp; Compare (OST DOK 3 Released Style)</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:10px; align-items:center; margin-bottom:4px;">
+                <div>
+                  <p style="margin:0 0 4px 0;">The graph shows total pages read (<strong><em>y</em></strong>) by Latrell over time in hours (<strong><em>x</em></strong>).</p>
+                  <p style="margin:0 0 4px 0;"><strong>Part A:</strong> Identify the <strong>independent</strong> and <strong>dependent</strong> variables, and create an equation relating <em>y</em> and <em>x</em>.</p>
+                  <p style="margin:0;"><strong>Part B (Compare &amp; Justify):</strong> Latrell's friend Sam reads <strong>45 pages per hour</strong> (<em>y</em> = 45<em>x</em>). Both need to finish a <strong>360-page novel</strong>. How many <strong>fewer hours</strong> will Latrell take than Sam? Justify with equations.</p>
+                </div>
+                <!-- Quadrant I Graph: (0,0), (1,60), (2,120), (3,180) -->
+                <svg viewBox="0 0 210 148" style="width:200px; margin:0 auto;">
+                  <line x1="42" y1="14" x2="42" y2="116" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="42" y1="116" x2="196" y2="116" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Horizontal gridlines at 30, 60, 90, 120, 150, 180 -> y=100, 84, 68, 52, 36, 20 -->
+                  <line x1="42" y1="100" x2="186" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="42" y1="84" x2="186" y2="84" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="42" y1="68" x2="186" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="42" y1="52" x2="186" y2="52" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="42" y1="36" x2="186" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="42" y1="20" x2="186" y2="20" stroke="#cbd5e1" stroke-width="1"/>
+                  <!-- Vertical gridlines at x=1(90), 2(138), 3(186) -->
+                  <line x1="90" y1="20" x2="90" y2="116" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="138" y1="20" x2="138" y2="116" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="186" y1="20" x2="186" y2="116" stroke="#cbd5e1" stroke-width="1"/>
+                  <!-- Ray from (0,0) through (1,60),(2,120),(3,180) -->
+                  <line x1="42" y1="116" x2="186" y2="20" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="90" cy="84" r="3.6" fill="#2563eb"/>
+                  <circle cx="138" cy="52" r="3.6" fill="#2563eb"/>
+                  <circle cx="186" cy="20" r="3.6" fill="#2563eb"/>
+                  <!-- Labels -->
+                  <text x="42" y="129" text-anchor="middle" font-size="8" font-weight="700">0</text>
+                  <text x="90" y="129" text-anchor="middle" font-size="8" font-weight="700">1</text>
+                  <text x="138" y="129" text-anchor="middle" font-size="8" font-weight="700">2</text>
+                  <text x="186" y="129" text-anchor="middle" font-size="8" font-weight="700">3</text>
+                  <text x="114" y="143" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a5f">Time in Hours (x)</text>
+                  <text x="36" y="87" text-anchor="end" font-size="8" font-weight="700">60</text>
+                  <text x="36" y="55" text-anchor="end" font-size="8" font-weight="700">120</text>
+                  <text x="36" y="23" text-anchor="end" font-size="8" font-weight="700">180</text>
+                  <text x="12" y="68" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a5f" transform="rotate(-90 12 68)">Pages Read (y)</text>
+                </svg>
+              </div>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:60px; color:#9a3412;">Show your work for Part A and Part B (solve 60x = 360 and 45x = 360):</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12; margin-top:3px;">
+              <span>Part A Equation: <span class="write-line" style="width:76px;"></span></span>
+              <span>Latrell: <span class="write-line" style="min-width:30px;"></span> hr | Sam: <span class="write-line" style="min-width:30px;"></span> hr</span>
+              <span>Difference: <span class="write-line" style="min-width:34px;"></span> hr fewer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 21: Inequalities &amp; Variables</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.8, 6.EE.9</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Open circle means 8 is NOT a solution (8 &lt; 8 is False), while 7.99 IS a solution.</li>
+            <li><strong>2. Draw It (OST Released):</strong> <strong><em>x</em> &gt; 14</strong>; open circle at 14 with shaded arrow pointing right.</li>
+            <li><strong>3. Define It:</strong> Blank: <strong>dependent</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: <strong><em>x</em> &lt; 4</strong> (or 4 &gt; <em>x</em>). #2: <strong><em>d</em> = 550<em>t</em></strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (OST-Style Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Inequalities of 7 (OST Released):</strong> Row 1: <strong><em>x</em> &lt; 7</strong>; Row 2: <strong><em>x</em> &lt; 7</strong>; Row 3: <strong><em>x</em> &gt; 7</strong>.</li>
+            <li><strong>2. Class Sizes (OST Released):</strong> <strong><em>x</em> &lt; 24</strong> (or <strong>24 &gt; <em>x</em></strong>).</li>
+            <li><strong>3. Interpret <em>t</em> = 3<em>d</em> (OST Released):</strong> <strong>A</strong> (Hours is always 3 times the number of days).</li>
+            <li><strong>4. Factory Bikes (OST Released):</strong> <strong><em>y</em> = 7.5<em>x</em></strong> (15 &divide; 2 = 7.5).</li>
+            <li><strong>5. Variables:</strong> Independent = <strong><em>p</em> (pounds)</strong>; Dependent = <strong><em>c</em> (total cost)</strong>.</li>
+            <li><strong>6. Graph:</strong> <strong><em>x</em> &gt; 5</strong> (or 5 &lt; <em>x</em>).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong><em>x</em> &lt; 12</strong>; Arrow points <strong>LEFT</strong>.</li>
+            <li><strong>2.</strong> <strong><em>c</em> = 15<em>t</em></strong>.</li>
+            <li><strong>3.</strong> Any decimal in (399, 400), e.g., <strong>$399.99</strong> or <strong>$399.50</strong>.</li>
+            <li><strong>4.</strong> <strong><em>y</em> = <em>x</em> + 4</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>$12.50</strong> &nbsp;|&nbsp; #2: <strong>80</strong>.</li>
+            <li><strong>3. Guided #1 (Two Plans — OST Released):</strong> Nikki: <strong>20, 40, 60, 80</strong>; Dave: 12.50, <strong>25</strong>, 37.50, <strong>50</strong>; Equation: <strong><em>d</em> = 12.5<em>r</em></strong>.</li>
+            <li><strong>3. Guided #2 (Car Rental — OST Released):</strong> Part A: <strong><em>x</em> &lt; 400</strong>; Part B: open circle at $400 pointing left; Part C: any value &lt; $400 (e.g., <strong>$399.99</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong><em>w</em> &gt; 12</strong>.</li>
+            <li><strong>2.</strong> Open circle at <strong>6</strong>, shaded arrow pointing <strong>left</strong>.</li>
+            <li><strong>3.</strong> <strong><em>m</em> = <em>l</em> + 3</strong>.</li>
+            <li><strong>4.</strong> <strong><em>d</em> = 65<em>t</em></strong>.</li>
+            <li><strong>5.</strong> <strong>A (<em>w</em>, gallons)</strong>.</li>
+            <li><strong>6.</strong> <strong>B (15 &lt; <em>p</em>)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 21: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.8, 6.EE.9</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (3D Printer):</strong> Equation: <strong><em>k</em> = 4<em>h</em></strong>; Independent: <strong><em>h</em></strong>; At 6.5 hr: 4(6.5) = <strong>26 keychains</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> <em>x</em> &gt; 9 &nbsp;|&nbsp; <strong>B:</strong> <em>x</em> &lt; 20 &nbsp;|&nbsp; <strong>C:</strong> <em>c</em> = 12<em>t</em>.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W17 (6.EE.6):</strong> <strong>12<em>c</em></strong>.</li>
+                <li><strong>W18 (6.EE.3):</strong> <strong>12<em>a</em> + 18</strong>.</li>
+                <li><strong>W19 (6.EE.5):</strong> 3(4) + 2 = 14; 14 &gt; 14 is <strong>NO</strong>.</li>
+                <li><strong>W20 (6.EE.7):</strong> 18 &times; 3/2 = <strong>27</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Data Plans:</strong> Plan B: <strong><em>c</em> = 12.5<em>g</em></strong>. At <em>g</em> = 8: Plan A = $120, Plan B = $100 &rarr; Savings = <strong>$20.00</strong>.</li>
+            <li><strong>2. Bridge Limit:</strong> <strong><em>t</em> &lt; 18</strong>. Because "less than 18" is a strict inequality (18 &lt; 18 is False), 18 tons is not allowed.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #3 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.EE.9 &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Reading Rate — Latrell's Graph</em>). Requires extracting a rate equation from a Quadrant I graph, classifying variables, and solving/comparing two linear models.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> Independent variable = <strong><em>x</em> (time in hours)</strong>; Dependent variable = <strong><em>y</em> (pages read)</strong>. Points (1, 60), (2, 120), (3, 180) give equation <strong><em>y</em> = 60<em>x</em></strong>.</li>
+            <li><strong>Part B:</strong> Latrell: 60<em>x</em> = 360 &rarr; <em>x</em> = <strong>6 hours</strong>. Sam: 45<em>x</em> = 360 &rarr; <em>x</em> = <strong>8 hours</strong>. Difference: 8 &minus; 6 = <strong>2 fewer hours</strong> for Latrell.</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate independent/dependent ID + <em>y</em> = 60<em>x</em> + accurate 6 hr vs. 8 hr = 2 fewer hours with equation work. <strong>2 pts</strong> = Accurate Part A and Part B without variable ID or full work. <strong>1 pt</strong> = Writes <em>y</em> = 60<em>x</em> only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Test Specs — 6.EE.8 &amp; 6.EE.9)</h3>
+          <p style="margin:0;">Per Ohio's Test Specs, Grade 6 inequalities are strictly <strong>&lt; and &gt; only</strong> (open circles, never &le;/&ge;) and 6.EE.9 requires real-world context with independent/dependent variable identification.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 21 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

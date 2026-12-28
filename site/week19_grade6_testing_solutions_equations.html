@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 19: Testing Solutions &amp; Writing One-Variable Equations (6.EE.5, 6.EE.6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.2px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 19: Testing Solutions &amp; Writing One-Variable Equations (6.EE.5, 6.EE.6)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 19, Day 1</h1>
+              <p class="page-subtitle">Testing Solutions &amp; Writing One-Variable Equations &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — One Solution vs. Many Solutions</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:5px; font-size:9.5px;">
+            <div class="card" style="background:#f8fafc;">
+              <div class="prob-num" style="margin-bottom:3px;">Equation: 2<em>x</em> + 4 = 10</div>
+              <p style="margin:0;">Test <em>x</em> = 2: 2(2)+4 = 8 (False)<br>Test <em>x</em> = 3: 2(3)+4 = 10 (<strong>True!</strong>)<br>Test <em>x</em> = 4: 2(4)+4 = 12 (False)</p>
+            </div>
+            <div class="card" style="background:#eff6ff;">
+              <div class="prob-num" style="margin-bottom:3px;">Inequality: 2<em>x</em> + 4 &gt; 10</div>
+              <p style="margin:0;">Test <em>x</em> = 3: 10 &gt; 10 (<strong>False!</strong>)<br>Test <em>x</em> = 3.5: 11 &gt; 10 (<strong>True!</strong>)<br>Test <em>x</em> = 4: 12 &gt; 10 (<strong>True!</strong>)</p>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why is <em>x</em> = 3 a solution to 2<em>x</em> + 4 = 10, but NOT a solution to 2<em>x</em> + 4 &gt; 10? (2) How many solutions can a strict inequality (&lt; or &gt;) have?
+          </div>
+        </div>
+
+        <!-- 2. Test It Table -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Test It</span>
+            <span class="section-heading">Substitute Values from a Set to Find True Statements</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.3px;">
+            <p style="margin:0 0 4px 0;">Test each value in the set <strong>{7, 8, 9, 10, 11}</strong> for the inequality <strong>2<em>h</em> &minus; 3 &gt; 15</strong>.</p>
+            <table class="std-table">
+              <thead><tr><th>Value of <em>h</em></th><th>Substitute into 2<em>h</em> &minus; 3</th><th>Is it &gt; 15? (True / False)</th></tr></thead>
+              <tbody>
+                <tr><td><em>h</em> = 8</td><td>2(8) &minus; 3 = 13</td><td>False</td></tr>
+                <tr><td><em>h</em> = 9</td><td style="height:19px;"></td><td></td></tr>
+                <tr><td><em>h</em> = 10</td><td style="height:19px;"></td><td></td></tr>
+                <tr><td><em>h</em> = 11</td><td style="height:19px;"></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">A <strong>solution</strong> to an equation or inequality is any value that makes the statement <span class="write-line" style="min-width:48px;"></span> when substituted.</p>
+              <p style="margin:0;">In a strict inequality (<strong>&lt;</strong> or <strong>&gt;</strong>), two equal sides (like 15 &gt; 15) are <span class="write-line" style="min-width:48px;"></span>.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.7px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Equation:</strong> A mathematical sentence with an equal sign (=) showing two expressions have the same value.</p>
+              <p style="margin:0;"><strong>Inequality:</strong> A statement comparing two expressions using &lt; (less than) or &gt; (greater than).</p>
+              <p style="margin:0;"><strong>Solution Set:</strong> The collection of all values from a specified set that make an equation or inequality true.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Substitution Checks</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Test an Equation (OST Style)</div>
+                <p style="margin:2px 0;">Which value from <strong>{4, 4.5, 7.5, 9}</strong> makes <strong><em>x</em> &minus; 1.5 = 6</strong> true?</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Test by substitution:</div>
+              <div class="answer-row"><em>x</em> = <span class="ost-box"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Test an Inequality (OST Style)</div>
+                <p style="margin:2px 0;">Which values from <strong>{9, 10, 11, 12, 13}</strong> make <strong><em>x</em> &lt; 12</strong> true?</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Remember 12 &lt; 12 is FALSE:</div>
+              <div class="answer-row">Values: <span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL OST-STYLE PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 19, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Testing Solutions &amp; Writing Equations &middot; OST-Style Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:9.9px;">
+
+          <!-- #1 Mirrors Ohio DOK 1 Released Item: 2x + 4 = 24 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Solution of an Equation (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which value of <strong><em>x</em></strong> makes <strong>2<em>x</em> + 4 = 24</strong> true?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 0</div>
+                <div><strong>B.</strong> 8</div>
+                <div><strong>C.</strong> 10</div>
+                <div><strong>D.</strong> 18</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Test by substitution:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #2 Mirrors Ohio DOK 1 Released Item: 2x + 4 > 10 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Solutions of an Inequality (OST Style)</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 4px 0;">Select <strong>all</strong> values of <strong><em>x</em></strong> that are solutions to <strong>2<em>x</em> + 4 &gt; 10</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;2</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;2.5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;3</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;3.5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;4</div>
+              </div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:60px;"></span></div>
+          </div>
+
+          <!-- #3 Mirrors Ohio DOK 1 Released Item: Finding an Age -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Finding an Age (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Emma is <strong><em>x</em></strong> years old. Emma is <strong>5 years older</strong> than Grace. Grace is <strong>15 years old</strong>. Which equation models this?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px;">
+                <div><strong>A.</strong> <em>x</em> + 5 = 15</div>
+                <div><strong>B.</strong> <em>x</em> &minus; 5 = 15</div>
+                <div><strong>C.</strong> 5<em>x</em> = 15</div>
+                <div><strong>D.</strong> <em>x</em> / 5 = 15</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #4 Mirrors Ohio DOK 2 Released Item: Water Bottle Equation -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Water Bottle Cases (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Diego buys <strong>7 cases</strong> of water bottles, each with <strong><em>t</em></strong> bottles, for a total of <strong>168 bottles</strong>. Create an equation that models this situation.</p>
+            </div>
+            <div class="scratch-area" style="min-height:44px;">Work:</div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:82px;"></span></div>
+          </div>
+
+          <!-- #5 Mirrors Ohio DOK 2 Released Item: Brian's Books -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Brian's Books (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Brian has <strong>14 bins</strong> and <strong>70 books</strong>. He puts the same number of books, <strong><em>x</em></strong>, in each bin. Which equation finds <em>x</em>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px;">
+                <div><strong>A.</strong> 14 = <em>x</em>/70</div>
+                <div><strong>B.</strong> 70 = 14<em>x</em></div>
+                <div><strong>C.</strong> 14 = 70 &minus; <em>x</em></div>
+                <div><strong>D.</strong> 70 = 14 + <em>x</em></div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #6 Mirrors Ohio DOK 2 Released Item: Select 3 Inequalities with n=3 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Solution Set n = 3 (OST Style)</span><span class="item-tag">Select 3 That Apply</span></div>
+              <p style="margin:0 0 4px 0;">Select the <strong>three</strong> inequalities that have <strong><em>n</em> = 3</strong> in the solution set.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; padding-left:3px; font-size:9px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;<em>n</em> + 5 &lt; 9</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;(1/3)<em>n</em> &lt; 1</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;3<em>n</em> + 1 &gt; 7</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;3<em>n</em> &gt; 9.5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;<em>n</em> &minus; 2 &lt; 5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>F.</strong>&nbsp;6<em>n</em> + 3 &gt; 21</div>
+              </div>
+            </div>
+            <div class="answer-row">3 Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 19, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Thinking the <strong>boundary number</strong> makes a strict inequality (&lt; or &gt;) true (e.g., 12 &lt; 12 is <strong>FALSE</strong>). (2) Adding instead of subtracting in "older than" equations (Emma is <em>x</em>, 5 years older than 15 means <em>x</em> &minus; 5 = 15, NOT <em>x</em> + 5 = 15!). (3) Checking only one value when a Multi-Select has multiple solutions.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Boundary Trap</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">For <strong>3<em>x</em> &gt; 15</strong>, Sam said <strong><em>x</em> = 5</strong> is a solution because 3(5) = 15. Why is 5 NOT a solution? Name one number between 5 and 6 that IS a solution.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Explain:</div>
+              <div class="answer-row">Example solution: <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. "Older Than" Equation Trap</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Noah is <strong><em>n</em></strong> years old. He is <strong>4 years older</strong> than Mia, who is <strong>11</strong>. Test <strong><em>n</em> = 15</strong> in both <em>n</em> + 4 = 11 and <em>n</em> &minus; 4 = 11 to see which equation is true.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Test n = 15:</div>
+              <div class="answer-row">True equation: <span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Fraction Substitution</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Test <strong><em>p</em> = 4</strong> in <strong>(3/4)<em>p</em> + 2 = 5</strong>. Does <em>p</em> = 4 make the equation true?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show (3/4)(4) + 2:</div>
+              <div class="answer-row">True? Circle: YES / NO</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Decimal Solution Check</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Does <strong><em>m</em> = 5.05</strong> make <strong>15 &gt; 10 + <em>m</em></strong> true? Show your addition.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">10 + 5.05 = ___:</div>
+              <div class="answer-row">True? Circle: YES / NO</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Substitution Check</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 19, Day 2</h1>
+              <p class="page-subtitle">Testing Solutions &amp; Writing One-Variable Equations &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Comparing Rational Numbers &amp; Substituting</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Compare using &lt; or &gt;.</div>
+              <div class="math-line">14.95 <span class="ost-box" style="min-width:34px;"></span> 15.00</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Compare using &lt; or &gt;.</div>
+              <div class="math-line">15.05 <span class="ost-box" style="min-width:34px;"></span> 15.00</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Evaluate 4<em>k</em> &minus; 3 when <em>k</em> = 5.</div>
+              <div class="math-line">4(5) &minus; 3 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Evaluate <em>x</em> / 4 when <em>x</em> = 28.</div>
+              <div class="math-line">28 / 4 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              In Ohio's <strong>6.EE.5</strong> problems, you do <strong>not</strong> need to solve the inequality algebraically — just substitute each candidate option into the given inequality and check whether the comparison is <strong>True</strong> or <strong>False</strong>!
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Substitution &amp; Equation Modeling</span>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Dante's Movie Snacks -->
+          <div class="work-box" style="flex:1; font-size:9.7px;">
+            <div class="card-top"><span class="prob-num">1. Movie Theater Snacks (OST Released Style)</span><span class="item-tag">Select All That Apply</span></div>
+            <p style="margin:0 0 4px 0;">Dante wants to spend <strong>less than $15</strong>. After buying a $10 ticket, the inequality <strong>15 &gt; 10 + <em>m</em></strong> models the snack cost <strong><em>m</em></strong>. Select <strong>all</strong> snacks Dante can buy.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; font-size:9.1px;">
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;Pretzel ($5.45)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;Chocolate ($5.35)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;Popcorn ($5.05)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;Nachos ($4.95)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;Chips ($2.50)</div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.7px;">
+            <div class="card-top"><span class="prob-num">2. Testing a Solution Set (OST Released Style)</span><span class="item-tag">Select All That Apply</span></div>
+            <p style="margin:0 0 4px 0;">Julie tests the set <strong>{7, 8, 9, 10, 11}</strong> in <strong>2<em>h</em> &minus; 3 &gt; 15</strong>. Select <strong>all</strong> solutions.</p>
+            <div class="scratch-area" style="min-height:36px;">Show substitution for h = 9, 10, 11:</div>
+            <div class="answer-row">Solutions: <span class="ost-box" style="min-width:74px;"></span></div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.7px;">
+            <div class="card-top"><span class="prob-num">3. Writing a One-Variable Equation</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A theater sells <strong><em>t</em></strong> tickets at <strong>$12.50 each</strong> for a total revenue of <strong>$150.00</strong>. Create an equation that can be used to find <strong><em>t</em></strong>.</p>
+            <div class="scratch-area" style="min-height:34px;">Write the equation (do not need to solve):</div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:92px;"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 19, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Testing Solutions &amp; Writing Equations</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Test Equation Solution</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which value of <strong><em>y</em></strong> makes <strong>3<em>y</em> &minus; 7 = 20</strong> true?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 6</div>
+                <div><strong>B.</strong> 8</div>
+                <div><strong>C.</strong> 9</div>
+                <div><strong>D.</strong> 11</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Test Inequality Set</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 4px 0;">Select <strong>all</strong> values of <strong><em>x</em></strong> that make <strong>4<em>x</em> &lt; 28</strong> true.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;6.5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;7</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;7.5</div>
+              </div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:60px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Decimal Equation Check</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which value of <strong><em>p</em></strong> makes <strong><em>p</em> + 2.4 = 6.1</strong> true?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 3.7</div>
+                <div><strong>B.</strong> 4.3</div>
+                <div><strong>C.</strong> 4.7</div>
+                <div><strong>D.</strong> 8.5</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Write Equation (Division)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A total of <strong><em>m</em></strong> marbles are divided equally into <strong>6 jars</strong>, putting <strong>15 marbles</strong> in each jar. Write an equation to find <strong><em>m</em></strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:44px;">Work:</div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:82px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Fraction Solution Check</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which value of <strong><em>w</em></strong> makes <strong>(1/2)<em>w</em> = 9</strong> true?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 4.5</div>
+                <div><strong>B.</strong> 7</div>
+                <div><strong>C.</strong> 11</div>
+                <div><strong>D.</strong> 18</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Write Equation (Addition)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A backpack weighs <strong><em>b</em></strong> pounds. Adding a <strong>3.5-pound</strong> laptop brings the total weight to <strong>11.2 pounds</strong>. Write an equation to find <strong><em>b</em></strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:42px;">Work:</div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:86px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 19, Day 3</h1>
+              <p class="page-subtitle">Testing Solutions &amp; Writing Equations &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Real-World Inequality Testing</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Elevator Weight Limit</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A cargo elevator must carry <strong>less than 1,200 pounds</strong>. Two workers together weigh <strong>340 pounds</strong>, and they load <strong><em>b</em></strong> boxes weighing <strong>40 pounds each</strong>. This is modeled by <strong>340 + 40<em>b</em> &lt; 1,200</strong>.</p>
+            <div class="scratch-area" style="min-height:44px;">Test b = 20, b = 21, and b = 22 by substitution:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Is <em>b</em> = 22 a solution? YES / NO</span>
+              <span>Part B: Greatest whole number of boxes = <span class="ost-box"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> Is <em>x</em> = 4 a solution to 3<em>x</em> = 12?</div>
+              <div class="answer-row">YES / NO</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> Is <em>x</em> = 5 a solution to <em>x</em> &gt; 5?</div>
+              <div class="answer-row">YES / NO</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> Is <em>x</em> = 6 a solution to <em>x</em> + 2 &lt; 10?</div>
+              <div class="answer-row">YES / NO</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 15–18 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W15. LCM</span><span class="item-tag">6.NS.4</span></div>
+                <p style="margin:0 0 3px 0;">Find the <strong>LCM of 6 and 8</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row">LCM = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W16. Evaluate</span><span class="item-tag">6.EE.1</span></div>
+                <div class="math-line" style="font-size:9.6px;">(2 + 3)<sup>2</sup> &minus; 7 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W17. Write Expression</span><span class="item-tag">6.EE.6</span></div>
+                <p style="margin:0 0 3px 0;">Pencils cost <strong>$0.35 each</strong>. Create an expression for <strong><em>p</em></strong> pencils.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:68px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W18. Equivalent Expression</span><span class="item-tag">6.EE.3</span></div>
+                <p style="margin:0 0 3px 0;">Create an equivalent expression without parentheses for <strong>4(3<em>x</em> + 5)</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 19, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.5, 6.EE.6</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Condition Solution Testing</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Two Inequalities at Once</span><span class="item-tag">DOK 2 &middot; Substitution</span></div>
+            <p style="margin:0 0 4px 0;">From the set <strong>{2, 4, 6, 8, 10}</strong>, find <strong>all</strong> values of <strong><em>x</em></strong> that make <strong>BOTH</strong> inequalities true: &nbsp; <strong>3<em>x</em> &gt; 12</strong> &nbsp; and &nbsp; <strong><em>x</em> + 5 &lt; 14</strong>.</p>
+            <div class="scratch-area" style="min-height:46px;">Test each value in both inequalities:</div>
+            <div class="answer-row">Values making BOTH true: <span class="ost-box" style="min-width:80px;"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Matching Equation to Solution</span><span class="item-tag">DOK 2 &middot; Multiple Choice</span></div>
+            <p style="margin:0 0 4px 0;">For which equation is <strong><em>m</em> = 4.5</strong> the exact solution?</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px; font-size:9.4px;">
+              <div><strong>A.</strong> 2<em>m</em> = 8</div>
+              <div><strong>B.</strong> <em>m</em> + 3.5 = 9</div>
+              <div><strong>C.</strong> 4<em>m</em> &minus; 2 = 16</div>
+              <div><strong>D.</strong> 10 &minus; <em>m</em> = 4.5</div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Test m = 4.5 in each choice:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Modeling a Savings Goal</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0 0 4px 0;">Tia has <strong>$25</strong> and earns <strong>$9 per hour</strong> (<em>h</em>). Write an equation representing when she has earned exactly <strong>$88</strong>, and test whether <strong><em>h</em> = 7</strong> is the solution.</p>
+            <div class="scratch-area" style="min-height:40px;">Write equation and test h = 7:</div>
+            <div class="answer-row">Equation: <span class="ost-box" style="min-width:86px;"></span> &nbsp;|&nbsp; Is <em>h</em> = 7 a solution? YES / NO</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Designing Constraints &amp; Justification</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.6px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Design an Equation &amp; Inequality — Compare Solution Sets</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                Consider the set of test values <strong>{2, 4, 6, 8}</strong>.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A (Design):</strong> Create (1) a one-variable <strong>equation</strong> whose ONLY solution in the set is <strong><em>x</em> = 6</strong>, and (2) a strict <strong>inequality</strong> (using &lt; or &gt;) whose solutions from the set are <strong>ONLY 6 and 8</strong> (so 2 and 4 are False).
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Justify):</strong> Show by substitution that <strong><em>x</em> = 4</strong> makes your inequality <strong>False</strong> while <strong><em>x</em> = 6</strong> makes it <strong>True</strong>. Could <em>x</em> = 5.5 also be a solution to your inequality? Explain why or why not.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:68px; color:#9a3412;">Show your designed equation, inequality, and substitution proofs for Part A and Part B:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12; margin-top:3px;">
+              <span>Equation: <span class="write-line" style="width:110px;"></span></span>
+              <span>Inequality: <span class="write-line" style="width:110px;"></span></span>
+              <span><em>x</em> = 5.5? <span class="write-line" style="width:70px;"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 19: Testing Solutions &amp; Equations</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.5, 6.EE.6</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Strict inequality (&gt;) excludes equality (10 &gt; 10 is False), and has infinitely many solutions greater than 3.</li>
+            <li><strong>2. Test It:</strong> <em>h</em> = 9: 2(9)&minus;3 = 15 (<strong>False</strong>); <em>h</em> = 10: 17 (<strong>True</strong>); <em>h</em> = 11: 19 (<strong>True</strong>).</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>true</strong>. Blank 2: <strong>false</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: <strong>7.5</strong>. #2: <strong>9, 10, 11</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (OST-Style Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>C (10)</strong>.</li>
+            <li><strong>2.</strong> <strong>D (3.5), E (4)</strong>.</li>
+            <li><strong>3.</strong> <strong>B (<em>x</em> &minus; 5 = 15)</strong>.</li>
+            <li><strong>4.</strong> <strong>7<em>t</em> = 168</strong> (or equivalent).</li>
+            <li><strong>5.</strong> <strong>B (70 = 14<em>x</em>)</strong>.</li>
+            <li><strong>6. Select 3 (<em>n</em> = 3):</strong> <strong>A, C, E</strong> (B gives 1 &lt; 1 False; D gives 9 &gt; 9.5 False; F gives 21 &gt; 21 False).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 15 &gt; 15 is False. Any number in (5, 6) works (e.g., <strong>5.5</strong>).</li>
+            <li><strong>2.</strong> <strong><em>n</em> &minus; 4 = 11</strong> (15 &minus; 4 = 11 is True).</li>
+            <li><strong>3.</strong> <strong>YES</strong> — (3/4)(4) + 2 = 3 + 2 = 5.</li>
+            <li><strong>4.</strong> <strong>NO</strong> — 10 + 5.05 = 15.05, and 15 &gt; 15.05 is False.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>&lt;</strong> &nbsp;|&nbsp; #2: <strong>&gt;</strong> &nbsp;|&nbsp; #3: <strong>17</strong> &nbsp;|&nbsp; #4: <strong>7</strong>.</li>
+            <li><strong>3. Guided #1 (Movie Snacks — OST Released):</strong> <strong>D (Nachos $4.95), E (Chips $2.50)</strong>.</li>
+            <li><strong>3. Guided #2 (OST Released):</strong> <strong>10, 11</strong>.</li>
+            <li><strong>3. Guided #3:</strong> <strong>12.50<em>t</em> = 150</strong> (or 12.5<em>t</em> = 150).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>C (9)</strong>.</li>
+            <li><strong>2.</strong> <strong>A (5), B (6.5)</strong> (C gives 28 &lt; 28 False).</li>
+            <li><strong>3.</strong> <strong>A (3.7)</strong>.</li>
+            <li><strong>4.</strong> <strong><em>m</em> / 6 = 15</strong> (or <em>m</em> &divide; 6 = 15).</li>
+            <li><strong>5.</strong> <strong>D (18)</strong>.</li>
+            <li><strong>6.</strong> <strong><em>b</em> + 3.5 = 11.2</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 19: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.5, 6.EE.6</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Elevator):</strong> <em>b</em> = 21: 340 + 840 = 1,180 &lt; 1,200 (True); <em>b</em> = 22: 340 + 880 = 1,220 &lt; 1,200 (False). <strong>Part A:</strong> <strong>NO</strong>. <strong>Part B:</strong> <strong>21 boxes</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> YES &nbsp;|&nbsp; <strong>B:</strong> NO &nbsp;|&nbsp; <strong>C:</strong> YES.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W15 (6.NS.4):</strong> LCM(6, 8) = <strong>24</strong>.</li>
+                <li><strong>W16 (6.EE.1):</strong> 25 &minus; 7 = <strong>18</strong>.</li>
+                <li><strong>W17 (6.EE.6):</strong> <strong>0.35<em>p</em></strong>.</li>
+                <li><strong>W18 (6.EE.3):</strong> <strong>12<em>x</em> + 20</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Two Inequalities:</strong> 3<em>x</em> &gt; 12 holds for {6, 8, 10}; <em>x</em> + 5 &lt; 14 holds for {2, 4, 6, 8}. Both true for <strong>6 and 8</strong>.</li>
+            <li><strong>2. Matching Equation:</strong> <strong>C (4<em>m</em> &minus; 2 = 16)</strong> — 4(4.5) &minus; 2 = 18 &minus; 2 = 16.</li>
+            <li><strong>3. Savings Goal:</strong> <strong>25 + 9<em>h</em> = 88</strong>. Test <em>h</em> = 7: 25 + 63 = 88 &rarr; <strong>YES</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.EE.5 (Strict Inequalities Only) &middot; Webb/Hess DOK 3 (Construct an equation and inequality meeting exact solution-set constraints and evaluate an intermediate non-integer value).</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> Any equation with solution <em>x</em> = 6 (e.g., <strong>3<em>x</em> = 18</strong> or <strong><em>x</em> + 4 = 10</strong>) and any strict inequality with boundary <em>c</em> in [4, 6) (e.g., <strong><em>x</em> &gt; 5</strong> or <strong>2<em>x</em> &gt; 8</strong>).</li>
+            <li><strong>Part B:</strong> For <em>x</em> &gt; 5: at <em>x</em> = 4, 4 &gt; 5 is <strong>False</strong>; at <em>x</em> = 6, 6 &gt; 5 is <strong>True</strong>. For <em>x</em> = 5.5: <strong>Yes</strong>, 5.5 &gt; 5 is True (or if student wrote <em>x</em> &gt; 5.8, then No — grade consistently with student's own inequality!).</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Valid equation (<em>x</em> = 6) + valid strict inequality (only 6 &amp; 8 from set) + accurate substitution proof and consistent <em>x</em> = 5.5 analysis. <strong>2 pts</strong> = Valid Part A with minor omission in Part B. <strong>1 pt</strong> = Only equation or inequality is valid.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Test Specs — 6.EE.5)</h3>
+          <p style="margin:0;">Ohio's 6.EE.5 items strictly use <strong>&lt; and &gt; only</strong> (no &le; or &ge;) and nonnegative rational numbers, testing substitution rather than algebraic solving.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 19 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
