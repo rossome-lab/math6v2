@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 18: Equivalent Expressions &amp; Properties of Operations (6.EE.3, 6.EE.4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.2px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 18: Equivalent Expressions &amp; Properties of Operations (6.EE.3, 6.EE.4)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 18, Day 1</h1>
+              <p class="page-subtitle">Equivalent Expressions &amp; Properties of Operations &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Area Model for the Distributive Property</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.15fr 1.25fr; gap:10px; align-items:center;">
+              <div style="font-size:9.6px;">
+                <p style="margin:0 0 4px 0;">The rectangle has height <strong>3</strong> and total width <strong><em>x</em> + 2</strong>. Its total area can be written in two equivalent ways:</p>
+                <div class="math-line" style="font-size:10px;">3(<em>x</em> + 2) = 3<em>x</em> + 6</div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 240 62" style="width:230px;">
+                  <text x="92" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a5f">x</text>
+                  <text x="184" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a5f">2</text>
+                  <text x="26" y="39" text-anchor="end" font-size="9" font-weight="800" fill="#1e3a5f">3</text>
+                  <rect x="34" y="17" width="116" height="36" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="150" y="17" width="68" height="36" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="92" y="39" text-anchor="middle" font-size="9.2" font-weight="700">3 &middot; x = 3x</text>
+                  <text x="184" y="39" text-anchor="middle" font-size="9.2" font-weight="700">3 &middot; 2 = 6</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Test both <strong>3(<em>x</em> + 2)</strong> and <strong>3<em>x</em> + 6</strong> at <em>x</em> = 4 and <em>x</em> = 10 — do they always match? (2) Why is <strong>3(<em>x</em> + 2)</strong> NOT equivalent to <strong>3<em>x</em> + 2</strong>?
+          </div>
+        </div>
+
+        <!-- 2. Test Equivalence Table -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Test It</span>
+            <span class="section-heading">Substitute Values to Check Equivalence</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.4px;">
+            <p style="margin:0 0 4px 0;">Substitute <strong><em>y</em> = 2</strong> and <strong><em>y</em> = 5</strong> into each expression to check whether <strong><em>y + y + y</em></strong> and <strong>3<em>y</em></strong> are equivalent (and compare with <strong><em>y</em><sup>3</sup></strong>).</p>
+            <table class="std-table">
+              <thead><tr><th>Value of <em>y</em></th><th><em>y</em> + <em>y</em> + <em>y</em></th><th>3<em>y</em></th><th><em>y</em><sup>3</sup></th></tr></thead>
+              <tbody>
+                <tr><td><em>y</em> = 2</td><td style="height:20px;"></td><td></td><td></td></tr>
+                <tr><td><em>y</em> = 5</td><td style="height:20px;"></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">Two expressions are <strong>equivalent</strong> if they name the exact <span class="write-line" style="width:58px;"></span> number for <strong>every</strong> value substituted for the variable.</p>
+              <p style="margin:0;">The <strong>Distributive Property</strong> lets you expand <em>a(b + c)</em> into <em>ab + ac</em> or factor a common factor back out.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.1px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.6px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Equivalent Expressions:</strong> Expressions that always produce the same value regardless of the variable's value.</p>
+              <p style="margin:0;"><strong>Properties of Operations:</strong> Distributive <em>a(b + c) = ab + ac</em>; Commutative <em>a + b = b + a</em>; Associative <em>(a + b) + c = a + (b + c)</em>.</p>
+              <p style="margin:0;"><strong>Repeated Addition vs. Multiplication:</strong> <em>x + x + x = 3x</em>, whereas <em>x &middot; x &middot; x = x<sup>3</sup></em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Equivalent Expressions</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Making Equivalence (OST Style)</div>
+                <p style="margin:2px 0;">The expression <strong><em>x + x + x + x</em></strong> is equivalent to <strong><em>bx</em></strong>. What is the value of <strong><em>b</em></strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><em>b</em> = <span class="ost-box"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Apply the Distributive Property</div>
+                <p style="margin:2px 0;">Create an expression equivalent to <strong>5(<em>x</em> &minus; 3)</strong> without parentheses.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:76px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL OST-STYLE PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 18, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Equivalent Expressions &amp; Properties &middot; OST-Style Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:9.9px;">
+
+          <!-- #1 Mirrors Ohio DOK 1 Released Item: Equivalent to 8x -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Equivalent to 8x (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which expression is equivalent to <strong>8<em>x</em></strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 3(5<em>x</em>)</div>
+                <div><strong>B.</strong> 8 + <em>x</em></div>
+                <div><strong>C.</strong> 4 + 4<em>x</em></div>
+                <div><strong>D.</strong> 3<em>x</em> + 5<em>x</em></div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #2 Mirrors Ohio DOK 2 Released Item: Equivalent to 4x + 2 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Factor an Expression (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which expression is equivalent to <strong>4<em>x</em> + 2</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 6<em>x</em></div>
+                <div><strong>B.</strong> 4(<em>x</em> + 2)</div>
+                <div><strong>C.</strong> 2(2<em>x</em> + 1)</div>
+                <div><strong>D.</strong> 2(2<em>x</em> + 2)</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #3 Mirrors Ohio DOK 2 Released Item: 9(3x + 5 + x) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Apply Distributive Property (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Create an expression that is equivalent to <strong>9(3<em>x</em> + 5 + <em>x</em>)</strong> without using parentheses.</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">Distribute 9 to every term inside:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:96px;"></span></div>
+          </div>
+
+          <!-- #4 Mirrors Ohio DOK 2 Released Item: Select All Equivalent to 6a -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Equivalent to 6a (OST Style)</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 4px 0;">Select <strong>all</strong> expressions equivalent to <strong>6<em>a</em></strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; padding-left:4px; font-size:9.2px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;2(3<em>a</em>)</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;3(3<em>a</em>)</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;3 + 3<em>a</em></div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;2<em>a</em> + 3<em>a</em></div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;3<em>a</em> + 3<em>a</em></div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>F.</strong>&nbsp;2(<em>a</em> + 2<em>a</em>)</div>
+              </div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+          <!-- #5 Mirrors Ohio DOK 2 Released Item: 1/3(9x + 12) + 4x + 6 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Fraction Distribution (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Which expression is equivalent to <strong>(1/3)(9<em>x</em> + 12) + 4<em>x</em> + 6</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px;">
+                <div><strong>A.</strong> 7<em>x</em> + 18</div>
+                <div><strong>B.</strong> 7<em>x</em> + 10</div>
+                <div><strong>C.</strong> 13<em>x</em> + 10</div>
+                <div><strong>D.</strong> 13<em>x</em> + 18</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Distribute 1/3 first:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #6 Factoring Two Variables -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Factor Out the GCF</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Apply the Distributive Property to create an equivalent expression for <strong>24<em>x</em> + 18<em>y</em></strong> using the GCF.</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">GCF(24, 18) = 6:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:86px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 18, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Multiplying only the <strong>first term</strong> inside parentheses when distributing (writing 5(<em>x</em> &minus; 3) = 5<em>x</em> &minus; 3 instead of <strong>5<em>x</em> &minus; 15</strong>). (2) Adding a variable term and a constant together (writing <strong>4<em>x</em> + 2 = 6<em>x</em></strong>). (3) Confusing <strong><em>x + x</em> = 2<em>x</em></strong> with <strong><em>x &middot; x</em> = <em>x</em><sup>2</sup></strong>.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Half-Distributing</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">For <strong>4(2<em>y</em> + 5)</strong>, Kai wrote <strong>8<em>y</em> + 5</strong>. Test both expressions at <strong><em>y</em> = 1</strong> to show they are NOT equivalent, then fix Kai's expression.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">At y = 1: 4(2+5) = 28 vs. 8(1)+5 = 13:</div>
+              <div class="answer-row">Equivalent: <span class="ost-box" style="min-width:74px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Adding Variable &amp; Constant</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Mia claims <strong>4<em>x</em> + 2</strong> is equivalent to <strong>6<em>x</em></strong>. Substitute <strong><em>x</em> = 3</strong> into both expressions to prove Mia is wrong.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">4(3) + 2 = ___ vs. 6(3) = ___:</div>
+              <div class="answer-row">Equal? Circle: YES / NO</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Repeated Addition vs. Exponent</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Match each expression to its equivalent form: <strong><em>n + n + n</em></strong> vs. <strong><em>n &middot; n &middot; n</em></strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:34px;">Test with n = 4 (12 vs. 64):</div>
+              <div class="answer-row"><em>n+n+n</em> = <span class="write-line" style="min-width:30px;"></span> &nbsp;|&nbsp; <em>n&middot;n&middot;n</em> = <span class="write-line" style="min-width:30px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Hidden Coefficient of 1</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Create an equivalent expression for <strong>5<em>m</em> + <em>m</em> + 2<em>m</em></strong> (remember <em>m</em> = <strong>1<em>m</em></strong>!).</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">5m + 1m + 2m = ___:</div>
+              <div class="answer-row">Equivalent: <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Distributive Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 18, Day 2</h1>
+              <p class="page-subtitle">Equivalent Expressions &amp; Properties of Operations &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Numerical Distributive Property &amp; GCF</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Expand using the Distributive Property.</div>
+              <div class="math-line">6(4 + 5) = <span class="ost-box"></span> + <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Find GCF(12, 24).</div>
+              <div class="math-line">GCF(12, 24) = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Multiply a fraction by a whole number.</div>
+              <div class="math-line">(1/2) &middot; 6 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Find GCF(8, 4).</div>
+              <div class="math-line">GCF(8, 4) = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Ohio's <strong>6.EE.4</strong> Multi-Select items give you 6 choices and ask you to select all expressions equivalent to a target! Always check each choice by <strong>distributing/regrouping</strong> AND double-check by <strong>plugging in a friendly number</strong> (like 2 or 3).
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Multi-Select Equivalence Items</span>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Select 4 equivalent to 12a + 24b -->
+          <div class="work-box" style="flex:1; font-size:9.7px;">
+            <div class="card-top"><span class="prob-num">1. Equivalent to 12a + 24b (OST Released Style)</span><span class="item-tag">Select 4 That Apply</span></div>
+            <p style="margin:0 0 4px 0;">Select the <strong>four</strong> expressions that are equivalent to <strong>12<em>a</em> + 24<em>b</em></strong>.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; font-size:9.2px;">
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;6(6<em>a</em> + 4<em>b</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;4(3<em>a</em> + 6<em>b</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;12(<em>a</em> + 2<em>b</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;3(4<em>a</em> + 24<em>b</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;2(6<em>a</em>) + 2(12<em>b</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>F.</strong>&nbsp;12<em>a</em> + 12<em>b</em> + 12<em>b</em></div>
+            </div>
+            <div class="answer-row">4 Letters: <span class="ost-box" style="min-width:86px;"></span></div>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Select 3 equivalent to 8h + 4g -->
+          <div class="work-box" style="flex:1; font-size:9.7px;">
+            <div class="card-top"><span class="prob-num">2. Equivalent to 8h + 4g (OST Released Style)</span><span class="item-tag">Select 3 That Apply</span></div>
+            <p style="margin:0 0 4px 0;">Select the <strong>three</strong> expressions that are equivalent to <strong>8<em>h</em> + 4<em>g</em></strong>.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; font-size:9.2px;">
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;2<em>h</em> + <em>g</em></div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;4(2<em>h</em> + <em>g</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;4<em>h</em> + 4<em>h</em> + 3<em>g</em> + <em>g</em></div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;(1/4)(2<em>h</em> + <em>g</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;2(4<em>h</em> + 2<em>g</em>)</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>F.</strong>&nbsp;(1/8)(8<em>h</em> + 4<em>g</em>)</div>
+            </div>
+            <div class="answer-row">3 Letters: <span class="ost-box" style="min-width:80px;"></span></div>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Select 2 equivalent to 3h + 1/2(2h + 6) -->
+          <div class="work-box" style="flex:1; font-size:9.7px;">
+            <div class="card-top"><span class="prob-num">3. Equivalent to 3h + (1/2)(2h + 6) (OST Released Style)</span><span class="item-tag">Select 2 That Apply</span></div>
+            <p style="margin:0 0 4px 0;">Select the <strong>two</strong> expressions that are equivalent to <strong>3<em>h</em> + (1/2)(2<em>h</em> + 6)</strong>.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; font-size:9.2px;">
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;4<em>h</em> + 3</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;5<em>h</em> + 6</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;7<em>h</em> + 12</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;3<em>h</em> + <em>h</em> + 3</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;3<em>h</em> + <em>h</em> + 6</div>
+              <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>F.</strong>&nbsp;3<em>h</em> + 4<em>h</em> + 12</div>
+            </div>
+            <div class="answer-row">2 Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 18, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Creating Equivalent Expressions</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Create an Equivalent Expression</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Create an equivalent expression without parentheses for <strong>6(2<em>x</em> + 5)</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:80px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Create an Equivalent Expression</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Create an equivalent expression with two terms for <strong>7<em>y</em> + 4 + 3<em>y</em> + 9</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Use Commutative &amp; Associative Properties:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:80px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Factor Out a Common Factor</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Create an equivalent expression for <strong>15<em>m</em> + 25</strong> using the Distributive Property.</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">GCF(15, 25) = 5:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:80px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Distribute &amp; Regroup</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Create an equivalent expression without parentheses for <strong>4(2<em>p</em> + 3) + 5<em>p</em></strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show both steps:</div>
+            <div class="answer-row"><span class="ost-box" style="min-width:80px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Equivalent Fraction Distribution</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which expression is equivalent to <strong>(1/4)(8<em>n</em> + 20)</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 2<em>n</em> + 20</div>
+                <div><strong>B.</strong> 2<em>n</em> + 5</div>
+                <div><strong>C.</strong> 4<em>n</em> + 5</div>
+                <div><strong>D.</strong> 32<em>n</em> + 80</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Select Equivalent Expressions</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 4px 0;">Select <strong>all</strong> expressions equivalent to <strong>9<em>k</em> + 18</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px; font-size:9.3px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;9(<em>k</em> + 2)</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;3(3<em>k</em> + 6)</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;27<em>k</em></div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;4<em>k</em> + 5<em>k</em> + 18</div>
+              </div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 18, Day 3</h1>
+              <p class="page-subtitle">Equivalent Expressions &amp; Properties &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Two Ways to Write a Rectangle's Perimeter</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Garden Fencing Perimeter</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A rectangular garden has length <strong>2<em>x</em> + 5</strong> feet and width <strong><em>x</em> + 3</strong> feet. Write an expression for the perimeter by adding all 4 sides, then create an equivalent two-term expression.</p>
+            <div class="scratch-area" style="min-height:46px;">(2x + 5) + (2x + 5) + (x + 3) + (x + 3) = ___</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Equivalent Perimeter = <span class="ost-box" style="min-width:78px;"></span></span>
+              <span>Part B: Factored form = <span class="ost-box" style="min-width:78px;"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> 4(<em>a</em> + 7) =</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> <em>w + w + w + w + w</em> =</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> Factor 10<em>x</em> + 15:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 14–17 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W14. Division</span><span class="item-tag">6.NS.2 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">1,632 &divide; 16 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W15. GCF</span><span class="item-tag">6.NS.4</span></div>
+                <p style="margin:0 0 3px 0;">Find the <strong>GCF of 36 and 54</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row">GCF = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W16. Exponents</span><span class="item-tag">6.EE.1</span></div>
+                <div class="math-line" style="font-size:9.6px;">2(4<sup>2</sup> &minus; 6) = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W17. Write Expression</span><span class="item-tag">6.EE.6</span></div>
+                <p style="margin:0 0 3px 0;">Create an expression for <strong>"6 fewer than 3 times <em>p</em>."</strong></p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:72px;"></span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 18, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.3, 6.EE.4</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Equivalence &amp; Properties</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Two-Step Equivalent Expression</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Create an expression with two terms that is equivalent to <strong>5(2<em>x</em> + 3) + 2(3<em>x</em> + 4)</strong>.</p>
+            <div class="scratch-area" style="min-height:46px;">Distribute both sets of parentheses first, then group equivalent terms:</div>
+            <div class="answer-row">Equivalent: <span class="ost-box" style="min-width:86px;"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Decimal Distribution</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A store charges <strong>$1.50</strong> per notebook and <strong>$0.50</strong> per pen. Each student kit has <em>n</em> notebooks and <em>n</em> pens. Create two equivalent expressions for the cost of <strong>4 kits</strong>.</p>
+            <div class="scratch-area" style="min-height:44px;">Write factored form and expanded form:</div>
+            <div class="answer-row">Form 1: <span class="ost-box" style="min-width:82px;"></span> &nbsp;|&nbsp; Form 2: <span class="ost-box" style="min-width:82px;"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Testing Equivalence with Substitution</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0 0 4px 0;">Are <strong>3(<em>x</em> + 4) &minus; 2</strong> and <strong>3<em>x</em> + 10</strong> equivalent? Substitute <strong><em>x</em> = 2</strong> and <strong><em>x</em> = 5</strong> to test, and explain using the Distributive Property.</p>
+            <div class="scratch-area" style="min-height:44px;">Show substitution and algebraic proof:</div>
+            <div class="answer-row">Equivalent? Circle: &nbsp; YES &nbsp;/&nbsp; NO</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's c(16x + 14) = 32x + d Released Item!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Unknown Parameters &amp; Equivalence Proof</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.6px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Unknown Coefficients in Equivalent Expressions (OST DOK 3 Released Style)</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                The expression <strong><em>c</em>(16<em>x</em> + 14)</strong> is equivalent to <strong>32<em>x</em> + <em>d</em></strong> for all values of <em>x</em>.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A:</strong> Find the exact values of <strong><em>c</em></strong> and <strong><em>d</em></strong>, and explain how the Distributive Property proves those are the <strong>only</strong> possible values.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Create &amp; Verify):</strong> Create a <strong>third equivalent expression</strong> in the form <strong><em>k</em>(8<em>x</em> + <em>m</em>)</strong> by factoring out a different common factor, and verify that all three expressions give the exact same value when <strong><em>x</em> = 2</strong>.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:70px; color:#9a3412;">Show your reasoning for c and d, your third equivalent expression, and the x = 2 verification:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12;">
+                <span>Part A: <em>c</em> = <span class="write-line" style="min-width:34px;"></span>, <em>d</em> = <span class="write-line" style="min-width:34px;"></span></span>
+                <span>Part B Third Form: <span class="write-line" style="width:95px;"></span></span>
+                <span>Value at <em>x</em> = 2: <span class="write-line" style="min-width:38px;"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 18: Equivalent Expressions</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.3, 6.EE.4</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> At <em>x</em> = 4, both equal 18; at <em>x</em> = 10, both equal 36. 3(<em>x</em> + 2) &ne; 3<em>x</em> + 2 because 3 multiplies both <em>x</em> and 2.</li>
+            <li><strong>2. Test It:</strong> At <em>y</em> = 2: 6, 6, 8. At <em>y</em> = 5: 15, 15, 125. So <em>y + y + y</em> and 3<em>y</em> are equivalent, while <em>y</em><sup>3</sup> is not.</li>
+            <li><strong>3. Define It:</strong> Blank: <strong>same</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: <strong><em>b</em> = 4</strong>. #2: <strong>5<em>x</em> &minus; 15</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (OST-Style Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>D (3<em>x</em> + 5<em>x</em>)</strong>.</li>
+            <li><strong>2.</strong> <strong>C (2(2<em>x</em> + 1))</strong>.</li>
+            <li><strong>3.</strong> <strong>27<em>x</em> + 45 + 9<em>x</em></strong> or <strong>36<em>x</em> + 45</strong> (accept any equivalent expression without parentheses).</li>
+            <li><strong>4. Select All (= 6<em>a</em>):</strong> <strong>A (2(3<em>a</em>)), E (3<em>a</em> + 3<em>a</em>), F (2(<em>a</em> + 2<em>a</em>))</strong>.</li>
+            <li><strong>5.</strong> <strong>B (7<em>x</em> + 10)</strong> — 3<em>x</em> + 4 + 4<em>x</em> + 6 = 7<em>x</em> + 10.</li>
+            <li><strong>6.</strong> <strong>6(4<em>x</em> + 3<em>y</em>)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>8<em>y</em> + 20</strong>.</li>
+            <li><strong>2.</strong> 4(3) + 2 = 14 vs. 6(3) = 18 &rarr; <strong>NO</strong>.</li>
+            <li><strong>3.</strong> <em>n + n + n</em> = <strong>3<em>n</em></strong>; <em>n &middot; n &middot; n</em> = <strong><em>n</em><sup>3</sup></strong>.</li>
+            <li><strong>4.</strong> <strong>8<em>m</em></strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>24 + 30</strong> &nbsp;|&nbsp; #2: <strong>12</strong> &nbsp;|&nbsp; #3: <strong>3</strong> &nbsp;|&nbsp; #4: <strong>4</strong>.</li>
+            <li><strong>3. Guided #1 (Select 4):</strong> <strong>B, C, E, F</strong>.</li>
+            <li><strong>3. Guided #2 (Select 3):</strong> <strong>B, C, E</strong>.</li>
+            <li><strong>3. Guided #3 (Select 2):</strong> <strong>A (4<em>h</em> + 3)</strong> and <strong>D (3<em>h</em> + <em>h</em> + 3)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>12<em>x</em> + 30</strong>.</li>
+            <li><strong>2.</strong> <strong>10<em>y</em> + 13</strong>.</li>
+            <li><strong>3.</strong> <strong>5(3<em>m</em> + 5)</strong>.</li>
+            <li><strong>4.</strong> 8<em>p</em> + 12 + 5<em>p</em> = <strong>13<em>p</em> + 12</strong>.</li>
+            <li><strong>5.</strong> <strong>B (2<em>n</em> + 5)</strong>.</li>
+            <li><strong>6. Select All (= 9<em>k</em> + 18):</strong> <strong>A, B, D</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 18: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.3, 6.EE.4</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Perimeter):</strong> <strong>Part A:</strong> <strong>6<em>x</em> + 16</strong>. <strong>Part B:</strong> <strong>2(3<em>x</em> + 8)</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> 4<em>a</em> + 28 &nbsp;|&nbsp; <strong>B:</strong> 5<em>w</em> &nbsp;|&nbsp; <strong>C:</strong> 5(2<em>x</em> + 3).</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W14 (6.NS.2):</strong> 1,632 &divide; 16 = <strong>102</strong>.</li>
+                <li><strong>W15 (6.NS.4):</strong> GCF(36, 54) = <strong>18</strong>.</li>
+                <li><strong>W16 (6.EE.1):</strong> 2(16 &minus; 6) = 2(10) = <strong>20</strong>.</li>
+                <li><strong>W17 (6.EE.6):</strong> <strong>3<em>p</em> &minus; 6</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 10<em>x</em> + 15 + 6<em>x</em> + 8 = <strong>16<em>x</em> + 23</strong>.</li>
+            <li><strong>2.</strong> Form 1: <strong>4(1.50<em>n</em> + 0.50<em>n</em>)</strong> or <strong>4(2<em>n</em>)</strong>; Form 2: <strong>6<em>n</em> + 2<em>n</em></strong> or <strong>8<em>n</em></strong>.</li>
+            <li><strong>3.</strong> <strong>YES</strong> — 3(<em>x</em> + 4) &minus; 2 = 3<em>x</em> + 12 &minus; 2 = 3<em>x</em> + 10. At <em>x</em> = 2, both equal 16; at <em>x</em> = 5, both equal 25.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.EE.3, 6.EE.4 &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Equivalent Expressions: c(16x + 14) = 32x + d</em>). Requires matching distributed coefficients, factoring another way, and verifying by substitution.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> Distributing gives <strong>16<em>cx</em> + 14<em>c</em> = 32<em>x</em> + <em>d</em></strong>. Matching the <em>x</em>-terms: 16<em>c</em> = 32 &rarr; <strong><em>c</em> = 2</strong>. Matching the constants: <em>d</em> = 14(2) = <strong>28</strong>.</li>
+            <li><strong>Part B:</strong> Factoring 4 out of 32<em>x</em> + 28 gives <strong>4(8<em>x</em> + 7)</strong> (so <em>k</em> = 4, <em>m</em> = 7).</li>
+            <li><strong>Verification at <em>x</em> = 2:</strong> 2(16(2) + 14) = 2(46) = <strong>92</strong>; 32(2) + 28 = 64 + 28 = <strong>92</strong>; 4(8(2) + 7) = 4(23) = <strong>92</strong>.</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate Part A (<em>c</em> = 2, <em>d</em> = 28 with proof) + accurate Part B (4(8<em>x</em> + 7)) + verified 92 at <em>x</em> = 2. <strong>2 pts</strong> = Accurate Part A and Part B without substitution check. <strong>1 pt</strong> = Finds <em>c</em> = 2 only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum &amp; Ohio Vocabulary — 6.EE.3 &amp; 6.EE.4)</h3>
+          <p style="margin:0;">Ohio's released items consistently ask students to <strong>"create an equivalent expression"</strong> or <strong>"select expressions that are equivalent"</strong> rather than "combine like terms." Encourage students to verify every Multi-Select equivalence check by substituting <em>x</em> = 2.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 18 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

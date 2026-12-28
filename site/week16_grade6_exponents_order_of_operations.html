@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 16: Exponents &amp; Order of Operations with Variables (6.EE.1, 6.EE.2a–c)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.3px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 16: Exponents &amp; Order of Operations with Variables (6.EE.1, 6.EE.2a–c)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 16, Day 1</h1>
+              <p class="page-subtitle">Exponents &amp; Order of Operations with Variables &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Repeated Addition vs. Repeated Multiplication</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:5px; font-size:9.6px;">
+            <div class="card" style="background:#f8fafc;">
+              <div class="prob-num" style="margin-bottom:3px;">Multiplication (Repeated Addition)</div>
+              <div class="math-line" style="font-size:10px;">3 &times; 4 = 3 + 3 + 3 + 3 = 12</div>
+            </div>
+            <div class="card" style="background:#eff6ff;">
+              <div class="prob-num" style="margin-bottom:3px;">Exponent (Repeated Multiplication)</div>
+              <div class="math-line" style="font-size:10px;">3<sup>4</sup> = 3 &middot; 3 &middot; 3 &middot; 3 = 81</div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why is 3<sup>4</sup> = 81 and NOT 12? (2) What is the difference between <strong>1 + 4<sup>3</sup></strong> and <strong>(1 + 4)<sup>3</sup></strong>?
+          </div>
+        </div>
+
+        <!-- 2. Connect It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Practice Structure</span>
+            <span class="section-heading">Exponents Table &amp; Parts of an Expression</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:12px; align-items:center; font-size:9.4px;">
+              <div>
+                <p style="margin:0 0 4px 0;"><strong>1.</strong> Complete the exponent table.</p>
+                <table class="std-table">
+                  <thead><tr><th>Exponent Form</th><th>Expanded Form</th><th>Value</th></tr></thead>
+                  <tbody>
+                    <tr><td>2<sup>3</sup></td><td>2 &middot; 2 &middot; 2</td><td style="height:19px;"></td></tr>
+                    <tr><td>5<sup>2</sup></td><td style="height:19px;"></td><td>25</td></tr>
+                    <tr><td>(1/2)<sup>3</sup></td><td>1/2 &middot; 1/2 &middot; 1/2</td><td style="height:19px;"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p style="margin:0 0 4px 0;"><strong>2.</strong> In the expression <strong>4<em>x</em> + 9</strong>:</p>
+                <p style="margin:0 0 3px 0;">&bull; Coefficient of <em>x</em>: <span class="write-line" style="min-width:34px;"></span></p>
+                <p style="margin:0 0 3px 0;">&bull; Constant term: <span class="write-line" style="min-width:34px;"></span></p>
+                <p style="margin:0;">&bull; Number of terms: <span class="write-line" style="min-width:34px;"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">In <strong><em>b<sup>n</sup></em></strong>, the base <em>b</em> is multiplied by itself <span class="write-line" style="min-width:30px;"></span> times.</p>
+              <p style="margin:0;">To <strong>evaluate</strong> an expression, substitute the given number for the <span class="write-line" style="width:65px;"></span> and follow algebraic order of operations.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.1px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.6px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Term, Coefficient, Constant:</strong> In <em>2x + 7</em>, <em>2x</em> and <em>7</em> are terms; <em>2</em> is the coefficient; <em>7</em> is the constant.</p>
+              <p style="margin:0;"><strong>Factor &amp; Entity:</strong> In <em>4(5 + 1)</em>, the expression is a <strong>product of two factors</strong>: <em>4</em> and the <strong>sum</strong> <em>(5 + 1)</em>.</p>
+              <p style="margin:0;"><strong>Order of Operations:</strong> (1) Parentheses, (2) Exponents, (3) Multiply/Divide left to right, (4) Add/Subtract left to right.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Evaluation</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Numerical Expression with Exponent</div>
+                <div class="math-line">2<sup>3</sup> + 5 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Evaluate with a Variable</div>
+                <p style="margin:2px 0;">Find the value of <strong>8<em>x</em></strong> when <strong><em>x</em> = 3</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Substitute 3 for x:</div>
+              <div class="answer-row">Value = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 16, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Exponents, Parts of Expressions &amp; Evaluation &middot; OST-Style DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <!-- #1 Mirrors Ohio DOK 1 Released Item: (1 + 4)^3 = 125 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Parentheses &amp; Exponent (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">What is the value of the expression below?</p>
+              <div class="math-line">(1 + 4)<sup>3</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Add inside parentheses first, then cube:</div>
+          </div>
+
+          <!-- #2 Mirrors Ohio DOK 1 Released Item: 3^4 = 81 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Evaluate Power (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">What is the value of the expression below?</p>
+              <div class="math-line">3<sup>4</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show repeated multiplication:</div>
+          </div>
+
+          <!-- #3 Mirrors Ohio DOK 1 Released Item: (3-2)(6+8) Select 2 words -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Parts of an Expression (OST Style)</span><span class="item-tag">Select 2 That Apply</span></div>
+              <p style="margin:0 0 4px 0;">In <strong>(3 &minus; 2)(6 + 8)</strong>, select the <strong>two</strong> words that describe <strong>(6 + 8)</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding-left:4px; font-size:9.3px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;difference</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;quotient</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;product</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;factor</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;sum</div>
+              </div>
+            </div>
+            <div class="answer-row">2 Letters: <span class="ost-box" style="min-width:60px;"></span></div>
+          </div>
+
+          <!-- #4 Mirrors Ohio DOK 1 Released Item: Identify Coefficient in 2x - 3 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Identify the Term (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">In the expression <strong>2<em>x</em> &minus; 3</strong>, which mathematical term is represented by the <strong>2</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> coefficient</div>
+                <div><strong>B.</strong> exponent</div>
+                <div><strong>C.</strong> product</div>
+                <div><strong>D.</strong> variable</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #5 Mirrors Ohio DOK 2 Released Item: Eggs Being Delivered -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Egg Cartons (OST Style)</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 4px 0;">One carton holds <strong>12 eggs</strong>. Select <strong>all</strong> expressions showing how many eggs are in <strong>12 cartons</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; padding-left:4px; font-size:9.3px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;12<sup>2</sup></div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;12<sup>12</sup></div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;12 + 2</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;12 &middot; 2</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;12 &middot; 12</div>
+              </div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:60px;"></span></div>
+          </div>
+
+          <!-- #6 Mirrors Ohio DOK 2 Released Item: 4 • (5 + 1) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Describe the Expression (OST Style)</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which statement correctly describes <strong>4 &middot; (5 + 1)</strong>?</p>
+              <div style="display:flex; flex-direction:column; gap:3.5px; font-size:9.2px; padding-left:4px;">
+                <div><strong>A.</strong> the sum of two factors</div>
+                <div><strong>B.</strong> the product of two factors</div>
+                <div><strong>C.</strong> the quotient of two factors</div>
+                <div><strong>D.</strong> the difference of two factors</div>
+              </div>
+            </div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 16, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Multiplying the base by the exponent (writing <strong>5<sup>3</sup> = 15</strong> instead of <strong>5 &middot; 5 &middot; 5 = 125</strong>). (2) Substituting a digit directly next to a coefficient (writing <strong>4<em>x</em> = 43</strong> when <em>x</em> = 3 instead of <strong>4 &middot; 3 = 12</strong>). (3) Doing addition/subtraction before exponents or division.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Base &times; Exponent Error</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">For <strong>4<sup>3</sup></strong>, Noah wrote <strong>12</strong>. Write 4<sup>3</sup> in expanded form and compute its true value.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Expanded form:</div>
+              <div class="answer-row">4<sup>3</sup> = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Glue-Together Substitution</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">For <strong>3<em>x</em> + 5</strong> when <strong><em>x</em> = 4</strong>, Ava wrote <strong>34 + 5 = 39</strong>. Remember 3<em>x</em> means <strong>3 &middot; <em>x</em></strong>! Find the true value.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show 3(4) + 5:</div>
+              <div class="answer-row">Value = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Subtracting Before Multiplying</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">For <strong>20 &minus; 2 &middot; 3<sup>2</sup></strong>, Kai computed <strong>18 &middot; 9 = 162</strong>. Follow order of operations (exponent, then multiply, then subtract).</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show step-by-step:</div>
+              <div class="answer-row">Value = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Coefficient of a Lone Variable</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">In <strong><em>y</em> + 6</strong>, Leo said the coefficient of <em>y</em> is <strong>0</strong> because no number is written. What is the hidden coefficient of <em>y</em>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Explain (1 &middot; y = y):</div>
+              <div class="answer-row">Coefficient = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Evaluation Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 16, Day 2</h1>
+              <p class="page-subtitle">Exponents &amp; Order of Operations with Variables &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Powers &amp; Multi-Operation Arithmetic</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Evaluate the power.</div>
+              <div class="math-line">4<sup>2</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Evaluate the power.</div>
+              <div class="math-line">2<sup>4</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Evaluate using order of operations.</div>
+              <div class="math-line">18 &minus; 12 &divide; 3 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Evaluate a fraction power.</div>
+              <div class="math-line">(1/2)<sup>2</sup> = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Evaluating an algebraic expression with variables works the exact same way as evaluating a numerical expression: <strong>substitute with parentheses first</strong>, then follow Order of Operations (Parentheses, Exponents, Multiply/Divide, Add/Subtract).
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Evaluation Items</span>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: 3(3^2 - 4) = 15 -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Three Operations with Exponents (OST Style)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Find the exact value of the expression below.</p>
+            <div class="math-line" style="font-size:9.8px;">3(3<sup>2</sup> &minus; 4) = <span class="ost-box"></span></div>
+            <div class="scratch-area" style="min-height:42px;">Step 1: Inside parentheses, evaluate 3&sup2; = 9, then 9 &minus; 4. &nbsp; Step 2: Multiply by 3.</div>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: (1/2)b^2 - 6 at b = 4 -> 2 -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Evaluate with Exponent &amp; Fraction (OST Style)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">What is the value of the expression below when <strong><em>b</em> = 4</strong>?</p>
+            <div class="math-line" style="font-size:9.8px;">(1/2)<em>b</em><sup>2</sup> &minus; 6 = <span class="ost-box"></span></div>
+            <div class="scratch-area" style="min-height:42px;">Step 1: Square b = 4 first (4&sup2; = 16). &nbsp; Step 2: Multiply by 1/2, then subtract 6.</div>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: 5(x - 1) at x = 5 -> 20 -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Real-World Cube Formulas (6.EE.2c)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Use the formulas <strong><em>V = s</em><sup>3</sup></strong> and <strong><em>A = 6s</em><sup>2</sup></strong> to find the volume and surface area of a cube with edge length <strong><em>s</em> = 1/2 ft</strong>.</p>
+            <div class="scratch-area" style="min-height:40px;">Show both substitutions:</div>
+            <div class="answer-row"><em>V</em> = <span class="ost-box"></span> ft&sup3; &nbsp;|&nbsp; <em>A</em> = <span class="ost-box"></span> ft&sup2;</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 16, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Exponents &amp; Variable Evaluation</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <!-- Mirrors Ohio DOK 2 Released Item: 3^4 • 4^2 = 1296 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Product of Powers (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">3<sup>4</sup> &middot; 4<sup>2</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Evaluate 3&sup4; and 4&sup2; separately, then multiply:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Evaluate 5(x &minus; 1) (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of <strong>5(<em>x</em> &minus; 1)</strong> when <strong><em>x</em> = 5</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your substitution:</div>
+            <div class="answer-row">Value = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Fraction Bar Division</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Evaluate when <strong><em>m</em> = 6</strong>.</p>
+              <div class="math-line">(<em>m</em><sup>2</sup> + 4) &divide; 5 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show your work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Decimal Base with Exponent</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">(0.5)<sup>2</sup> + 2.75 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Formula Evaluation</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">The perimeter of a rectangle is <strong><em>P</em> = 2<em>l</em> + 2<em>w</em></strong>. Find <strong><em>P</em></strong> when <strong><em>l</em> = 8.5</strong> and <strong><em>w</em> = 3.2</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Substitute l and w:</div>
+            <div class="answer-row"><em>P</em> = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Two-Variable Expression</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 4px 0;">Evaluate <strong>4<em>a</em> + <em>b</em><sup>2</sup></strong> when <strong><em>a</em> = 3</strong> and <strong><em>b</em> = 5</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 22</div>
+                <div><strong>B.</strong> 37</div>
+                <div><strong>C.</strong> 53</div>
+                <div><strong>D.</strong> 68</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:32px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 16, Day 3</h1>
+              <p class="page-subtitle">Exponents &amp; Order of Operations with Variables &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mirrors Ohio DOK 2 Released Item: 2xy + (x + 3)(y - 2) at x=3, y=7 -> 72 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Variable Algebraic Evaluation (OST Released Style)</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Evaluate Two-Variable Expression</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0;">Find the exact value of the expression below when <strong><em>x</em> = 3</strong> and <strong><em>y</em> = 7</strong>.</p>
+            <div class="math-line" style="font-size:10px;">2<em>xy</em> + (<em>x</em> + 3)(<em>y</em> &minus; 2)</div>
+            <div class="scratch-area" style="min-height:46px;">Step 1: Substitute x = 3 and y = 7. &nbsp; Step 2: Evaluate (3 + 3) and (7 &minus; 2). &nbsp; Step 3: Multiply, then add.</div>
+            <div class="answer-row">Value = <span class="ost-box"></span></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">2<sup>5</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">6 + 2 &middot; 3<sup>2</sup> = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div>7<em>n</em> &minus; 4 at <em>n</em> = 3:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 12–15 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W12. Decimal Operations</span><span class="item-tag">6.NS.3 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">18.4 &minus; 6.75 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W13. Multiply &amp; Add</span><span class="item-tag">6.NS.3 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">0.2 &middot; 3.5 + 4.1 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W14. Division</span><span class="item-tag">6.NS.2 &middot; No Calc</span></div>
+                <div class="math-line" style="font-size:9.6px;">4,530 &divide; 15 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W15. GCF &amp; Distributive</span><span class="item-tag">6.NS.4</span></div>
+                <p style="margin:0 0 3px 0;">Rewrite <strong>36 + 12</strong> using the GCF and Distributive Property:</p>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+              <div class="answer-row"><span class="ost-box" style="min-width:78px;"></span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 16, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.EE.1, 6.EE.2a–c</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Formula &amp; Algebraic Evaluation Applications</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Temperature Conversion Formula</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">The formula <strong><em>F</em> = 1.8<em>C</em> + 32</strong> converts Celsius (<em>C</em>) to Fahrenheit (<em>F</em>). Find the Fahrenheit temperature when <strong><em>C</em> = 25&deg;</strong>.</p>
+            <div class="scratch-area" style="min-height:46px;">Substitute C = 25 and evaluate:</div>
+            <div class="answer-row"><em>F</em> = <span class="ost-box"></span>&deg;F</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Exponential Values</span><span class="item-tag">DOK 2 &middot; Comparison</span></div>
+            <p style="margin:0 0 4px 0;">Evaluate both expressions when <strong><em>k</em> = 3</strong> and state which one is greater and by how much:</p>
+            <div class="math-line" style="font-size:9.6px;">Expression A: 2<em>k</em><sup>3</sup> &nbsp;&nbsp;|&nbsp;&nbsp; Expression B: (2<em>k</em>)<sup>3</sup></div>
+            <div class="scratch-area" style="min-height:44px;">Compute both carefully:</div>
+            <div class="answer-row">Greater: <span class="ost-box" style="min-width:56px;"></span> by <span class="ost-box"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Distance Fallen Formula</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A stone dropped from a bridge falls <strong><em>d</em> = 16<em>t</em><sup>2</sup></strong> feet in <em>t</em> seconds. How many feet does the stone fall in <strong><em>t</em> = 2.5 seconds</strong>?</p>
+            <div class="scratch-area" style="min-height:44px;">Square 2.5 first, then multiply by 16:</div>
+            <div class="answer-row">Distance = <span class="ost-box"></span> feet</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's Lydia Evaluation Error Released Item!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Error Diagnosis &amp; Mathematical Justification</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.5px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Lydia's Evaluation — Diagnose the Error &amp; Correct the Work (OST DOK 3 Released Style)</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:10px; align-items:start; margin-bottom:4px;">
+                <div>
+                  <p style="margin:0 0 4px 0;">Lydia evaluated <strong>14 + 15 &minus; <em>y</em><sup>2</sup> &divide; 5</strong> when <strong><em>y</em> = 10</strong>, as shown on the right.</p>
+                  <p style="margin:0 0 4px 0;"><strong>Part A:</strong> In which step did Lydia make her first error? Explain mathematically what she did wrong.</p>
+                  <p style="margin:0;"><strong>Part B:</strong> Compute the <strong>correct value</strong> of the expression when <em>y</em> = 10, and show every step cleanly.</p>
+                </div>
+                <div style="background:#ffffff; border:1px solid #fdba74; border-radius:6px; padding:5px 8px; font-size:8.9px; line-height:1.4;">
+                  <div><strong>Step 1:</strong> 14 + 15 &minus; 10<sup>2</sup> &divide; 5</div>
+                  <div><strong>Step 2:</strong> 14 + 15 &minus; 20 &divide; 5</div>
+                  <div><strong>Step 3:</strong> 14 + 15 &minus; 4</div>
+                  <div><strong>Step 4:</strong> 29 &minus; 4</div>
+                  <div><strong>Step 5:</strong> 25</div>
+                </div>
+              </div>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:58px; color:#9a3412;">Show your corrected step-by-step evaluation here:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12; margin-top:3px;">
+              <span>Error Step: Step <span class="write-line" style="min-width:26px;"></span></span>
+              <span>Why: <span class="write-line" style="width:195px;"></span></span>
+              <span>Correct Value: <span class="write-line" style="min-width:44px;"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 16: Exponents &amp; Order of Operations</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.1, 6.EE.2a–c</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> 3<sup>4</sup> = 3&middot;3&middot;3&middot;3 = 81 (repeated multiplication). 1 + 4<sup>3</sup> = 1 + 64 = 65 vs. (1 + 4)<sup>3</sup> = 5<sup>3</sup> = 125.</li>
+            <li><strong>2. Practice Structure:</strong> Table: 2<sup>3</sup> = <strong>8</strong>; 5<sup>2</sup> = <strong>5 &middot; 5</strong>; (1/2)<sup>3</sup> = <strong>1/8</strong>. Parts of 4x + 9: coefficient = <strong>4</strong>, constant = <strong>9</strong>, terms = <strong>2</strong>.</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>n</strong>. Blank 2: <strong>variable</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: 8 + 5 = <strong>13</strong>. #2: 8(3) = <strong>24</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (OST-Style DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 5<sup>3</sup> = <strong>125</strong>.</li>
+            <li><strong>2.</strong> 3<sup>4</sup> = <strong>81</strong>.</li>
+            <li><strong>3.</strong> <strong>D (factor)</strong> and <strong>E (sum)</strong>.</li>
+            <li><strong>4.</strong> <strong>A (coefficient)</strong>.</li>
+            <li><strong>5.</strong> <strong>A (12<sup>2</sup>)</strong> and <strong>E (12 &middot; 12)</strong>.</li>
+            <li><strong>6.</strong> <strong>B (the product of two factors)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 4 &middot; 4 &middot; 4 = <strong>64</strong>.</li>
+            <li><strong>2.</strong> 3(4) + 5 = 12 + 5 = <strong>17</strong>.</li>
+            <li><strong>3.</strong> 20 &minus; 2(9) = 20 &minus; 18 = <strong>2</strong>.</li>
+            <li><strong>4.</strong> Coefficient of <em>y</em> is <strong>1</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>16</strong> &nbsp;|&nbsp; #2: <strong>16</strong> &nbsp;|&nbsp; #3: <strong>14</strong> &nbsp;|&nbsp; #4: <strong>1/4</strong>.</li>
+            <li><strong>3. Guided #1:</strong> 3(9 &minus; 4) = 3(5) = <strong>15</strong>.</li>
+            <li><strong>3. Guided #2:</strong> (1/2)(16) &minus; 6 = 8 &minus; 6 = <strong>2</strong>.</li>
+            <li><strong>3. Guided #3:</strong> <em>V</em> = (1/2)<sup>3</sup> = <strong>1/8 ft&sup3;</strong>; <em>A</em> = 6(1/2)<sup>2</sup> = 6(1/4) = <strong>6/4 (1 1/2 or 1.5) ft&sup2;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 81 &middot; 16 = <strong>1,296</strong>.</li>
+            <li><strong>2.</strong> 5(5 &minus; 1) = 5(4) = <strong>20</strong>.</li>
+            <li><strong>3.</strong> (36 + 4) &divide; 5 = 40 &divide; 5 = <strong>8</strong>.</li>
+            <li><strong>4.</strong> 0.25 + 2.75 = <strong>3</strong>.</li>
+            <li><strong>5.</strong> 2(8.5) + 2(3.2) = 17 + 6.4 = <strong>23.4</strong>.</li>
+            <li><strong>6.</strong> <strong>B (37)</strong> — 12 + 25 = 37.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 16: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.EE.1, 6.EE.2a–c</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (OST Released):</strong> 2(3)(7) + (3 + 3)(7 &minus; 2) = 42 + (6)(5) = 42 + 30 = <strong>72</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> 2<sup>5</sup> = <strong>32</strong> &nbsp;|&nbsp; 6 + 18 = <strong>24</strong> &nbsp;|&nbsp; 21 &minus; 4 = <strong>17</strong>.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W12 (6.NS.3):</strong> 18.40 &minus; 6.75 = <strong>11.65</strong>.</li>
+                <li><strong>W13 (6.NS.3):</strong> 0.7 + 4.1 = <strong>4.8</strong>.</li>
+                <li><strong>W14 (6.NS.2):</strong> 4,530 &divide; 15 = <strong>302</strong>.</li>
+                <li><strong>W15 (6.NS.4):</strong> <strong>12(3 + 1)</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Temperature Formula:</strong> 1.8(25) + 32 = 45 + 32 = <strong>77&deg;F</strong>.</li>
+            <li><strong>2. Comparing Powers:</strong> Expression A = 2(27) = 54; Expression B = (6)<sup>3</sup> = 216. <strong>Expression B</strong> is greater by <strong>162</strong>.</li>
+            <li><strong>3. Distance Fallen:</strong> 16(2.5)<sup>2</sup> = 16(6.25) = <strong>100 feet</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.EE.1, 6.EE.2c &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Evaluating Expressions — Lydia</em>). Requires diagnosing an exponent error in a multi-step proof and executing the corrected evaluation.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> Lydia made her first error in <strong>Step 2</strong>. She multiplied the base by the exponent (10 &times; 2 = 20) instead of multiplying the base by itself (<strong>10<sup>2</sup> = 10 &times; 10 = 100</strong>).</li>
+            <li><strong>Part B:</strong> Step 1: 14 + 15 &minus; 10<sup>2</sup> &divide; 5 &rarr; Step 2: 14 + 15 &minus; 100 &divide; 5 &rarr; Step 3: 14 + 15 &minus; 20 &rarr; Step 4: 29 &minus; 20 = <strong>9</strong>.</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Identifies Step 2 + clear explanation (10&sup2; = 100, not 20) + accurate corrected steps arriving at 9. <strong>2 pts</strong> = Identifies Step 2 and gets 9 with brief explanation. <strong>1 pt</strong> = Identifies Step 2 only or computes 9 without diagnosing Step 2.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum — 6.EE.1 &amp; 6.EE.2)</h3>
+          <p style="margin:0;">Emphasize formal vocabulary (<em>term, coefficient, factor, sum, product, constant</em>) and algebraic notation (<em>2x</em>, raised dot, parentheses, fraction bar). Distinguish <em>2k<sup>3</sup></em> from <em>(2k)<sup>3</sup></em> visually.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 16 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
