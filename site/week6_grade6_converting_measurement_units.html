@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 6: Converting Measurement Units with Ratios (6.RP.3d)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .ref-strip {
+      background-color: #f1f5f9; border: 1.25px solid #94a3b8; border-radius: 6px;
+      padding: 4px 9px; margin-bottom: 7px; font-size: 8.7px; color: #1e293b;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+    }
+    .ref-strip strong { color: #1e3a5f; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line {
+      font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Fixed Toolbar -->
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 6: Converting Measurement Units with Ratios (6.RP.3d)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH (DISCUSS, DRAW, DEFINE, DO)       -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 6, Day 1</h1>
+              <p class="page-subtitle">Converting Measurement Units with Ratios &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.RP.3d</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ref-strip">
+          <span><strong>Customary:</strong> 1 ft = 12 in. &middot; 1 yd = 3 ft &middot; 1 mi = 1,760 yd = 5,280 ft &middot; 1 lb = 16 oz &middot; 1 gal = 4 qt &middot; 1 qt = 2 pt &middot; 1 pt = 2 c</span>
+          <span><strong>Metric:</strong> 1 km = 1,000 m &middot; 1 m = 100 cm &middot; 1 cm = 10 mm &middot; 1 kg = 1,000 g &middot; 1 L = 1,000 mL</span>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Same Length, Different Units</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.05fr 1.45fr; gap:10px; align-items:center;">
+              <div style="font-size:9.8px;">
+                <p style="margin:0 0 4px 0;">A ribbon measures <strong>4 feet</strong> long. Because <strong>1 foot = 12 inches</strong>, the same ribbon measures <strong>48 inches</strong> long.</p>
+                <p style="margin:0;">Why did the number get <strong>larger</strong> (from 4 to 48) even though the ribbon stayed the exact same length?</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <!-- Double Number Line SVG: Feet & Inches -->
+                <svg viewBox="0 0 330 74" style="width:100%; max-width:325px;">
+                  <!-- Top line: Feet -->
+                  <text x="6" y="22" font-size="9" font-weight="800" fill="#1e3a5f">Feet</text>
+                  <line x1="54" y1="19" x2="312" y2="19" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <polygon points="312,15 320,19 312,23" fill="#1e3a5f"/>
+                  <!-- Bottom line: Inches -->
+                  <text x="6" y="54" font-size="9" font-weight="800" fill="#1e3a5f">Inches</text>
+                  <line x1="54" y1="51" x2="312" y2="51" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <polygon points="312,47 320,51 312,55" fill="#1e3a5f"/>
+                  <!-- Ticks at x=64, 122, 180, 238, 296 -->
+                  <line x1="64" y1="13" x2="64" y2="25" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="122" y1="13" x2="122" y2="25" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="180" y1="13" x2="180" y2="25" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="238" y1="13" x2="238" y2="25" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="296" y1="13" x2="296" y2="25" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="64" y1="45" x2="64" y2="57" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="122" y1="45" x2="122" y2="57" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="180" y1="45" x2="180" y2="57" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="238" y1="45" x2="238" y2="57" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="296" y1="45" x2="296" y2="57" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Top labels -->
+                  <text x="64" y="10" text-anchor="middle" font-size="8.8" font-weight="700">0</text>
+                  <text x="122" y="10" text-anchor="middle" font-size="8.8" font-weight="700">1</text>
+                  <text x="180" y="10" text-anchor="middle" font-size="8.8" font-weight="700">2</text>
+                  <text x="238" y="10" text-anchor="middle" font-size="8.8" font-weight="700">3</text>
+                  <text x="296" y="10" text-anchor="middle" font-size="8.8" font-weight="700">4</text>
+                  <!-- Bottom labels -->
+                  <text x="64" y="69" text-anchor="middle" font-size="8.8" font-weight="700">0</text>
+                  <text x="122" y="69" text-anchor="middle" font-size="8.8" font-weight="700">12</text>
+                  <text x="180" y="69" text-anchor="middle" font-size="8.8" font-weight="700">24</text>
+                  <text x="238" y="69" text-anchor="middle" font-size="8.8" font-weight="700">36</text>
+                  <text x="296" y="69" text-anchor="middle" font-size="8.8" font-weight="700">48</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Which unit is smaller—a foot or an inch? (2) Does it take more smaller units or fewer smaller units to measure the same object?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Use a Double Number Line &amp; Ratio Table to Convert Units</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:12px; align-items:center;">
+              <div style="font-size:9.5px;">
+                <p style="margin:0 0 5px 0;"><strong>1.</strong> Complete the double number line for <strong>quarts and gallons</strong> (<strong>1 gallon = 4 quarts</strong>).</p>
+                <svg viewBox="0 0 300 72" style="width:100%; max-width:295px;">
+                  <text x="4" y="22" font-size="8.8" font-weight="800" fill="#1e3a5f">Gallons</text>
+                  <line x1="56" y1="19" x2="286" y2="19" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <text x="4" y="54" font-size="8.8" font-weight="800" fill="#1e3a5f">Quarts</text>
+                  <line x1="56" y1="51" x2="286" y2="51" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- 5 ticks: 64, 118, 172, 226, 280 -->
+                  <line x1="64" y1="13" x2="64" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="118" y1="13" x2="118" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="172" y1="13" x2="172" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="226" y1="13" x2="226" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="280" y1="13" x2="280" y2="25" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="64" y1="45" x2="64" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="118" y1="45" x2="118" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="172" y1="45" x2="172" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="226" y1="45" x2="226" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="280" y1="45" x2="280" y2="57" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="64" y="10" text-anchor="middle" font-size="8.5" font-weight="700">0</text>
+                  <text x="118" y="10" text-anchor="middle" font-size="8.5" font-weight="700">1</text>
+                  <text x="172" y="10" text-anchor="middle" font-size="8.5" font-weight="700">2</text>
+                  <text x="226" y="10" text-anchor="middle" font-size="8.5" font-weight="700">___</text>
+                  <text x="280" y="10" text-anchor="middle" font-size="8.5" font-weight="700">4</text>
+                  <text x="64" y="68" text-anchor="middle" font-size="8.5" font-weight="700">0</text>
+                  <text x="118" y="68" text-anchor="middle" font-size="8.5" font-weight="700">4</text>
+                  <text x="172" y="68" text-anchor="middle" font-size="8.5" font-weight="700">___</text>
+                  <text x="226" y="68" text-anchor="middle" font-size="8.5" font-weight="700">12</text>
+                  <text x="280" y="68" text-anchor="middle" font-size="8.5" font-weight="700">___</text>
+                </svg>
+              </div>
+              <div style="font-size:9.5px;">
+                <p style="margin:0 0 5px 0;"><strong>2.</strong> Complete the metric ratio table (<strong>1 meter = 100 centimeters</strong>).</p>
+                <table class="std-table">
+                  <thead><tr><th>Meters (m)</th><th>Centimeters (cm)</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>100</td></tr>
+                    <tr><td>3</td><td style="height:20px;"></td></tr>
+                    <tr><td style="height:20px;"></td><td>450</td></tr>
+                    <tr><td>6.5</td><td style="height:20px;"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.7px; justify-content:center; gap:7px;">
+              <p style="margin:0;">Converting from a <strong>larger unit to a smaller unit</strong> (like feet to inches) means you <span class="write-line" style="width:65px;"></span> by the conversion factor.</p>
+              <p style="margin:0;">Converting from a <strong>smaller unit to a larger unit</strong> (like inches to feet) means you <span class="write-line" style="width:65px;"></span> by the conversion factor.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.7px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Conversion Ratio:</strong> An equivalent ratio comparing two units in the same system (example: 1 lb : 16 oz).</p>
+              <p style="margin:0;"><strong>Customary System:</strong> Units like inches, feet, yards, miles, ounces, pounds, cups, pints, quarts, and gallons.</p>
+              <p style="margin:0;"><strong>Metric System:</strong> Base-10 units like millimeters, centimeters, meters, kilometers, grams, kilograms, and liters.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Unit Conversions</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Customary Length (Larger to Smaller)</div>
+                <p style="margin:3px 0 4px 0;">Convert <strong>5 yards</strong> to <strong>feet</strong> using 1 yd = 3 ft.</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work:</div>
+              <div class="answer-row">5 yd = <span class="ost-box"></span> ft</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Metric Mass (Smaller to Larger)</div>
+                <p style="margin:3px 0 4px 0;">Convert <strong>3,500 grams</strong> to <strong>kilograms</strong> using 1 kg = 1,000 g.</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work:</div>
+              <div class="answer-row">3,500 g = <span class="ost-box"></span> kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE (6 CARDS)      -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 6, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Converting Measurement Units with Ratios &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div class="ref-strip">
+          <span><strong>Customary:</strong> 1 ft = 12 in. &middot; 1 yd = 3 ft &middot; 1 lb = 16 oz &middot; 1 gal = 4 qt &middot; 1 qt = 2 pt &middot; 1 pt = 2 c</span>
+          <span><strong>Metric:</strong> 1 km = 1,000 m &middot; 1 m = 100 cm &middot; 1 kg = 1,000 g &middot; 1 L = 1,000 mL</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:10px; flex:1; font-size:10.1px;">
+
+          <!-- #1 Pounds to Ounces -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Bag of Flour</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A bag of flour weighs <strong>4 pounds</strong>. How many <strong>ounces</strong> does the bag weigh?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your ratio table or multiplication:</div>
+            <div class="answer-row">Weight = <span class="ost-box"></span> oz</div>
+          </div>
+
+          <!-- #2 Inches to Feet -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Wooden Plank</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A wooden plank is <strong>72 inches</strong> long. How many <strong>feet</strong> long is the plank?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row">Length = <span class="ost-box"></span> ft</div>
+          </div>
+
+          <!-- #3 Metric Capacity Table -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Water Bottles</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 5px 0;">Complete the conversion table between <strong>liters (L)</strong> and <strong>milliliters (mL)</strong>.</p>
+              <table class="std-table">
+                <thead><tr><th>Liters (L)</th><td>1</td><td>2.5</td><td style="width:46px;"></td><td>6</td></tr></thead>
+                <tbody><tr><th>Milliliters (mL)</th><td>1,000</td><td style="height:22px;"></td><td>4,000</td><td></td></tr></tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+          </div>
+
+          <!-- #4 Multiple Choice Metric Length -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Race Distance</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 6px 0;">A fun run is <strong>3.5 kilometers</strong> long. What is the distance of the race in <strong>meters</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 35 m</div>
+                <div><strong>B.</strong> 350 m</div>
+                <div><strong>C.</strong> 3,500 m</div>
+                <div><strong>D.</strong> 35,000 m</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #5 Customary Capacity (Multi-step within system) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Pitcher of Iced Tea</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A pitcher holds <strong>3 quarts</strong> of iced tea. How many <strong>cups</strong> of iced tea does the pitcher hold? (1 qt = 2 pt, 1 pt = 2 c)</p>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show your work:</div>
+            <div class="answer-row">Capacity = <span class="ost-box"></span> cups</div>
+          </div>
+
+          <!-- #6 Select All That Apply -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Equivalent Lengths</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 6px 0;">Select <strong>all</strong> measurements that are equivalent to <strong>6 feet</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;2 yards</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;18 yards</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;72 inches</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;60 inches</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:32px;">Show your work:</div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES      -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 6, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) <strong>Multiplying instead of dividing</strong> when converting from a smaller unit to a larger unit. (2) Using the <strong>wrong conversion factor</strong> (such as 10 inches = 1 foot instead of 12). (3) Comparing two measurements <strong>without converting them to the same unit first</strong>.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Multiplying When You Should Divide</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">To convert <strong>24 feet to yards</strong>, Jayden multiplied <strong>24 &times; 3 = 72 yards</strong>. Explain why his answer does not make sense and find the correct number of yards.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain:</div>
+              <div class="answer-row">24 ft = <span class="ost-box"></span> yd</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Wrong Base-10 Assumption</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">A newborn puppy weighs <strong>2 pounds</strong>. Chloe said 2 pounds equals <strong>20 ounces</strong> because she multiplied by 10. Use <strong>1 lb = 16 oz</strong> to fix her mistake.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Show your work:</div>
+              <div class="answer-row">2 lb = <span class="ost-box"></span> oz</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Comparing Different Units</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">Rope A is <strong>2.4 meters</strong> long and Rope B is <strong>190 centimeters</strong> long. Omar says Rope B is longer because 190 &gt; 2.4. Convert Rope A to centimeters to check.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Convert 2.4 m to cm:</div>
+              <div class="answer-row">Longer rope: <span class="ost-box" style="min-width:60px;"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Gallons to Pints</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Because <strong>1 gal = 4 qt</strong> and <strong>1 qt = 2 pt</strong>, there are <strong>8 pints in 1 gallon</strong>. Fix the error: "3 gallons = 12 pints."</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Show your work:</div>
+              <div class="answer-row">3 gal = <span class="ost-box"></span> pt</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Conversion Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1 FLUENCY  -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 6, Day 2</h1>
+              <p class="page-subtitle">Converting Measurement Units with Ratios &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.RP.3d</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up (Single-Line Math!) -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Multiplying &amp; Dividing by Powers of 10 and Whole Numbers</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Multiply by 100.</div>
+              <div class="math-line">2.75 &times; 100 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Divide by 1,000.</div>
+              <div class="math-line">4,800 &divide; 1,000 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Multiply by 12.</div>
+              <div class="math-line">7 &times; 12 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Divide by 16.</div>
+              <div class="math-line">64 &divide; 16 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Every measurement conversion is just an <strong>equivalent ratio</strong>! Start with the known unit ratio (like <strong>1 m : 100 cm</strong> or <strong>1 lb : 16 oz</strong>) and multiply or divide both sides by the exact same scale factor.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Practice (Full-Width Roomy Work Boxes) -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided DOK 1 Practice</span>
+            <span class="section-heading">OST-Style Conversions (Work Together)</span>
+          </div>
+
+          <!-- Guided #1 -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Trail Walk (Miles to Yards)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A nature trail is <strong>1.5 miles</strong> long. Use <strong>1 mile = 1,760 yards</strong> to find the length of the trail in <strong>yards</strong>.</p>
+            <div class="scratch-area" style="min-height:48px;">Build a ratio table (1 mi = 1,760 yd; 0.5 mi = ___ yd; 1.5 mi = ___ yd):</div>
+            <div class="answer-row">Trail length = <span class="ost-box"></span> yards</div>
+          </div>
+
+          <!-- Guided #2 -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Customary Weight Ratio Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin:0 0 5px 0;">Use <strong>1 pound = 16 ounces</strong> to complete the ratio table.</p>
+            <table class="std-table" style="margin-bottom:4px;">
+              <thead><tr><th>Pounds (lb)</th><td>1</td><td>2.5</td><td style="width:52px;"></td><td>5</td></tr></thead>
+              <tbody><tr><th>Ounces (oz)</th><td>16</td><td style="height:22px;"></td><td>48</td><td></td></tr></tbody>
+            </table>
+            <div class="scratch-area" style="min-height:28px;">Show your scaling work:</div>
+          </div>
+
+          <!-- Guided #3 -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Comparing Metric Lengths</span><span class="item-tag">Comparison</span></div>
+            <p style="margin:0 0 4px 0;">A science lab has two copper wires. Wire A is <strong>1.8 meters</strong> long and Wire B is <strong>165 centimeters</strong> long. Convert Wire A to centimeters and find which wire is longer and by how many centimeters.</p>
+            <div class="scratch-area" style="min-height:46px;">Show your conversion and subtraction:</div>
+            <div class="answer-row">Longer wire: <span class="ost-box" style="min-width:58px;"></span> &nbsp; by <span class="ost-box"></span> cm</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (6 CARDS)         -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 6, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div class="ref-strip">
+          <span><strong>Customary:</strong> 1 ft = 12 in. &middot; 1 yd = 3 ft &middot; 1 mi = 5,280 ft &middot; 1 lb = 16 oz &middot; 1 gal = 4 qt = 8 pt = 16 c</span>
+          <span><strong>Metric:</strong> 1 km = 1,000 m &middot; 1 m = 100 cm &middot; 1 cm = 10 mm &middot; 1 kg = 1,000 g &middot; 1 L = 1,000 mL</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:10px; flex:1; font-size:10.1px;">
+
+          <!-- #1 Gallons to Pints -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Lemonade Cooler</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A team cooler holds <strong>5 gallons</strong> of lemonade. How many <strong>pints</strong> of lemonade does the cooler hold?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row">Capacity = <span class="ost-box"></span> pt</div>
+          </div>
+
+          <!-- #2 Centimeters to Millimeters -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Pencil Length</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A sharpened pencil is <strong>14.5 centimeters</strong> long. What is its length in <strong>millimeters</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row">Length = <span class="ost-box"></span> mm</div>
+          </div>
+
+          <!-- #3 Cups to Quarts (Smaller to Larger) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Soup Stock</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">A chef measures <strong>20 cups</strong> of soup stock. How many <strong>quarts</strong> is 20 cups? (1 qt = 4 c)</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 4 qt</div>
+                <div><strong>B.</strong> 5 qt</div>
+                <div><strong>C.</strong> 10 qt</div>
+                <div><strong>D.</strong> 80 qt</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #4 Kilograms to Grams Table -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Science Weights</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 5px 0;">Complete the conversion table between <strong>kilograms (kg)</strong> and <strong>grams (g)</strong>.</p>
+              <table class="std-table">
+                <thead><tr><th>Kilograms (kg)</th><td>0.5</td><td>1</td><td style="width:46px;"></td><td>4.2</td></tr></thead>
+                <tbody><tr><th>Grams (g)</th><td style="height:22px;"></td><td>1,000</td><td>2,500</td><td></td></tr></tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+          </div>
+
+          <!-- #5 Feet & Inches Combined -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Basketball Player Height</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A student is <strong>5 feet 4 inches</strong> tall. What is the student's total height in <strong>inches</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+            <div class="answer-row">Height = <span class="ost-box"></span> in.</div>
+          </div>
+
+          <!-- #6 Select All That Apply -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Equivalent Capacities</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 5px 0;">Select <strong>all</strong> measurements equal to <strong>2 gallons</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;8 quarts</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;12 pints</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;16 pints</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;32 cups</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:32px;">Show your work:</div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW       -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 6, Day 3</h1>
+              <p class="page-subtitle">Converting Measurement Units with Ratios &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.RP.3d</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 Application -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Step Conversion &amp; Packaging Problem</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Bulk Trail Mix Bags</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A camp buys a <strong>6-pound</strong> box of trail mix (<strong>1 lb = 16 oz</strong>) and divides it equally into <strong>8-ounce snack bags</strong>.</p>
+            <div class="scratch-area" style="min-height:50px;">Step 1: Convert 6 pounds to ounces. &nbsp; Step 2: Divide total ounces by 8 ounces per bag.</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Total ounces = <span class="ost-box"></span> oz</span>
+              <span>Part B: Number of 8-oz snack bags = <span class="ost-box"></span> bags</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> Convert 3.5 m to cm (1 m = 100 cm):</div>
+              <div class="answer-row"><span class="ost-box"></span> cm</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> Convert 48 oz to lb (1 lb = 16 oz):</div>
+              <div class="answer-row"><span class="ost-box"></span> lb</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> Convert 2.5 L to mL (1 L = 1,000 mL):</div>
+              <div class="answer-row"><span class="ost-box"></span> mL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (4 OST-Style Items from Weeks 2–5) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 2–5 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <!-- W2: Prism Net Surface Area (Minimal Outside-Edge Labels) -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W2. Prism Surface Area</span><span class="item-tag">6.G.4</span></div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <svg viewBox="0 -3 155 79" style="width:136px; flex-shrink:0;">
+                    <!-- Rectangular prism 6 cm x 3 cm x 2 cm -->
+                    <rect x="30" y="10" width="38" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="14" y="26" width="16" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="30" y="26" width="38" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="68" y="26" width="16" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="84" y="26" width="38" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="30" y="50" width="38" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <text x="49" y="7" text-anchor="middle" font-size="8.2" font-weight="700">6 cm</text>
+                    <text x="73" y="20" text-anchor="start" font-size="8.2" font-weight="700">2 cm</text>
+                    <text x="126" y="41" text-anchor="start" font-size="8.2" font-weight="700">3 cm</text>
+                  </svg>
+                  <p style="margin:0;">Find the total surface area of the rectangular prism net.</p>
+                </div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row">Surface Area = <span class="ost-box"></span> sq cm</div>
+            </div>
+
+            <!-- W3: Equivalent Ratios -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W3. Equivalent Ratios</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;">A paint mix uses <strong>4 cups blue</strong> for every <strong>5 cups white</strong>. Find the missing number of white cups for <strong>16 cups blue</strong>.</p>
+                <div class="math-line" style="font-size:9.6px;">4 : 5 = 16 : <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Show your scaling work:</div>
+            </div>
+
+            <!-- W4: Comparing Ratios in Tables -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W4. Comparing Ratios</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;"><strong>Store A</strong> sells <strong>3 pens for $4</strong>. <strong>Store B</strong> sells <strong>6 pens for $7</strong>. Which store sells pens at a <strong>lower price per pen</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Scale Store A to 6 pens to compare:</div>
+              <div class="answer-row">Lower price: <span class="ost-box" style="min-width:60px;"></span></div>
+            </div>
+
+            <!-- W5: Part-Part-Whole Tape Diagram -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W5. Tape Diagram</span><span class="item-tag">6.RP.1, 6.RP.3a</span></div>
+                <p style="margin:0 0 3px 0;">A team has <strong>24 players</strong> in a ratio of <strong>1 goalie to 3 field players</strong>. How many are <strong>goalies</strong>?</p>
+                <svg viewBox="0 0 230 42" style="width:100%; max-width:215px; margin:2px auto;">
+                  <text x="4" y="15" font-size="8.2" font-weight="700" fill="#1e3a5f">Goalie</text>
+                  <rect x="48" y="3" width="32" height="15" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <text x="4" y="34" font-size="8.2" font-weight="700" fill="#1e3a5f">Field</text>
+                  <rect x="48" y="22" width="32" height="15" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="80" y="22" width="32" height="15" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="112" y="22" width="32" height="15" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <path d="M 150 3 L 156 3 L 156 37 L 150 37" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+                  <text x="162" y="23" font-size="8.4" font-weight="800" fill="#1e3a5f">24 total</text>
+                </svg>
+              </div>
+              <div class="answer-row">Goalies = <span class="ost-box"></span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 6, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.RP.3d</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <!-- Extended DOK 2 Section (3 Full-Width Roomy Work Boxes) -->
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Measurement Problem Solving</span>
+          </div>
+
+          <!-- DOK 2 #1 -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Ribbon Cutting</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">A craft spool holds <strong>4 yards</strong> of ribbon (<strong>1 yd = 3 ft</strong>, <strong>1 ft = 12 in.</strong>). Maria cuts pieces that are each <strong>9 inches</strong> long. How many full 9-inch pieces can she cut from the spool?</p>
+            <div class="scratch-area" style="min-height:54px;">Step 1: Convert 4 yards to inches. &nbsp; Step 2: Divide by 9 inches.</div>
+            <div class="answer-row">Full pieces = <span class="ost-box"></span> pieces</div>
+          </div>
+
+          <!-- DOK 2 #2 -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Science Experiment Liquid</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A teacher starts with a <strong>2.4-liter</strong> jug of water (<strong>1 L = 1,000 mL</strong>) and pours <strong>150 milliliters</strong> into each lab beaker. How many lab beakers can the teacher fill?</p>
+            <div class="scratch-area" style="min-height:54px;">Show your conversion and division:</div>
+            <div class="answer-row">Beakers filled = <span class="ost-box"></span> beakers</div>
+          </div>
+
+          <!-- DOK 2 #3 -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Comparing Shipping Packages</span><span class="item-tag">DOK 2 &middot; Comparison</span></div>
+            <p style="margin:0 0 4px 0;">Package A weighs <strong>3 pounds 6 ounces</strong>. Package B weighs <strong>60 ounces</strong> (<strong>1 lb = 16 oz</strong>). Which package is heavier, and by how many ounces?</p>
+            <div class="scratch-area" style="min-height:52px;">Convert Package A to ounces, then compare:</div>
+            <div class="answer-row">Heavier: <span class="ost-box" style="min-width:68px;"></span> &nbsp; by <span class="ost-box"></span> oz</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's 6.RP.3d Released Item: Smoothies/Gallons to Pints) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Cost Comparison &amp; Mathematical Justification</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. School Smoothie Stand — Convert Units &amp; Evaluate a Pricing Plan</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                A student club makes <strong>5 gallons of banana smoothies</strong> and <strong>4 gallons of strawberry smoothies</strong> (<strong>1 gallon = 4 quarts = 8 pints</strong>). They pour all smoothies into <strong>1-pint containers</strong>. They sell banana smoothies for <strong>$2.00 per pint</strong> and strawberry smoothies for <strong>$2.25 per pint</strong>.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A:</strong> If the club sells every 1-pint container, how much <strong>total money</strong> will they collect?
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Evaluate &amp; Justify):</strong> The club treasurer suggests selling all 9 gallons in <strong>1-quart containers</strong> instead for <strong>$4.00 per quart</strong> (same price for both flavors). Would switching to 1-quart containers earn <strong>more</strong> or <strong>less</strong> total money? Show exact calculations to justify your recommendation.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:74px; color:#9a3412;">Show your conversions and revenue comparison for Part A and Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span>Part A Total (Pints): $<span class="write-line" style="width:65px;"></span></span>
+                <span>Part B Total (Quarts): $<span class="write-line" style="width:65px;"></span></span>
+                <span>Better Plan: <span class="write-line" style="width:95px;"></span></span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Justification:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: TEACHER ANSWER KEY (PART 1 — DAYS 1 & 2)                    -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 6: Converting Measurement Units with Ratios</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.RP.3d</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> An inch is smaller than a foot, so it takes <strong>more</strong> smaller units (12 times as many) to measure the same length.</li>
+            <li><strong>2. Draw It:</strong> Double number line: Gallons = 0, 1, 2, <strong>3</strong>, 4; Quarts = 0, 4, <strong>8</strong>, 12, <strong>16</strong>. Metric table: 1 m = 100 cm; 3 m = <strong>300 cm</strong>; <strong>4.5 m</strong> = 450 cm; 6.5 m = <strong>650 cm</strong>.</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>multiply</strong>. Blank 2: <strong>divide</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: 5 &times; 3 = <strong>15 ft</strong>. #2: 3,500 &divide; 1,000 = <strong>3.5 kg</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Bag of Flour:</strong> 4 &times; 16 = <strong>64 oz</strong>.</li>
+            <li><strong>2. Wooden Plank:</strong> 72 &divide; 12 = <strong>6 ft</strong>.</li>
+            <li><strong>3. Water Bottles Table:</strong> 1 L = 1,000 mL; 2.5 L = <strong>2,500 mL</strong>; <strong>4 L</strong> = 4,000 mL; 6 L = <strong>6,000 mL</strong>.</li>
+            <li><strong>4. Race Distance:</strong> <strong>C (3,500 m)</strong> — 3.5 &times; 1,000 = 3,500.</li>
+            <li><strong>5. Pitcher of Iced Tea:</strong> 1 qt = 4 c, so 3 &times; 4 = <strong>12 cups</strong>.</li>
+            <li><strong>6. Equivalent Lengths (Select All):</strong> <strong>A (2 yards)</strong> and <strong>C (72 inches)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Multiplying Instead of Dividing:</strong> Yards are larger than feet, so there must be fewer yards than feet. 24 &divide; 3 = <strong>8 yd</strong>.</li>
+            <li><strong>2. Wrong Base-10 Assumption:</strong> Customary weight uses 16 oz = 1 lb (not 10). 2 &times; 16 = <strong>32 oz</strong>.</li>
+            <li><strong>3. Comparing Different Units:</strong> 2.4 m = 2.4 &times; 100 = 240 cm. Since 240 cm &gt; 190 cm, <strong>Rope A</strong> is longer.</li>
+            <li><strong>4. Gallons to Pints:</strong> 3 gal &times; 8 pt/gal = <strong>24 pt</strong> (12 is quarts, not pints).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided DOK 1)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>275</strong> &nbsp;|&nbsp; #2: <strong>4.8</strong> &nbsp;|&nbsp; #3: <strong>84</strong> &nbsp;|&nbsp; #4: <strong>4</strong>.</li>
+            <li><strong>3. Guided #1 (Trail Walk):</strong> 1 mi = 1,760 yd; 0.5 mi = 880 yd; 1.5 mi = 1,760 + 880 = <strong>2,640 yards</strong>.</li>
+            <li><strong>3. Guided #2 (Weight Table):</strong> 1 lb = 16 oz; 2.5 lb = <strong>40 oz</strong>; <strong>3 lb</strong> = 48 oz; 5 lb = <strong>80 oz</strong>.</li>
+            <li><strong>3. Guided #3 (Copper Wires):</strong> Wire A = 1.8 &times; 100 = 180 cm. 180 &minus; 165 = 15 cm. <strong>Wire A</strong> is longer by <strong>15 cm</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Lemonade Cooler:</strong> 5 &times; 8 = <strong>40 pt</strong>.</li>
+            <li><strong>2. Pencil Length:</strong> 14.5 &times; 10 = <strong>145 mm</strong>.</li>
+            <li><strong>3. Soup Stock:</strong> <strong>B (5 qt)</strong> — 20 &divide; 4 = 5 qt.</li>
+            <li><strong>4. Science Weights Table:</strong> 0.5 kg = <strong>500 g</strong>; 1 kg = 1,000 g; <strong>2.5 kg</strong> = 2,500 g; 4.2 kg = <strong>4,200 g</strong>.</li>
+            <li><strong>5. Player Height:</strong> (5 &times; 12) + 4 = 60 + 4 = <strong>64 in.</strong></li>
+            <li><strong>6. Equivalent Capacities (Select All):</strong> <strong>A (8 quarts), C (16 pints), D (32 cups)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 9: TEACHER ANSWER KEY (PART 2 — DAY 3 & DOK 3 RUBRIC)          -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 6: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.RP.3d</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Trail Mix Bags):</strong> <strong>Part A:</strong> 6 &times; 16 = <strong>96 oz</strong>. <strong>Part B:</strong> 96 &divide; 8 = <strong>12 snack bags</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> 350 cm &nbsp;|&nbsp; <strong>B:</strong> 3 lb &nbsp;|&nbsp; <strong>C:</strong> 2,500 mL.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W2 (6.G.4 Prism Surface Area):</strong> 2(6&times;3) + 2(6&times;2) + 2(3&times;2) = 36 + 24 + 12 = <strong>72 sq cm</strong>.</li>
+                <li><strong>W3 (6.RP.3a Equivalent Ratios):</strong> 4 &times; 4 = 16, so 5 &times; 4 = <strong>20 cups white</strong>.</li>
+                <li><strong>W4 (6.RP.3a Comparing Ratios):</strong> Store A: 3 pens for $4 = 6 pens for $8. Store B: 6 pens for $7. Lower price = <strong>Store B</strong>.</li>
+                <li><strong>W5 (6.RP.1, 6.RP.3a Tape Diagram):</strong> 1 + 3 = 4 equal boxes; 24 &divide; 4 = <strong>6 goalies</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Ribbon Cutting:</strong> 4 yd = 12 ft = 12 &times; 12 = 144 in. 144 &divide; 9 = <strong>16 full pieces</strong>.</li>
+            <li><strong>2. Science Experiment Liquid:</strong> 2.4 L = 2,400 mL. 2,400 &divide; 150 = <strong>16 lab beakers</strong>.</li>
+            <li><strong>3. Comparing Shipping Packages:</strong> Package A = (3 &times; 16) + 6 = 48 + 6 = 54 oz. Package B = 60 oz. <strong>Package B</strong> is heavier by <strong>6 oz</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.RP.3d &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Convert Measurement Units</em>). Requires multi-step within-system conversion, revenue comparison, and mathematical justification.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A (1-Pint Containers):</strong>
+              <br>&bull; Banana smoothies: 5 gal &times; 8 pt/gal = 40 pints &times; $2.00 = <strong>$80.00</strong>.
+              <br>&bull; Strawberry smoothies: 4 gal &times; 8 pt/gal = 32 pints &times; $2.25 = <strong>$72.00</strong>.
+              <br>&bull; Total revenue (Pints): $80.00 + $72.00 = <strong>$152.00</strong>.
+            </li>
+            <li><strong>Part B (1-Quart Containers):</strong>
+              <br>&bull; Total quarts: 9 gal &times; 4 qt/gal = 36 quarts.
+              <br>&bull; Total revenue (Quarts): 36 quarts &times; $4.00 = <strong>$144.00</strong>.
+              <br>&bull; <strong>Conclusion &amp; Justification:</strong> Switching to 1-quart containers would earn <strong>$8.00 less</strong> ($152 &minus; $144 = $8). The club should keep the <strong>1-pint plan</strong> because $4.00 per quart equals $2.00 per pint, which lowers the strawberry price by $0.25 per pint across 32 pints (32 &times; $0.25 = $8.00 lost).
+            </li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate Part A ($152), accurate Part B ($144), correct recommendation (1-pint plan), and clear mathematical justification ($8 difference). <strong>2 pts</strong> = Accurate calculations with minor arithmetic slip or incomplete explanation. <strong>1 pt</strong> = Correct unit conversion (gallons to pints or quarts) only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum Alignment — 6.RP.3d)</h3>
+          <p style="margin:0;">Per Ohio's Model Curriculum for 6.RP.3d, Grade 6 conversions stay strictly <strong>within the same measurement system</strong> (customary-to-customary or metric-to-metric). Emphasize multiplicative reasoning via ratio tables and double number lines rather than memorizing disconnected tricks.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 6 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show
+          ? '7 Student Pages · 2 Teacher Key Pages'
+          : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

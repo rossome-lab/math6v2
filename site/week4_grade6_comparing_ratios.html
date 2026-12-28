@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 4: Comparing Ratios Using Tables &amp; Graphs (6.RP.3a)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line {
+      font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 4: Comparing Ratios Using Tables &amp; Graphs (6.RP.3a)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">Print Packet</button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH                                   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 4, Day 1</h1>
+              <p class="page-subtitle">Comparing Ratios Using Tables &amp; Graphs &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Which Lemonade Batch Tastes Stronger?</span>
+          </div>
+          <div class="card" style="padding: 7px 10px;">
+            <div class="grid-2" style="margin-bottom: 5px;">
+              <div>
+                <div style="font-size: 9.8px; font-weight: 800; color: #1e3a5f; margin-bottom: 3px; text-align: center;">Batch A (2 scoops : 6 cups water)</div>
+                <table class="std-table">
+                  <thead><tr><th>Scoops of Powder</th><th>Cups of Water</th></tr></thead>
+                  <tbody><tr><td>2</td><td>6</td></tr><tr><td>4</td><td>12</td></tr></tbody>
+                </table>
+              </div>
+              <div>
+                <div style="font-size: 9.8px; font-weight: 800; color: #1e3a5f; margin-bottom: 3px; text-align: center;">Batch B (3 scoops : 8 cups water)</div>
+                <table class="std-table">
+                  <thead><tr><th>Scoops of Powder</th><th>Cups of Water</th></tr></thead>
+                  <tbody><tr><td>3</td><td>8</td></tr><tr><td>6</td><td>16</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid-2" style="font-size: 9.5px; margin-bottom: 5px;">
+              <div><strong>What do you notice?</strong><span class="full-write-line"></span></div>
+              <div><strong>What do you wonder?</strong><span class="full-write-line"></span></div>
+            </div>
+            <div class="callout-amber" style="font-size: 9px; padding: 4px 9px;">
+              <strong>Teacher Guiding Questions:</strong> (1) Why is it hard to compare <strong>2 : 6</strong> and <strong>3 : 8</strong> directly? (2) If both batches use <strong>6 scoops</strong>, which one uses less water?
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Scale Both Tables &amp; Plot in Quadrant I</span>
+          </div>
+          <div class="card" style="padding: 7px 10px;">
+            <div style="display: grid; grid-template-columns: 1fr 1.45fr; gap: 12px; align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 6px; font-size: 9.5px;">
+                <p style="margin: 0;">Complete both tables to <strong>6 scoops</strong>, then plot the ordered pairs <strong>(Scoops, Water)</strong> on the grid and draw a ray from <strong>(0, 0)</strong> for each batch.</p>
+                <table class="std-table">
+                  <thead><tr><th colspan="2">Batch A</th></tr><tr><th>Scoops (<em>x</em>)</th><th>Water (<em>y</em>)</th></tr></thead>
+                  <tbody><tr><td>2</td><td>6</td></tr><tr><td>4</td><td>12</td></tr><tr><td>6</td><td style="height: 18px;"></td></tr></tbody>
+                </table>
+                <table class="std-table">
+                  <thead><tr><th colspan="2">Batch B</th></tr><tr><th>Scoops (<em>x</em>)</th><th>Water (<em>y</em>)</th></tr></thead>
+                  <tbody><tr><td>3</td><td>8</td></tr><tr><td>6</td><td style="height: 18px;"></td></tr><tr><td>9</td><td style="height: 18px;"></td></tr></tbody>
+                </table>
+              </div>
+              <div style="display: flex; justify-content: center;">
+                <svg viewBox="0 0 320 198" style="width: 100%; max-width: 310px;">
+                  <!-- Quadrant I grid x=0..12 (step 2 = 42px, x=46..298), y=0..24 (step 4 = 24px, y=156..12) -->
+                  <line x1="67" y1="12" x2="67" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="88" y1="12" x2="88" y2="156" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="109" y1="12" x2="109" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="130" y1="12" x2="130" y2="156" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="151" y1="12" x2="151" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="172" y1="12" x2="172" y2="156" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="193" y1="12" x2="193" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="214" y1="12" x2="214" y2="156" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="235" y1="12" x2="235" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="256" y1="12" x2="256" y2="156" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="277" y1="12" x2="277" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="298" y1="12" x2="298" y2="156" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="12" x2="298" y2="12" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="36" x2="298" y2="36" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="60" x2="298" y2="60" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="84" x2="298" y2="84" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="108" x2="298" y2="108" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="132" x2="298" y2="132" stroke="#cbd5e1" stroke-width="1.1"/>
+                  <line x1="46" y1="156" x2="306" y2="156" stroke="#1e3a5f" stroke-width="2"/>
+                  <polygon points="306,152 314,156 306,160" fill="#1e3a5f"/>
+                  <line x1="46" y1="156" x2="46" y2="6" stroke="#1e3a5f" stroke-width="2"/>
+                  <polygon points="42,6 46,0 50,6" fill="#1e3a5f"/>
+                  <text x="46" y="170" text-anchor="middle" font-size="8.8" font-weight="700">0</text>
+                  <text x="88" y="170" text-anchor="middle" font-size="8.8" font-weight="700">2</text>
+                  <text x="130" y="170" text-anchor="middle" font-size="8.8" font-weight="700">4</text>
+                  <text x="172" y="170" text-anchor="middle" font-size="8.8" font-weight="700">6</text>
+                  <text x="214" y="170" text-anchor="middle" font-size="8.8" font-weight="700">8</text>
+                  <text x="256" y="170" text-anchor="middle" font-size="8.8" font-weight="700">10</text>
+                  <text x="298" y="170" text-anchor="middle" font-size="8.8" font-weight="700">12</text>
+                  <text x="172" y="189" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1e3a5f">Scoops of Powder (x)</text>
+                  <text x="38" y="135" text-anchor="end" font-size="8.8" font-weight="700">4</text>
+                  <text x="38" y="111" text-anchor="end" font-size="8.8" font-weight="700">8</text>
+                  <text x="38" y="87" text-anchor="end" font-size="8.8" font-weight="700">12</text>
+                  <text x="38" y="63" text-anchor="end" font-size="8.8" font-weight="700">16</text>
+                  <text x="38" y="39" text-anchor="end" font-size="8.8" font-weight="700">20</text>
+                  <text x="38" y="15" text-anchor="end" font-size="8.8" font-weight="700">24</text>
+                  <text x="13" y="86" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1e3a5f" transform="rotate(-90 13 86)">Cups of Water (y)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items: stretch;">
+            <div class="card" style="font-size: 9.6px; justify-content: center; gap: 8px;">
+              <p style="margin: 0;">To <strong>compare two ratios</strong> in tables, scale both tables until one column shows the <span class="write-line" style="width: 66px;"></span> value.</p>
+              <p style="margin: 0;">Every row in a ratio table can be written as an <strong>ordered pair</strong> (<span class="write-line" style="min-width: 18px;"></span>, <span class="write-line" style="min-width: 18px;"></span>) and plotted in Quadrant I.</p>
+            </div>
+            <div class="callout-navy" style="font-size: 9.2px; display: flex; flex-direction: column; justify-content: center; gap: 3px;">
+              <div style="font-size: 9.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase;">Important Vocabulary</div>
+              <p style="margin: 0;"><strong>Ratio Table:</strong> A table of equivalent ratios where every row is a nonzero multiple of the base ratio.</p>
+              <p style="margin: 0;"><strong>Ordered Pair (<em>x</em>, <em>y</em>):</strong> Coordinates giving a point's horizontal (<em>x</em>) and vertical (<em>y</em>) position.</p>
+              <p style="margin: 0;"><strong>Steepness of a Ray:</strong> On a Quadrant I graph from (0, 0), a steeper ray shows a greater <em>y</em>-per-<em>x</em> ratio.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It (3 Entry Examples) -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry Examples — Comparing &amp; Reading Ratios</span>
+          </div>
+          <div class="grid-3" style="flex: 1; font-size: 9.4px;">
+            <div class="card">
+              <div class="prob-num">1. Matching First Column</div>
+              <p style="margin: 2px 0;"><strong>Paint A:</strong> 2 blue to 5 yellow.<br><strong>Paint B:</strong> 2 blue to 7 yellow.<br>Which paint is bluer (less yellow per 2 blue)?</p>
+              <div class="answer-row"><span class="ost-box" style="min-width: 68px;"></span></div>
+            </div>
+            <div class="card">
+              <div class="prob-num">2. Scale One Table</div>
+              <p style="margin: 2px 0;"><strong>Mix X:</strong> 3 red to 4 white.<br><strong>Mix Y:</strong> 6 red to 10 white.<br>Scale Mix X to 6 red. Which mix is darker red?</p>
+              <div class="answer-row"><span class="ost-box" style="min-width: 68px;"></span></div>
+            </div>
+            <div class="card">
+              <div class="prob-num">3. Interpret an Ordered Pair</div>
+              <p style="margin: 2px 0;">On a graph of <strong>Hours (<em>x</em>)</strong> and <strong>Dollars (<em>y</em>)</strong>, what does the point <strong>(4, 12)</strong> mean?</p>
+              <div class="answer-row"><span class="ost-box" style="min-width: 28px;"></span> hr earns $<span class="ost-box" style="min-width: 32px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: DAY 1 — FOUNDATIONAL DOK 1 PRACTICE (2-COLUMN CARDS)        -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 4, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Comparing Ratios Using Tables &amp; Graphs &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; font-size: 9.6px;">
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">1. Baking Ratio Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 4px 0;">A cookie recipe uses <strong>2 cups sugar</strong> for every <strong>5 cups flour</strong>. Complete the table.</p>
+            <table class="std-table">
+              <thead><tr><th>Sugar (cups)</th><td>2</td><td>4</td><td>6</td><td>10</td></tr></thead>
+              <tbody><tr><th>Flour (cups)</th><td>5</td><td style="height: 21px;"></td><td></td><td></td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">2. Write Ordered Pairs</span><span class="item-tag">Equation Response</span></div>
+            <table class="std-table" style="margin-bottom: 5px;">
+              <thead><tr><th>Hours (<em>x</em>)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr></thead>
+              <tbody><tr><th>Miles (<em>y</em>)</th><td>3</td><td>6</td><td>9</td><td>12</td></tr></tbody>
+            </table>
+            <div class="math-line" style="font-size: 9.4px;">(1, 3), (<span class="write-line" style="min-width: 18px;"></span>, <span class="write-line" style="min-width: 18px;"></span>), (<span class="write-line" style="min-width: 18px;"></span>, <span class="write-line" style="min-width: 18px;"></span>), (<span class="write-line" style="min-width: 18px;"></span>, <span class="write-line" style="min-width: 18px;"></span>)</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Points on a Ratio Graph</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin: 0 0 5px 0;">Select <strong>all</strong> ordered pairs that belong on the graph for the ratio <strong>2 : 5</strong>.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding-left: 4px;">
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;(2, 5)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;(5, 2)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;(4, 10)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;(4, 7)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;(6, 15)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">4. Compare Apple Prices</span><span class="item-tag">Table Comparison</span></div>
+            <div class="grid-2" style="gap: 6px; margin-bottom: 4px;">
+              <table class="std-table">
+                <thead><tr><th colspan="2">Store A</th></tr><tr><th>Apples</th><th>Cost</th></tr></thead>
+                <tbody><tr><td>4</td><td>$3.00</td></tr></tbody>
+              </table>
+              <table class="std-table">
+                <thead><tr><th colspan="2">Store B</th></tr><tr><th>Apples</th><th>Cost</th></tr></thead>
+                <tbody><tr><td>4</td><td>$3.50</td></tr></tbody>
+              </table>
+            </div>
+            <div class="answer-row">Cheaper store: <span class="ost-box" style="min-width: 72px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">5. Compare Team Win Ratios</span><span class="item-tag">Table Comparison</span></div>
+            <p style="margin: 0 0 4px 0;"><strong>Team X</strong> won <strong>3 out of 5 games</strong>. <strong>Team Y</strong> won <strong>7 out of 10 games</strong>. Scale Team X to 10 games. Which team has the higher win ratio?</p>
+            <div class="scratch-area" style="min-height: 28px;">Show work:</div>
+            <div class="answer-row">Higher win ratio: <span class="ost-box" style="min-width: 72px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">6. Compare Two Cars on a Graph</span><span class="item-tag">Graph Reading</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 156 102" style="width: 134px; flex-shrink: 0;">
+                <line x1="62" y1="12" x2="62" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="98" y1="12" x2="98" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="134" y1="12" x2="134" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="12" x2="134" y2="12" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="35" x2="134" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="58" x2="134" y2="58" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="82" x2="142" y2="82" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="26" y1="82" x2="26" y2="6" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="26" y1="82" x2="134" y2="12" stroke="#1e3a5f" stroke-width="2"/>
+                <circle cx="98" cy="35" r="3" fill="#1e3a5f"/>
+                <text x="120" y="16" font-size="8.2" font-weight="800" fill="#1e3a5f">Car A</text>
+                <line x1="26" y1="82" x2="134" y2="30" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2"/>
+                <circle cx="98" cy="47" r="3" fill="#d97706"/>
+                <text x="120" y="42" font-size="8.2" font-weight="800" fill="#d97706">Car B</text>
+                <text x="62" y="95" text-anchor="middle" font-size="8" font-weight="700">1</text>
+                <text x="98" y="95" text-anchor="middle" font-size="8" font-weight="700">2</text>
+                <text x="134" y="95" text-anchor="middle" font-size="8" font-weight="700">3 hr</text>
+                <text x="20" y="61" text-anchor="end" font-size="8" font-weight="700">4</text>
+                <text x="20" y="38" text-anchor="end" font-size="8" font-weight="700">8</text>
+                <text x="20" y="15" text-anchor="end" font-size="8" font-weight="700">12</text>
+              </svg>
+              <div style="flex: 1;">Which car travels faster (has the steeper ray)?</div>
+            </div>
+            <div class="answer-row">Faster car: <span class="ost-box" style="min-width: 64px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">7. Decimal Ratio Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 4px 0;">Oatmeal uses <strong>1.5 cups milk</strong> for every <strong>2 cups oats</strong>. Complete the table.</p>
+            <table class="std-table">
+              <thead><tr><th>Milk (cups)</th><td>1.5</td><td>3</td><td style="width: 38px;"></td><td>6</td></tr></thead>
+              <tbody><tr><th>Oats (cups)</th><td>2</td><td style="height: 21px;"></td><td>6</td><td></td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Spot the True Ratio Table</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin: 0 0 4px 0;">Which set of ordered pairs represents <strong>equivalent ratios</strong>?</p>
+              <div style="display: flex; flex-direction: column; gap: 3px; font-size: 9.2px; padding-left: 4px;">
+                <div><strong>A.</strong> (2, 5), (4, 7), (6, 9)</div>
+                <div><strong>B.</strong> (2, 7), (4, 14), (6, 21)</div>
+                <div><strong>C.</strong> (3, 4), (6, 8), (9, 10)</div>
+                <div><strong>D.</strong> (1, 4), (2, 8), (3, 15)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: DAY 1 — MISCONCEPTIONS & CONSOLIDATED NOTES                 -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 4, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div class="callout-amber" style="font-size: 9.6px; margin-bottom: 9px;">
+          <strong>Top 3 Traps to Avoid:</strong> (1) <strong>Adding</strong> the same number to both columns instead of multiplying/dividing. (2) <strong>Comparing only one column</strong> without making the other column match. (3) <strong>Flipping (<em>x</em>, <em>y</em>)</strong> when plotting on a coordinate grid.
+        </div>
+
+        <div class="section-bar">
+          <span class="section-pill">Spot &amp; Fix</span>
+          <span class="section-heading">Error Analysis — Diagnose and Fix Each Mistake</span>
+        </div>
+
+        <div class="grid-2" style="gap: 10px; margin-bottom: 11px; font-size: 9.5px;">
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">1. Noah's Flawed Ratio Table</span><span class="item-tag">Trap #1</span></div>
+            <table class="std-table" style="margin-bottom: 4px;">
+              <thead><tr><th>Red</th><th>Blue</th></tr></thead>
+              <tbody><tr><td>2</td><td>3</td></tr><tr><td>6</td><td>7</td></tr></tbody>
+            </table>
+            <p style="margin: 0;">Noah added 4 to both columns. Explain why 7 is wrong and find the correct number of Blue for 6 Red.</p>
+            <div class="scratch-area" style="min-height: 28px;">Show work:</div>
+            <div class="answer-row">Correct value: <span class="ost-box"></span> Blue</div>
+          </div>
+
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">2. Tia's Unmatched Columns</span><span class="item-tag">Trap #2</span></div>
+            <p style="margin: 0 0 4px 0;"><strong>Mix A</strong> uses 2 lime : 5 water. <strong>Mix B</strong> uses 3 lime : 7 water. Tia says Mix B is stronger just because 3 is greater than 2. Scale both to <strong>6 lime</strong> to check which mix truly uses less water.</p>
+            <div class="scratch-area" style="min-height: 36px;">Scale Mix A and Mix B to 6 lime:</div>
+            <div class="answer-row">Stronger mix: <span class="ost-box" style="min-width: 68px;"></span></div>
+          </div>
+
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">3. Eli's Flipped Coordinates</span><span class="item-tag">Trap #3</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 155 114" style="width: 128px; flex-shrink: 0;">
+                <line x1="40" y1="10" x2="40" y2="90" stroke="#e2e8f0" stroke-width="1"/>
+                <line x1="54" y1="10" x2="54" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="68" y1="10" x2="68" y2="90" stroke="#e2e8f0" stroke-width="1"/>
+                <line x1="82" y1="10" x2="82" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="96" y1="10" x2="96" y2="90" stroke="#e2e8f0" stroke-width="1"/>
+                <line x1="110" y1="10" x2="110" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="124" y1="10" x2="124" y2="90" stroke="#e2e8f0" stroke-width="1"/>
+                <line x1="138" y1="10" x2="138" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="18" x2="138" y2="18" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="42" x2="138" y2="42" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="66" x2="138" y2="66" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="26" y1="90" x2="144" y2="90" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="26" y1="90" x2="26" y2="6" stroke="#1e3a5f" stroke-width="1.6"/>
+                <text x="54" y="102" text-anchor="middle" font-size="8.2" font-weight="700">2</text>
+                <text x="82" y="102" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+                <text x="110" y="102" text-anchor="middle" font-size="8.2" font-weight="700">6</text>
+                <text x="138" y="102" text-anchor="middle" font-size="8.2" font-weight="700">8</text>
+                <text x="20" y="69" text-anchor="end" font-size="8.2" font-weight="700">2</text>
+                <text x="20" y="45" text-anchor="end" font-size="8.2" font-weight="700">4</text>
+                <text x="20" y="21" text-anchor="end" font-size="8.2" font-weight="700">6</text>
+                <circle cx="110" cy="66" r="4" fill="#dc2626"/>
+                <text x="114" y="60" font-size="8.2" font-weight="800" fill="#dc2626">Wrong</text>
+              </svg>
+              <p style="margin: 0;">Eli tried to plot <strong>(2, 6)</strong> but plotted <strong>(6, 2)</strong>. Plot the correct point <strong>(2, 6)</strong> on the grid and label it <strong>Correct</strong>.</p>
+            </div>
+          </div>
+
+          <div class="card" style="min-height: 184px;">
+            <div class="card-top"><span class="prob-num">4. Broken Pen Table</span><span class="item-tag">Trap #1</span></div>
+            <table class="std-table" style="margin-bottom: 4px;">
+              <thead><tr><th>Packs</th><td>3</td><td>6</td><td>9</td></tr></thead>
+              <tbody><tr><th>Pens</th><td>4</td><td>8</td><td>10</td></tr></tbody>
+            </table>
+            <p style="margin: 0;">Circle the mistake in the table. Explain why 10 is wrong and write the correct number of pens for 9 packs.</p>
+            <div class="scratch-area" style="min-height: 28px;">Show work:</div>
+            <div class="answer-row">Correct value: <span class="ost-box"></span> pens</div>
+          </div>
+        </div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; border: 2px solid #1e3a5f; border-radius: 8px; padding: 10px 12px; background: #f8fafc;">
+          <div style="font-size: 11.2px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; margin-bottom: 8px;">
+            What I Need to Remember <span style="font-weight: 600; text-transform: none; color: #475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex: 1; align-items: stretch;">
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">My Big Idea</div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;">
+                <span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">My Own Table &amp; Graph</div>
+              <div class="dot-grid-box" style="min-height: 150px;"></div>
+            </div>
+            <div class="card" style="padding: 8px 10px; justify-content: flex-start;">
+              <div style="font-size: 10px; font-weight: 800; color: #1e3a5f; margin-bottom: 6px;">Don't Fall For This Trap!</div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px; font-size: 10.5px; color: #1e3a5f; font-weight: 700;">
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display: flex; align-items: flex-end; gap: 5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1          -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 4, Day 2</h1>
+              <p class="page-subtitle">Comparing Ratios Using Tables &amp; Graphs &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 7px;">
+          <div class="section-bar" style="margin-bottom: 4px;">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Comparing Fractions &amp; Quadrant I Coordinate Points</span>
+          </div>
+          <div class="card" style="padding: 6px 10px;">
+            <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; align-items: center; font-size: 9.4px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <div>
+                  <div><strong>1.</strong> Compare using &lt;, &gt;, or =:</div>
+                  <div class="math-line">2/5 &nbsp;<span class="write-line" style="min-width: 24px;"></span>&nbsp; 3/8</div>
+                </div>
+                <div>
+                  <div><strong>2.</strong> Compare using &lt;, &gt;, or =:</div>
+                  <div class="math-line">3/4 &nbsp;<span class="write-line" style="min-width: 24px;"></span>&nbsp; 5/6</div>
+                </div>
+                <div>
+                  <div><strong>3.</strong> Find the missing numerator:</div>
+                  <div class="math-line">3/4 = [ ? ] / 12 &nbsp;(Ans: <span class="write-line" style="min-width: 24px;"></span>)</div>
+                </div>
+                <div>
+                  <div><strong>4.</strong> Find the missing numerator:</div>
+                  <div class="math-line">2/5 = [ ? ] / 15 &nbsp;(Ans: <span class="write-line" style="min-width: 24px;"></span>)</div>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <strong>5.</strong> Coordinates of point <strong>A</strong>: (<span class="write-line" style="min-width: 18px;"></span>, <span class="write-line" style="min-width: 18px;"></span>) &nbsp;|&nbsp; <strong>6.</strong> Plot &amp; label <strong>B (4, 3)</strong> on the grid.
+                </div>
+              </div>
+              <div style="display: flex; justify-content: center;">
+                <svg viewBox="0 0 175 118" style="width: 158px;">
+                  <line x1="49" y1="10" x2="49" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="70" y1="10" x2="70" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="91" y1="10" x2="91" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="112" y1="10" x2="112" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="133" y1="10" x2="133" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="154" y1="10" x2="154" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="10" x2="154" y2="10" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="25" x2="154" y2="25" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="39" x2="154" y2="39" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="54" x2="154" y2="54" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="69" x2="154" y2="69" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="83" x2="154" y2="83" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="28" y1="98" x2="162" y2="98" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <line x1="28" y1="98" x2="28" y2="4" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <text x="49" y="111" text-anchor="middle" font-size="8.2" font-weight="700">1</text>
+                  <text x="70" y="111" text-anchor="middle" font-size="8.2" font-weight="700">2</text>
+                  <text x="91" y="111" text-anchor="middle" font-size="8.2" font-weight="700">3</text>
+                  <text x="112" y="111" text-anchor="middle" font-size="8.2" font-weight="700">4</text>
+                  <text x="133" y="111" text-anchor="middle" font-size="8.2" font-weight="700">5</text>
+                  <text x="154" y="111" text-anchor="middle" font-size="8.2" font-weight="700">6</text>
+                  <text x="20" y="86" text-anchor="end" font-size="8.2" font-weight="700">1</text>
+                  <text x="20" y="72" text-anchor="end" font-size="8.2" font-weight="700">2</text>
+                  <text x="20" y="57" text-anchor="end" font-size="8.2" font-weight="700">3</text>
+                  <text x="20" y="42" text-anchor="end" font-size="8.2" font-weight="700">4</text>
+                  <text x="20" y="28" text-anchor="end" font-size="8.2" font-weight="700">5</text>
+                  <text x="20" y="13" text-anchor="end" font-size="8.2" font-weight="700">6</text>
+                  <circle cx="70" cy="25" r="4" fill="#1e3a5f"/>
+                  <text x="77" y="23" font-size="9" font-weight="800" fill="#1e3a5f">A</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Explicit Bridge -->
+        <div class="callout-navy" style="margin-bottom: 7px; padding: 5px 10px;">
+          <div style="font-size: 9.8px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; margin-bottom: 2px;">2. How This Connects — Common Denominators &amp; Ratio Tables</div>
+          <p style="margin: 0; font-size: 9.4px;">
+            Finding a common denominator to compare fractions works the exact same way as scaling two ratio tables to a matching column. On a Quadrant I graph, equivalent ratios always line up on a straight ray starting at <strong>(0, 0)</strong>.
+          </p>
+        </div>
+
+        <!-- 3. Guided DOK 1 Set (4 Full-Width Roomy Work Boxes) -->
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">3. Guided DOK 1 Set</span>
+            <span class="section-heading">Tables, Plotting &amp; Ratio Comparisons</span>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.4px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">1. Notebook Pricing Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 3px 0;">A school store sells <strong>3 notebooks for $4.50</strong>. Complete the ratio table for 1, 2, and 6 notebooks.</p>
+            <table class="std-table">
+              <thead><tr><th>Notebooks</th><td>1</td><td>2</td><td>3</td><td>6</td></tr></thead>
+              <tbody><tr><th>Cost ($)</th><td style="height: 20px;"></td><td></td><td>$4.50</td><td></td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="work-box" style="flex: 1.25; padding: 6px 10px; font-size: 9.4px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">2. Plot Equivalent Ratios in Quadrant I</span><span class="item-tag">Grid Plotting</span></div>
+            <div style="display: grid; grid-template-columns: 1fr 190px; gap: 10px; align-items: center;">
+              <p style="margin: 0;">Plot the ordered pairs <strong>(1, 2), (2, 4), (3, 6), and (4, 8)</strong> on the coordinate plane, then draw a straight ray starting at <strong>(0, 0)</strong> through all four points.</p>
+              <svg viewBox="0 0 205 112" style="width: 185px;">
+                <line x1="60" y1="8" x2="60" y2="92" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="90" y1="8" x2="90" y2="92" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="120" y1="8" x2="120" y2="92" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="150" y1="8" x2="150" y2="92" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="180" y1="8" x2="180" y2="92" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="30" y1="8" x2="180" y2="8" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="30" y1="25" x2="180" y2="25" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="30" y1="42" x2="180" y2="42" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="30" y1="58" x2="180" y2="58" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="30" y1="75" x2="180" y2="75" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="30" y1="92" x2="188" y2="92" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="30" y1="92" x2="30" y2="4" stroke="#1e3a5f" stroke-width="1.6"/>
+                <text x="60" y="105" text-anchor="middle" font-size="8" font-weight="700">1</text>
+                <text x="90" y="105" text-anchor="middle" font-size="8" font-weight="700">2</text>
+                <text x="120" y="105" text-anchor="middle" font-size="8" font-weight="700">3</text>
+                <text x="150" y="105" text-anchor="middle" font-size="8" font-weight="700">4</text>
+                <text x="180" y="105" text-anchor="middle" font-size="8" font-weight="700">5</text>
+                <text x="22" y="78" text-anchor="end" font-size="8" font-weight="700">2</text>
+                <text x="22" y="61" text-anchor="end" font-size="8" font-weight="700">4</text>
+                <text x="22" y="45" text-anchor="end" font-size="8" font-weight="700">6</text>
+                <text x="22" y="28" text-anchor="end" font-size="8" font-weight="700">8</text>
+                <text x="22" y="11" text-anchor="end" font-size="8" font-weight="700">10</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.4px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">3. Comparing Two Dough Recipes</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;"><strong>Recipe A</strong> uses 4 cups flour to 6 cups water. <strong>Recipe B</strong> uses 6 cups flour to 9 cups water. Scale both to <strong>12 cups flour</strong>. How many cups of water does each use, and are they equivalent?</p>
+            <div class="answer-row">Recipe A: <span class="ost-box" style="min-width: 36px; height: 19px;"></span> cups &nbsp;|&nbsp; Recipe B: <span class="ost-box" style="min-width: 36px; height: 19px;"></span> cups &nbsp;|&nbsp; Equivalent? YES / NO</div>
+          </div>
+
+          <div class="work-box" style="flex: 1; padding: 6px 10px; font-size: 9.4px;">
+            <div class="card-top" style="margin-bottom: 2px;"><span class="prob-num">4. Comparing Two Printers</span><span class="item-tag">Table Comparison</span></div>
+            <p style="margin: 0;"><strong>Printer A</strong> prints <strong>15 pages in 3 minutes</strong>. <strong>Printer B</strong> prints <strong>28 pages in 6 minutes</strong>. Scale Printer A to 6 minutes. Which printer is faster?</p>
+            <div class="scratch-area" style="min-height: 22px; margin: 2px 0;">Show work:</div>
+            <div class="answer-row">Faster printer: <span class="ost-box" style="min-width: 68px; height: 19px;"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (2-COLUMN CARDS)  -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 4, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice &middot; OST-Style Items</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; font-size: 9.5px;">
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">1. Hot Cocoa Comparison</span><span class="item-tag">Table Comparison</span></div>
+            <p style="margin: 0;"><strong>Cocoa A</strong> uses 2 tbsp powder : 6 oz milk. <strong>Cocoa B</strong> uses 3 tbsp powder : 10 oz milk. Scale both to <strong>6 tbsp powder</strong>. Which mix is more chocolatey?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">More chocolatey: <span class="ost-box" style="min-width: 68px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">2. Walking Speed Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 4px 0;">A hiker walks <strong>2.5 miles every 1 hour</strong>. Complete the ratio table.</p>
+            <table class="std-table">
+              <thead><tr><th>Hours</th><td>1</td><td>2</td><td>3</td><td>4</td></tr></thead>
+              <tbody><tr><th>Miles</th><td>2.5</td><td style="height: 21px;"></td><td></td><td></td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">3. Comparing Two Cyclists</span><span class="item-tag">Graph Reading</span></div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <svg viewBox="0 0 152 96" style="width: 130px; flex-shrink: 0;">
+                <line x1="68" y1="10" x2="68" y2="76" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="112" y1="10" x2="112" y2="76" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="24" y1="10" x2="128" y2="10" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="24" y1="32" x2="128" y2="32" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="24" y1="54" x2="128" y2="54" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="24" y1="76" x2="136" y2="76" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="24" y1="76" x2="24" y2="6" stroke="#1e3a5f" stroke-width="1.6"/>
+                <line x1="24" y1="76" x2="112" y2="21" stroke="#1e3a5f" stroke-width="2"/>
+                <circle cx="112" cy="21" r="3" fill="#1e3a5f"/>
+                <text x="118" y="21" font-size="8" font-weight="800" fill="#1e3a5f">Bike A</text>
+                <line x1="24" y1="76" x2="112" y2="43" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2"/>
+                <circle cx="112" cy="43" r="3" fill="#d97706"/>
+                <text x="118" y="45" font-size="8" font-weight="800" fill="#d97706">Bike B</text>
+                <text x="68" y="88" text-anchor="middle" font-size="8" font-weight="700">1</text>
+                <text x="112" y="88" text-anchor="middle" font-size="8" font-weight="700">2 hr</text>
+                <text x="18" y="57" text-anchor="end" font-size="8" font-weight="700">4</text>
+                <text x="18" y="35" text-anchor="end" font-size="8" font-weight="700">8</text>
+                <text x="18" y="13" text-anchor="end" font-size="8" font-weight="700">12</text>
+              </svg>
+              <div style="flex: 1;">How many miles does <strong>Bike A</strong> travel in 2 hours (point is halfway between 8 and 12)? Which bike is faster?</div>
+            </div>
+            <div class="answer-row"><span class="ost-box" style="min-width: 34px;"></span> mi &nbsp;|&nbsp; Faster: <span class="ost-box" style="min-width: 50px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Ordered Pairs for 3 : 4</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin: 0 0 5px 0;">Select <strong>all</strong> ordered pairs that lie on the graph for the ratio <strong>3 : 4</strong>.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding-left: 4px;">
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;(6, 8)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;(4, 3)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;(9, 12)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;(15, 20)</div>
+                <div style="display: flex; align-items: center;"><span class="checkbox-sq"></span><strong>E.</strong>&nbsp;(7, 8)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">5. School Supplies Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin: 0 0 4px 0;">A kit has <strong>4 pencils</strong> for every <strong>6 erasers</strong>. Complete the ratio table.</p>
+            <table class="std-table">
+              <thead><tr><th>Pencils</th><td>2</td><td>4</td><td>8</td><td>12</td></tr></thead>
+              <tbody><tr><th>Erasers</th><td style="height: 21px;"></td><td>6</td><td></td><td></td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">6. Orange Juice Comparison</span><span class="item-tag">Table Comparison</span></div>
+            <p style="margin: 0;"><strong>Mix 1</strong> uses 2 cans concentrate : 3 cans water. <strong>Mix 2</strong> uses 3 cans concentrate : 5 cans water. Scale both to <strong>6 cans concentrate</strong>. Which mix tastes stronger?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Stronger mix: <span class="ost-box" style="min-width: 68px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-top"><span class="prob-num">7. Running Time</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin: 0;">A runner runs <strong>4 miles in 30 minutes</strong>. At this same rate, how many minutes does it take the runner to run <strong>6 miles</strong>?</p>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row"><span class="ost-box"></span> minutes</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Reading Steepness</span><span class="item-tag">Inline Choice</span></div>
+              <p style="margin: 4px 0 6px 0; line-height: 1.55;">Circle the correct word to complete the sentence:</p>
+              <p style="margin: 0; line-height: 1.6;">On a Quadrant I graph showing <strong>Minutes (<em>x</em>)</strong> and <strong>Pages Read (<em>y</em>)</strong>, a steeper ray from (0, 0) means reading <strong>[ more / fewer ]</strong> pages per minute.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & SPIRAL REVIEW   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 4, Day 3</h1>
+              <p class="page-subtitle">Comparing Ratios Using Tables &amp; Graphs &middot; Guided DOK 2, Quick Check &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">1. Guided DOK 2 Application</span>
+            <span class="section-heading">Comparing Ratios Using Tables &amp; Graphs</span>
+          </div>
+
+          <div class="work-box" style="font-size: 9.4px;">
+            <div class="card-top"><span class="prob-num">1. Smoothie Taste Test</span><span class="item-tag">DOK 2 &middot; Table Comparison</span></div>
+            <p style="margin: 0;"><strong>Berry Blast</strong> uses <strong>3 cups berries : 4 cups yogurt</strong>. <strong>Triple Berry</strong> uses <strong>5 cups berries : 6 cups yogurt</strong>. <strong>Step 1:</strong> Scale both recipes to <strong>12 cups of yogurt</strong>. <strong>Step 2:</strong> Compare which smoothie has more cups of berries.</p>
+            <div class="scratch-area" style="min-height: 36px;">Show both scaled ratios to 12 cups of yogurt:</div>
+            <div class="answer-row">More berry-flavored: <span class="ost-box" style="min-width: 84px;"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size: 9.4px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Two Savings Plans</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin: 0;"><strong>Plan A</strong> saves <strong>$4 every 2 weeks</strong>. <strong>Plan B</strong> saves <strong>$9 every 3 weeks</strong>. <strong>Step 1:</strong> Find the total saved in each plan after <strong>6 weeks</strong>. <strong>Step 2:</strong> Find how many more dollars Plan B saves than Plan A after 6 weeks.</p>
+            <div class="scratch-area" style="min-height: 36px;">Plan A at 6 weeks vs. Plan B at 6 weeks:</div>
+            <div class="answer-row">Plan B saves $<span class="ost-box" style="min-width: 44px;"></span> more than Plan A</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In Your Fluency Points</span>
+          </div>
+          <div class="grid-2" style="gap: 7px; font-size: 9.3px;">
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>1.</strong> Find the missing value so the ratios are equivalent:</div>
+              <div class="math-line">5 : 8 = 15 : [ ? ]</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span></div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>2.</strong> Write the ordered pair (<em>x</em>, <em>y</em>) for <strong>4 cups sugar (<em>x</em>)</strong> and <strong>10 cups flour (<em>y</em>)</strong>:</div>
+              <div class="answer-row">(<span class="ost-box" style="min-width: 28px; height: 19px;"></span>, <span class="ost-box" style="min-width: 28px; height: 19px;"></span>)</div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>3.</strong> Which ratio gives more scoops per 6 cups of water: <strong>3 : 6</strong> or <strong>4 : 6</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="min-width: 56px; height: 19px;"></span></div>
+            </div>
+            <div class="card" style="padding: 5px 9px;">
+              <div><strong>4.</strong> Every Quadrant I graph of equivalent ratios forms a straight ray starting at what point?</div>
+              <div class="answer-row">(<span class="ost-box" style="min-width: 28px; height: 19px;"></span>, <span class="ost-box" style="min-width: 28px; height: 19px;"></span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 1–3 — 4 Explicit OST-Style Items with Outside-Edge Net!) -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 1–3 Review — Area, Surface Area Nets &amp; Equivalent Ratios</span>
+          </div>
+          <div class="grid-2" style="gap: 8px; flex: 1; font-size: 9.2px;">
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W1 (6.G.1):</strong> A right triangle has perpendicular legs of <strong>12 cm</strong> and <strong>7 cm</strong>. What is its area?</div>
+              <div class="scratch-area" style="min-height: 22px;">Show work:</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> cm&sup2;</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div style="display: flex; gap: 7px; align-items: center;">
+                <svg viewBox="0 0 156 80" style="width: 126px; flex-shrink: 0;">
+                  <rect x="46" y="14" width="34" height="14" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="24" y="28" width="22" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="46" y="28" width="34" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="80" y="28" width="22" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="102" y="28" width="34" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="46" y="52" width="34" height="14" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <text x="63" y="10" text-anchor="middle" font-size="8" font-weight="700">6 ft</text>
+                  <text x="85" y="24" text-anchor="start" font-size="8" font-weight="700">2 ft</text>
+                  <text x="19" y="43" text-anchor="end" font-size="8" font-weight="700">4 ft</text>
+                  <text x="35" y="64" text-anchor="middle" font-size="8" font-weight="700">2 ft</text>
+                </svg>
+                <div style="flex: 1;"><strong>W2 (6.G.4):</strong> Find the surface area of the prism from its net.</div>
+              </div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> sq ft</div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W3-A (6.RP.1):</strong> A jar has <strong>5 blue marbles</strong> and <strong>7 yellow marbles</strong>. What is the ratio of blue marbles to <strong>total marbles</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="min-width: 32px; height: 19px;"></span> : <span class="ost-box" style="min-width: 32px; height: 19px;"></span></div>
+            </div>
+            <div class="card" style="padding: 6px 9px;">
+              <div><strong>W3-B (6.RP.3a):</strong> A recipe uses <strong>3 eggs</strong> for every <strong>5 cups of flour</strong>. How many eggs are needed for <strong>15 cups of flour</strong>?</div>
+              <div class="answer-row"><span class="ost-box" style="height: 19px;"></span> eggs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 4, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Ohio Standard: 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+          <div class="section-bar" style="margin-bottom: 0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Comparing Ratios in Real-World Contexts</span>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">1. Comparing Two Teal Paint Mixes</span><span class="item-tag">DOK 2 &middot; Table Comparison</span></div>
+            <p style="margin: 0;"><strong>Teal A</strong> mixes <strong>4 parts blue</strong> with <strong>6 parts green</strong>. <strong>Teal B</strong> mixes <strong>6 parts blue</strong> with <strong>8 parts green</strong>. Scale both mixes to <strong>12 parts blue</strong>. Which mix is greener (has more green per 12 parts blue)?</p>
+            <div class="scratch-area" style="min-height: 46px;">Show both scaled ratios to 12 parts blue:</div>
+            <div class="answer-row">Greener mix: <span class="ost-box" style="min-width: 72px;"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Two Data Plans</span><span class="item-tag">DOK 2 &middot; Comparison</span></div>
+            <p style="margin: 0;"><strong>Plan X</strong> costs <strong>$18 for 3 GB</strong> of data. <strong>Plan Y</strong> costs <strong>$28 for 4 GB</strong> of data. Compare the cost of both plans for <strong>12 GB</strong> (or <strong>6 GB</strong>). Which plan is cheaper for 6 GB, and by how many dollars?</p>
+            <div class="scratch-area" style="min-height: 46px;">Find the cost of 6 GB for each plan and subtract:</div>
+            <div class="answer-row">Cheaper plan: <span class="ost-box" style="min-width: 64px;"></span> by $<span class="ost-box" style="min-width: 40px;"></span></div>
+          </div>
+
+          <div class="work-box" style="font-size: 9.5px;">
+            <div class="card-top"><span class="prob-num">3. Comparing Two Riders from Ordered Pairs</span><span class="item-tag">DOK 2 &middot; Rate Difference</span></div>
+            <p style="margin: 0;">On a distance-time graph starting at (0, 0), <strong>Rider A</strong> passes through <strong>(4 hours, 32 miles)</strong> and <strong>Rider B</strong> passes through <strong>(4 hours, 24 miles)</strong>. How many more miles per hour does Rider A travel than Rider B?</p>
+            <div class="scratch-area" style="min-height: 42px;">Find each rider's miles per 1 hour, then subtract:</div>
+            <div class="answer-row"><span class="ost-box"></span> miles per hour faster</div>
+          </div>
+        </div>
+
+        <!-- MANDATORY DOK 3 STRATEGIC THINKING SECTION (Mirrors Ohio DOK 3 p. 8 "Identifying and Comparing Ratios") -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+            <span class="section-heading">Comparing Ratios, Justifying Choices &amp; Creating Valid Alternatives</span>
+          </div>
+          <div class="callout-dok3" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; font-size: 9.4px;">
+            <div class="card-top">
+              <span class="prob-num" style="color: #7c2d12;">4. Zachariah's Sandwich Shop Pricing</span>
+              <span class="item-tag" style="background: #ffedd5; border-color: #fdba74; color: #7c2d12;">DOK 3 &middot; Justify &amp; Multiple Solutions</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 155px 1fr; gap: 11px; align-items: start; margin-bottom: 5px;">
+              <table class="std-table" style="background: #ffffff;">
+                <thead><tr><th>Sandwiches</th><th>Cost ($)</th></tr></thead>
+                <tbody><tr><td>3</td><td>21</td></tr><tr><td>5</td><td>35</td></tr><tr><td>8</td><td>56</td></tr></tbody>
+              </table>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <p style="margin: 0;"><strong>Part A:</strong> Enter a number in the box to show the current ratio of sandwiches to cost: <strong>1 sandwich : $<span class="ost-box" style="min-width: 34px; height: 19px;"></span></strong></p>
+                <p style="margin: 0;"><strong>Part B:</strong> Zachariah decides to <strong>reduce the price</strong> of each sandwich. Circle which ratio could be the new ratio of sandwiches to cost: &nbsp;<strong>A. 1 : 11</strong> &nbsp;|&nbsp; <strong>B. 2 : 11</strong> &nbsp;|&nbsp; <strong>C. 2 : 16</strong> &nbsp;|&nbsp; <strong>D. 9 : 63</strong></p>
+                <p style="margin: 0;"><strong>Part C (Explain &amp; Justify):</strong> Justify why your choice in Part B is a lower price per sandwich than all three other options. Then create <strong>one more valid ratio</strong> Zachariah could use for a reduced price and explain why it works.</p>
+              </div>
+            </div>
+            <div style="background: #ffffff; border: 1.25px solid #fdba74; border-radius: 6px; padding: 6px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: TEACHER ANSWER KEY (PAGES 1–4)                              -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 4 (Pages 1–4)</div>
+          </div>
+          <span class="std-badge" style="background: #ffffff;">Ohio Standard: 6.RP.3a</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It &amp; 2. Draw It:</strong> Batch A: (2, 6), (4, 12), <strong>(6, 18)</strong>. Batch B: (3, 8), <strong>(6, 16)</strong>, <strong>(9, 24)</strong>. At 6 scoops, Batch B uses 16 cups water vs. 18 cups, so <strong>Batch B is stronger</strong>.</li>
+            <li><strong>3. Define It:</strong> (1) <strong>same</strong> (or matching); (2) <strong>(<em>x</em>, <em>y</em>)</strong>.</li>
+            <li><strong>4. Do It:</strong> 1) <strong>Paint A</strong> &nbsp;|&nbsp; 2) Mix X scaled = 6 red : 8 white &rarr; <strong>Mix X</strong> is darker red &nbsp;|&nbsp; 3) <strong>4</strong> hr earns <strong>$12</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Flour: 5, <strong>10, 15, 25</strong>. &nbsp;|&nbsp; <strong>2.</strong> (1, 3), <strong>(2, 6), (3, 9), (4, 12)</strong>. &nbsp;|&nbsp; <strong>3.</strong> <strong>A, C, E</strong>.</li>
+            <li><strong>4.</strong> <strong>Store A</strong> ($3.00 &lt; $3.50 for 4 apples). &nbsp;|&nbsp; <strong>5.</strong> Team X = 6/10 vs. Team Y = 7/10 &rarr; <strong>Team Y</strong>.</li>
+            <li><strong>6.</strong> <strong>Car A</strong> (4 mi/hr vs. 3 mi/hr). &nbsp;|&nbsp; <strong>7.</strong> Milk: <strong>4.5</strong>; Oats: <strong>4, 8</strong>. &nbsp;|&nbsp; <strong>8.</strong> <strong>B</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1. Noah:</strong> Adding 4 breaks the ratio; 2 &times; 3 = 6, so 3 &times; 3 = <strong>9 Blue</strong>.</li>
+            <li><strong>2. Tia:</strong> Mix A = 6 lime : 15 water; Mix B = 6 lime : 14 water. <strong>Mix B</strong> is stronger (less water per 6 lime).</li>
+            <li><strong>3. Eli:</strong> Correct point plotted at <strong>(2, 6)</strong> (2 right, 6 up).</li>
+            <li><strong>4. Broken Table:</strong> 3 &times; 3 = 9 packs, so 4 &times; 3 = <strong>12 pens</strong> (not 10).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> 1) <strong>&gt;</strong> (16/40 &gt; 15/40) &nbsp;|&nbsp; 2) <strong>&lt;</strong> (9/12 &lt; 10/12) &nbsp;|&nbsp; 3) <strong>9</strong> &nbsp;|&nbsp; 4) <strong>6</strong> &nbsp;|&nbsp; 5) <strong>(2, 5)</strong> &nbsp;|&nbsp; 6) Point B plotted at (4, 3).</li>
+            <li><strong>Guided DOK 1:</strong> 1) Cost: <strong>$1.50, $3.00</strong>, $4.50, <strong>$9.00</strong> &nbsp;|&nbsp; 2) Ray through (0,0), (1,2), (2,4), (3,6), (4,8) &nbsp;|&nbsp; 3) Recipe A = <strong>18</strong> cups, Recipe B = <strong>18</strong> cups; <strong>YES</strong> &nbsp;|&nbsp; 4) Printer A = 30 pages in 6 min &gt; 28 pages &rarr; <strong>Printer A</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4 Teacher Answer Key</span>
+        <span>Key Page 1 of 2 (Page 8)</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 9: TEACHER ANSWER KEY (PAGES 5–7 + DOK 3 RUBRIC)               -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page last-visible" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 4 (Pages 5–7 &amp; DOK 3 Rubric)</div>
+          </div>
+          <span class="std-badge" style="background: #ffffff;">Ohio Standard: 6.RP.3a</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> Cocoa A = 6 : 18 vs. Cocoa B = 6 : 20 &rarr; <strong>Cocoa A</strong> (less milk per 6 tbsp). &nbsp;|&nbsp; <strong>2.</strong> Miles: 2.5, <strong>5, 7.5, 10</strong>.</li>
+            <li><strong>3.</strong> <strong>10 mi</strong>; <strong>Bike A</strong>. &nbsp;|&nbsp; <strong>4.</strong> <strong>A, C, D</strong>. &nbsp;|&nbsp; <strong>5.</strong> Erasers: <strong>3</strong>, 6, <strong>12, 18</strong>.</li>
+            <li><strong>6.</strong> Mix 1 = 6 : 9 vs. Mix 2 = 6 : 10 &rarr; <strong>Mix 1</strong>. &nbsp;|&nbsp; <strong>7.</strong> 2 mi = 15 min &rarr; 6 mi = <strong>45 minutes</strong>. &nbsp;|&nbsp; <strong>8.</strong> <strong>more</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Spiral Review</h3>
+          <ul class="key-list">
+            <li><strong>1. Smoothie:</strong> Berry Blast = 9 : 12; Triple Berry = 10 : 12 &rarr; <strong>Triple Berry</strong>.</li>
+            <li><strong>2. Savings Plans:</strong> Plan A at 6 wk = $12; Plan B at 6 wk = $18 &rarr; Plan B saves <strong>$6 more</strong>.</li>
+            <li><strong>Quick Check:</strong> 1) <strong>24</strong> &nbsp;|&nbsp; 2) <strong>(4, 10)</strong> &nbsp;|&nbsp; 3) <strong>4 : 6</strong> &nbsp;|&nbsp; 4) <strong>(0, 0)</strong>.</li>
+            <li><strong>Spiral Review:</strong> W1: &frac12; &times; 12 &times; 7 = <strong>42 cm&sup2;</strong> &nbsp;|&nbsp; W2: 2(24)+2(12)+2(8) = <strong>88 sq ft</strong> &nbsp;|&nbsp; W3-A: <strong>5 : 12</strong> &nbsp;|&nbsp; W3-B: <strong>9 eggs</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 Application</h3>
+          <ul class="key-list">
+            <li><strong>1. Teal Paint:</strong> Teal A = 12 blue : 18 green; Teal B = 12 blue : 16 green &rarr; <strong>Teal A</strong> is greener.</li>
+            <li><strong>2. Data Plans:</strong> Plan X = $6/GB ($36 for 6 GB); Plan Y = $7/GB ($42 for 6 GB) &rarr; <strong>Plan X</strong> is cheaper by <strong>$6</strong>.</li>
+            <li><strong>3. Bike Riders:</strong> Rider A = 32 &divide; 4 = 8 mph; Rider B = 24 &divide; 4 = 6 mph &rarr; <strong>2 miles per hour faster</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color: #9a3412; background: #fff7ed;">
+          <h3 style="color: #7c2d12; border-bottom-color: #fdba74;">Page 7 — DOK 3 Strategic Thinking Exemplar &amp; Rubric (#4)</h3>
+          <ul class="key-list">
+            <li><strong>DOK 3 Descriptor Alignment:</strong> Webb/Hess Level 3 <em>(b) Explain thinking when more than one response is possible</em> &amp; <em>(k) Solve a multiple-step problem and provide support with a mathematical explanation that justifies the answer</em>.</li>
+            <li><strong>Part A:</strong> 21 &divide; 3 = <strong>$7</strong> (1 sandwich : $7). &nbsp;|&nbsp; <strong>Part B:</strong> <strong>B (2 : 11)</strong>.</li>
+            <li><strong>Part C Exemplar Justification:</strong> At the current rate of $7 per sandwich, 2 sandwiches cost $14. Choice B (2 : 11) means 2 sandwiches cost $11, or <strong>$5.50 per sandwich</strong>, which is less than $7. By contrast, A is $11/sandwich (higher), C is $8/sandwich (higher), and D (9 : 63 = 1 : 7) is the exact same $7/sandwich price.</li>
+            <li><strong>Valid Alternative Reduced-Price Ratios:</strong> Any ratio <em>a : b</em> where <em>b/a</em> &lt; 7 (e.g., <strong>1 : 6</strong>, <strong>2 : 12</strong>, <strong>3 : 18</strong>, or <strong>2 : 13</strong>) because the cost per sandwich is under $7.</li>
+            <li><strong>Scoring Rubric (2 pts):</strong> <strong>2 pts</strong> = Correct Part A (7), Part B (B), clear comparison justifying B against A/C/D, and valid alternative ratio. <strong>1 pt</strong> = Correct Parts A &amp; B with incomplete justification or missing alternative ratio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 4 Teacher Answer Key</span>
+        <span>Key Page 2 of 2 (Page 9)</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateKeyVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach((el) => el.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateKeyVisibility);
+      updateKeyVisibility();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 5: Part-Part-Whole Ratios &amp; Tape Diagrams (6.RP.1, 6.RP.3a)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line {
+      font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Fixed Toolbar -->
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 5: Part-Part-Whole Ratios &amp; Tape Diagrams (6.RP.1, 6.RP.3a)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH (DISCUSS, DRAW, DEFINE, DO)       -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 5, Day 1</h1>
+              <p class="page-subtitle">Part-Part-Whole Ratios &amp; Tape Diagrams &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Fruit Punch Tape Diagram</span>
+          </div>
+          <div class="card" style="padding: 8px 10px; margin-bottom: 5px;">
+            <div style="display:grid; grid-template-columns: 1.1fr 1.35fr; gap: 12px; align-items: center;">
+              <div style="font-size: 9.9px;">
+                <p style="margin: 0 0 5px 0;">A fruit punch recipe mixes <strong>orange juice</strong> and <strong>pineapple juice</strong> in a ratio of <strong>2 : 3</strong>. The class makes a total of <strong>35 cups</strong> of fruit punch.</p>
+                <p style="margin: 0;">Look at the tape diagram. How many equal boxes represent the <strong>entire 35 cups</strong>?</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 330 88" style="width:100%; max-width:325px;">
+                  <!-- Orange juice: 2 boxes -->
+                  <text x="8" y="25" font-size="9.5" font-weight="700" fill="#1e3a5f">Orange</text>
+                  <rect x="68" y="10" width="44" height="22" fill="#fed7aa" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <rect x="112" y="10" width="44" height="22" fill="#fed7aa" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Pineapple juice: 3 boxes -->
+                  <text x="8" y="55" font-size="9.5" font-weight="700" fill="#1e3a5f">Pineapple</text>
+                  <rect x="68" y="40" width="44" height="22" fill="#fef08a" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <rect x="112" y="40" width="44" height="22" fill="#fef08a" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <rect x="156" y="40" width="44" height="22" fill="#fef08a" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Total bracket on right -->
+                  <path d="M 212 10 L 222 10 L 222 62 L 212 62" fill="none" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <line x1="222" y1="36" x2="232" y2="36" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <text x="237" y="34" font-size="9.5" font-weight="800" fill="#1e3a5f">Total:</text>
+                  <text x="237" y="47" font-size="9.5" font-weight="800" fill="#1e3a5f">35 cups</text>
+                  <text x="134" y="79" text-anchor="middle" font-size="8.6" font-weight="600" fill="#475569">Every box in a tape diagram holds the exact same amount.</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; flex-direction:column; gap:4px; margin-bottom:4px;">
+            <div style="display:flex; align-items:flex-end; gap:6px;">
+              <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+              <span class="full-write-line" style="height:14px;"></span>
+              <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+              <span class="full-write-line" style="height:14px;"></span>
+            </div>
+          </div>
+          <div class="callout-amber" style="font-size:9.1px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) How many total equal boxes are shown? (2) If 5 equal boxes equal 35 cups, how many cups go inside <strong>each box</strong>? (3) How many cups of orange juice and pineapple juice are used?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Fill the Tape Diagram &amp; Complete the Part-Part-Whole Table</span>
+          </div>
+          <div class="card" style="padding: 8px 10px;">
+            <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap: 12px; align-items: center;">
+              <div style="font-size:9.6px;">
+                <p style="margin:0 0 6px 0;"><strong>1.</strong> A trail mix has a ratio of <strong>3 parts pretzels</strong> to <strong>1 part peanuts</strong>. Write the value inside each box if the total batch is <strong>24 ounces</strong>.</p>
+                <svg viewBox="0 0 300 72" style="width:100%; max-width:295px;">
+                  <text x="6" y="24" font-size="9.2" font-weight="700" fill="#1e3a5f">Pretzels</text>
+                  <rect x="64" y="8" width="46" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="110" y="8" width="46" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <rect x="156" y="8" width="46" height="22" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="6" y="54" font-size="9.2" font-weight="700" fill="#1e3a5f">Peanuts</text>
+                  <rect x="64" y="38" width="46" height="22" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <path d="M 212 8 L 220 8 L 220 60 L 212 60" fill="none" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <text x="228" y="38" font-size="9.5" font-weight="800" fill="#1e3a5f">24 oz total</text>
+                </svg>
+                <div class="math-line" style="font-size:9.6px;">Each box = <span class="write-line" style="min-width:34px;"></span> oz &nbsp;|&nbsp; Pretzels = <span class="write-line" style="min-width:34px;"></span> oz &nbsp;|&nbsp; Peanuts = <span class="write-line" style="min-width:34px;"></span> oz</div>
+              </div>
+              <div style="font-size:9.5px;">
+                <p style="margin:0 0 5px 0;"><strong>2.</strong> Complete the <strong>Part-Part-Whole table</strong> for the same <strong>3 : 1</strong> trail mix ratio.</p>
+                <table class="std-table">
+                  <thead>
+                    <tr><th>Pretzels (oz)</th><th>Peanuts (oz)</th><th>Total Mix (oz)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>3</td><td>1</td><td>4</td></tr>
+                    <tr><td>6</td><td>2</td><td style="height:20px;"></td></tr>
+                    <tr><td>12</td><td style="height:20px;"></td><td>16</td></tr>
+                    <tr><td style="height:20px;"></td><td>6</td><td>24</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">To find the value of <strong>one box</strong> in a tape diagram, divide the <span class="write-line" style="width:65px;"></span> by the total number of equal boxes.</p>
+              <p style="margin:0;">A <strong>part-to-whole</strong> ratio compares one part to the <span class="write-line" style="width:65px;"></span> of all parts combined.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.3px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.8px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Part-to-Part Ratio:</strong> Compares one part of a group to another part (example: 2 orange to 3 pineapple).</p>
+              <p style="margin:0;"><strong>Part-to-Whole Ratio:</strong> Compares one part to the entire total (example: 2 orange to 5 total parts).</p>
+              <p style="margin:0;"><strong>Tape Diagram:</strong> Equal-size rectangular boxes that model a ratio and its total visually.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Part-Part-Whole Problems</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Classroom Library</div>
+                <p style="margin:3px 0 4px 0;">A bin holds <strong>4 comic books</strong> and <strong>7 mystery books</strong>. Write the ratio of <strong>comic books to total books</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+              <div class="answer-row">Ratio: <span class="ost-box"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Using a Tape Diagram</div>
+                <p style="margin:3px 0 4px 0;">A class has <strong>20 students</strong> in a ratio of <strong>2 boys to 3 girls</strong> (5 total boxes). Find the value of 1 box and the number of girls.</p>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+              <div class="answer-row">1 box = <span class="write-line" style="min-width:28px;"></span> &nbsp;|&nbsp; Girls = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE (6 CARDS)      -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 5, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Part-Part-Whole Ratios &amp; Tape Diagrams &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10.1px;">
+
+          <!-- #1 OST-Style Part-to-Whole Multiple Choice -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Flower Garden</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 6px 0;">Hannah planted <strong>2 daisies</strong>, <strong>3 sunflowers</strong>, and <strong>4 tulips</strong>. What is the ratio of <strong>daisies to the total number of flowers</strong>?</p>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; padding-left:4px; margin:4px 0;">
+              <div><strong>A.</strong> 2 : 3</div>
+              <div><strong>B.</strong> 2 : 4</div>
+              <div><strong>C.</strong> 2 : 7</div>
+              <div><strong>D.</strong> 2 : 9</div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #2 Whole-to-Part Equation Response -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Marker Box</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 6px 0;">A box of markers holds <strong>5 blue markers</strong> and <strong>7 black markers</strong>. Write the ratio of <strong>all markers to blue markers</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:58px;">Show your work:</div>
+            <div class="answer-row">Ratio: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #3 SVG Tape Diagram (Oats & Raisins — 100% unambiguous!) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Granola Mix</span><span class="item-tag">Tape Diagram</span></div>
+              <p style="margin:0 0 4px 0;">Each equal box in the tape diagram represents <strong>5 cups</strong>. What is the <strong>total number of cups</strong> of granola mix?</p>
+              <svg viewBox="0 0 260 58" style="width:100%; max-width:250px; margin:2px auto;">
+                <text x="4" y="20" font-size="8.8" font-weight="700" fill="#1e3a5f">Oats</text>
+                <rect x="52" y="6" width="44" height="19" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="74" y="19" text-anchor="middle" font-size="8.6" font-weight="700">5 c</text>
+                <text x="4" y="45" font-size="8.8" font-weight="700" fill="#1e3a5f">Raisins</text>
+                <rect x="52" y="31" width="44" height="19" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="96" y="31" width="44" height="19" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="140" y="31" width="44" height="19" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="74" y="44" text-anchor="middle" font-size="8.6" font-weight="700">5 c</text>
+                <text x="118" y="44" text-anchor="middle" font-size="8.6" font-weight="700">5 c</text>
+                <text x="162" y="44" text-anchor="middle" font-size="8.6" font-weight="700">5 c</text>
+              </svg>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Show your work:</div>
+            <div class="answer-row">Total = <span class="ost-box"></span> cups</div>
+          </div>
+
+          <!-- #4 SVG Tape Diagram Finding One Part -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. School Band</span><span class="item-tag">Tape Diagram</span></div>
+              <p style="margin:0 0 4px 0;">There are <strong>30 students</strong> total in band. Use the tape diagram to find how many students play <strong>brass</strong>.</p>
+              <svg viewBox="0 0 275 58" style="width:100%; max-width:265px; margin:2px auto;">
+                <text x="4" y="20" font-size="8.6" font-weight="700" fill="#1e3a5f">Brass</text>
+                <rect x="64" y="6" width="38" height="19" fill="#fde68a" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="102" y="6" width="38" height="19" fill="#fde68a" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="4" y="45" font-size="8.6" font-weight="700" fill="#1e3a5f">Woodwind</text>
+                <rect x="64" y="31" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="102" y="31" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="140" y="31" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <path d="M 186 6 L 194 6 L 194 50 L 186 50" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+                <text x="200" y="31" font-size="8.8" font-weight="800" fill="#1e3a5f">30 total</text>
+              </svg>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Show your work:</div>
+            <div class="answer-row">Brass = <span class="ost-box"></span> students</div>
+          </div>
+
+          <!-- #5 Part-Part-Whole Table Fill-In -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Green Paint Mixture</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 5px 0;">Green paint uses <strong>2 cups blue</strong> to <strong>3 cups yellow</strong>. Complete the missing values in the table.</p>
+              <table class="std-table">
+                <thead><tr><th>Blue (c)</th><th>Yellow (c)</th><th>Total Paint (c)</th></tr></thead>
+                <tbody>
+                  <tr><td>2</td><td>3</td><td>5</td></tr>
+                  <tr><td>6</td><td style="height:21px;"></td><td>15</td></tr>
+                  <tr><td style="height:21px;"></td><td>12</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+          </div>
+
+          <!-- #6 Select All That Apply -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Fruit Basket Ratios</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 6px 0;">A basket has <strong>6 red apples</strong> and <strong>9 green apples</strong>. Select <strong>all</strong> true statements.</p>
+              <div style="display:flex; flex-direction:column; gap:5px; font-size:9.6px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;Ratio of red apples to green apples is 6 : 9.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;Ratio of red apples to total apples is 6 : 15.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;Ratio of green apples to total apples is 9 : 6.</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;For every 2 red apples, there are 5 total apples.</div>
+              </div>
+            </div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES      -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 5, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Writing a <strong>part-to-part</strong> ratio when the question asks for a <strong>part-to-whole</strong> ratio. (2) Dividing the total by only <strong>one part's boxes</strong> instead of <strong>all boxes</strong>. (3) Putting <strong>different values</strong> inside equal-size boxes of a tape diagram.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Part-to-Part vs. Part-to-Whole</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">A jar has <strong>4 blue marbles</strong> and <strong>7 yellow marbles</strong>. Maya wrote <strong>4 : 7</strong> as the ratio of blue marbles to <strong>total marbles</strong>. Explain her error and write the correct ratio.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Explain:</div>
+              <div class="answer-row">Correct ratio: <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Dividing by One Part Only</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">There are <strong>24 pets</strong> total in a ratio of <strong>3 cats to 5 dogs</strong>. Leo divided <strong>24 &divide; 3 = 8</strong> to find the value of 1 box. What should he have divided by?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show the correct division:</div>
+              <div class="answer-row">1 box = <span class="ost-box"></span> pets</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Unequal Boxes in a Tape Diagram</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A tape diagram shows <strong>2 red boxes</strong> and <strong>3 white boxes</strong> for a total of <strong>35 cups</strong>. Sam put <strong>10</strong> in each red box and <strong>5</strong> in each white box. Why is this wrong?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Explain and give the right value per box:</div>
+              <div class="answer-row">Each box = <span class="ost-box"></span> cups</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Reading the Given Value Carefully</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">The ratio of <strong>adults to children</strong> is <strong>1 : 4</strong>. There are <strong>12 adults</strong> (NOT 12 people total). How many <strong>total people</strong> are there?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+              <div class="answer-row">Total = <span class="ost-box"></span> people</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Tape Diagram Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1 FLUENCY  -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 5, Day 2</h1>
+              <p class="page-subtitle">Part-Part-Whole Ratios &amp; Tape Diagrams &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up (Single-Line Math!) -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Equal Groups &amp; Fraction Parts</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Divide 42 into 6 equal groups.</div>
+              <div class="math-line">42 &divide; 6 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Find one-fourth of 36.</div>
+              <div class="math-line">1/4 of 36 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Find the missing number in the equivalent ratio.</div>
+              <div class="math-line">3 : 5 = <span class="ost-box"></span> : 20</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Simplify the ratio by dividing both terms by 4.</div>
+              <div class="math-line">8 : 12 = 2 : <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Finding the value of <strong>one box</strong> in a tape diagram is the exact same skill as <strong>dividing a total into equal groups</strong>. Once you know the value of 1 box, multiply by the number of boxes in Part A, Part B, or the Total.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Practice (Full-Width Roomy Work Boxes) -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided DOK 1 Practice</span>
+            <span class="section-heading">OST-Style Items (Work Together)</span>
+          </div>
+
+          <!-- Guided #1 -->
+          <div class="work-box" style="flex:1; font-size:9.9px;">
+            <div class="card-top"><span class="prob-num">1. Chess Club Members</span><span class="item-tag">Tape Diagram</span></div>
+            <div style="display:grid; grid-template-columns: 1.35fr 1fr; gap:10px; align-items:center;">
+              <div>
+                <p style="margin:0 0 4px 0;">A chess club has <strong>24 members</strong>. The ratio of <strong>6th graders to 7th graders</strong> is <strong>3 : 1</strong>. Use the tape diagram to find how many members are in 6th grade.</p>
+                <div class="scratch-area" style="min-height:46px;">Step 1: Total boxes = ___ &nbsp;|&nbsp; Step 2: 24 &divide; ___ = ___ per box</div>
+              </div>
+              <div>
+                <svg viewBox="0 0 250 56" style="width:100%; max-width:245px;">
+                  <text x="4" y="19" font-size="8.6" font-weight="700" fill="#1e3a5f">6th Gr.</text>
+                  <rect x="52" y="5" width="38" height="19" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <rect x="90" y="5" width="38" height="19" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <rect x="128" y="5" width="38" height="19" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <text x="4" y="44" font-size="8.6" font-weight="700" fill="#1e3a5f">7th Gr.</text>
+                  <rect x="52" y="30" width="38" height="19" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <path d="M 174 5 L 182 5 L 182 49 L 174 49" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="188" y="30" font-size="8.8" font-weight="800" fill="#1e3a5f">24 total</text>
+                </svg>
+                <div class="answer-row">6th graders = <span class="ost-box"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guided #2 -->
+          <div class="work-box" style="flex:1; font-size:9.9px;">
+            <div class="card-top"><span class="prob-num">2. Pink Paint Mixture Table</span><span class="item-tag">Table Fill-In</span></div>
+            <p style="margin:0 0 5px 0;">Pink paint is mixed at a ratio of <strong>2 parts red</strong> to <strong>3 parts white</strong>. Complete the table for 15 cups and 25 cups of total paint.</p>
+            <table class="std-table" style="margin-bottom:4px;">
+              <thead><tr><th>Red Paint (cups)</th><th>White Paint (cups)</th><th>Total Paint (cups)</th></tr></thead>
+              <tbody>
+                <tr><td>2</td><td>3</td><td>5</td></tr>
+                <tr><td style="height:22px;"></td><td></td><td>15</td></tr>
+                <tr><td style="height:22px;"></td><td></td><td>25</td></tr>
+              </tbody>
+            </table>
+            <div class="scratch-area" style="min-height:28px;">Show your scaling work:</div>
+          </div>
+
+          <!-- Guided #3 -->
+          <div class="work-box" style="flex:1; font-size:9.9px;">
+            <div class="card-top"><span class="prob-num">3. Marble Jar</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A jar holds <strong>27 marbles</strong> in a ratio of <strong>4 blue marbles to 5 yellow marbles</strong>. Draw a tape diagram or ratio table to find how many <strong>yellow marbles</strong> are in the jar.</p>
+            <div class="scratch-area" style="min-height:54px;">Draw your tape diagram or table here:</div>
+            <div class="answer-row">Yellow marbles = <span class="ost-box"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (6 CARDS)         -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 5, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10.1px;">
+
+          <!-- #1 Sports Equipment Part-to-Whole -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Gym Equipment</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 5px 0;">A gym cart holds <strong>7 soccer balls</strong> and <strong>5 basketballs</strong>. Write the ratio of <strong>soccer balls to total balls</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:60px;">Show your work:</div>
+            <div class="answer-row">Ratio: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #2 Tape Diagram Finding Total from One Part -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Smoothie Recipe</span><span class="item-tag">Tape Diagram</span></div>
+              <p style="margin:0 0 4px 0;">A smoothie uses <strong>12 ounces of berries</strong>. Use the tape diagram to find the <strong>total ounces</strong> of smoothie.</p>
+              <svg viewBox="0 0 265 56" style="width:100%; max-width:255px; margin:2px auto;">
+                <text x="4" y="19" font-size="8.6" font-weight="700" fill="#1e3a5f">Berries</text>
+                <rect x="54" y="5" width="40" height="19" fill="#fbcfe8" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="94" y="5" width="40" height="19" fill="#fbcfe8" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="134" y="5" width="40" height="19" fill="#fbcfe8" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="182" y="19" font-size="8.6" font-weight="800" fill="#1e3a5f">= 12 oz</text>
+                <text x="4" y="44" font-size="8.6" font-weight="700" fill="#1e3a5f">Yogurt</text>
+                <rect x="54" y="30" width="40" height="19" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="94" y="30" width="40" height="19" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Show your work:</div>
+            <div class="answer-row">Total = <span class="ost-box"></span> oz</div>
+          </div>
+
+          <!-- #3 Multiple Choice -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Pet Shelter</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">At a shelter, the ratio of <strong>dogs to cats</strong> is <strong>3 : 2</strong>. There are <strong>40 animals</strong> total. How many are <strong>dogs</strong>?</p>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+              <div><strong>A.</strong> 8 dogs</div>
+              <div><strong>B.</strong> 16 dogs</div>
+              <div><strong>C.</strong> 24 dogs</div>
+              <div><strong>D.</strong> 30 dogs</div>
+            </div>
+            <div class="scratch-area" style="min-height:42px;">Show your work:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #4 Table Fill-In -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Concrete Mix</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 5px 0;">Concrete uses <strong>1 scoop cement</strong> to <strong>4 scoops sand</strong>. Complete the missing cells.</p>
+              <table class="std-table">
+                <thead><tr><th>Cement</th><th>Sand</th><th>Total Scoops</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>4</td><td>5</td></tr>
+                  <tr><td>3</td><td style="height:21px;"></td><td></td></tr>
+                  <tr><td style="height:21px;"></td><td>28</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Show your work:</div>
+          </div>
+
+          <!-- #5 Difference Between Parts (Tape Diagram) -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Reading Points</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Liam and Ava earned <strong>42 points</strong> total in a ratio of <strong>5 : 2</strong> (Liam to Ava). How many <strong>more points</strong> did Liam earn than Ava?</p>
+            </div>
+            <div class="scratch-area" style="min-height:56px;">Show your work:</div>
+            <div class="answer-row">Difference = <span class="ost-box"></span> points</div>
+          </div>
+
+          <!-- #6 Select All That Apply -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Matching Tape Diagram</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 5px 0;">A necklace has <strong>2 gold beads</strong> for every <strong>5 silver beads</strong>. Select <strong>all</strong> possible <strong>total</strong> numbers of beads on the necklace.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px; margin-bottom:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;14 beads</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;20 beads</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;28 beads</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;35 beads</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Hint: 2 + 5 = 7 beads per group.</div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW       -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 5, Day 3</h1>
+              <p class="page-subtitle">Part-Part-Whole Ratios &amp; Tape Diagrams &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 Application -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Step Tape Diagram Application</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">School Fundraiser — T-Shirt Sales</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A school sells <strong>short-sleeve</strong> and <strong>long-sleeve</strong> shirts in a ratio of <strong>5 : 2</strong>. On Friday, the school sold <strong>18 more short-sleeve shirts than long-sleeve shirts</strong>.</p>
+            <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:10px; align-items:center;">
+              <svg viewBox="0 0 280 62" style="width:100%; max-width:275px;">
+                <text x="4" y="20" font-size="8.6" font-weight="700" fill="#1e3a5f">Short</text>
+                <rect x="44" y="6" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="82" y="6" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="120" y="6" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="158" y="6" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="196" y="6" width="38" height="19" fill="#bae6fd" stroke="#1e3a5f" stroke-width="1.4"/>
+                <text x="4" y="45" font-size="8.6" font-weight="700" fill="#1e3a5f">Long</text>
+                <rect x="44" y="31" width="38" height="19" fill="#fde68a" stroke="#1e3a5f" stroke-width="1.4"/>
+                <rect x="82" y="31" width="38" height="19" fill="#fde68a" stroke="#1e3a5f" stroke-width="1.4"/>
+                <!-- Extra 3 boxes bracket -->
+                <path d="M 120 52 L 120 57 L 234 57 L 234 52" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+                <text x="177" y="54" text-anchor="middle" font-size="8.2" font-weight="800" fill="#dc2626">3 extra boxes = 18 shirts</text>
+              </svg>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <div><strong>Part A:</strong> Value of 1 box = <span class="ost-box"></span> shirts</div>
+                <div><strong>Part B:</strong> Total shirts sold on Friday = <span class="ost-box"></span> shirts</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:36px;">Show how you found the total number of shirts sold:</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> 5 red and 8 blue beads. Ratio of <strong>blue to total</strong>:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> Ratio 2 : 3 with <strong>30 total</strong>. Value of 1 box:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> Ratio 1 : 4 with <strong>10 in first part</strong>. Total:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (4 OST-Style Items from Weeks 1–4) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 1–4 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <!-- W1: Area of a Triangle (6.G.1) -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W1. Triangle Area</span><span class="item-tag">6.G.1</span></div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <svg viewBox="0 0 125 68" style="width:110px; flex-shrink:0;">
+                    <polygon points="15,56 110,56 50,12" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.6"/>
+                    <line x1="50" y1="12" x2="50" y2="56" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+                    <rect x="50" y="49" width="7" height="7" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+                    <text x="62" y="66" text-anchor="middle" font-size="8.6" font-weight="700">10 cm</text>
+                    <text x="64" y="38" text-anchor="start" font-size="8.6" font-weight="700" fill="#dc2626">7 cm</text>
+                  </svg>
+                  <p style="margin:0;">Find the area of the triangle with base <strong>10 cm</strong> and height <strong>7 cm</strong>.</p>
+                </div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row">Area = <span class="ost-box"></span> sq cm</div>
+            </div>
+
+            <!-- W2: Surface Area of a Rectangular Prism Net (6.G.4 — Minimal Outside-Edge Labels!) -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W2. Prism Surface Area</span><span class="item-tag">6.G.4</span></div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <svg viewBox="0 -3 155 79" style="width:138px; flex-shrink:0;">
+                    <!-- Center strip: Left(2x4), Front(5x4), Right(2x4), Back(5x4) -> x: 16,32,68,84,120; y: 26..50 -->
+                    <!-- Top(5x2) at x=32..68, y=10..26; Bottom(5x2) at x=32..68, y=50..66 -->
+                    <rect x="32" y="10" width="36" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="16" y="26" width="16" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="32" y="26" width="36" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="68" y="26" width="16" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="84" y="26" width="36" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <rect x="32" y="50" width="36" height="16" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.3"/>
+                    <!-- Minimal Outside-Edge Labels ONLY -->
+                    <text x="50" y="7" text-anchor="middle" font-size="8.2" font-weight="700">5 in.</text>
+                    <text x="73" y="20" text-anchor="start" font-size="8.2" font-weight="700">2 in.</text>
+                    <text x="125" y="41" text-anchor="start" font-size="8.2" font-weight="700">4 in.</text>
+                  </svg>
+                  <p style="margin:0;">Find the total surface area of the rectangular prism net.</p>
+                </div>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row">Surface Area = <span class="ost-box"></span> sq in.</div>
+            </div>
+
+            <!-- W3: Equivalent Ratios (6.RP.3a) -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W3. Equivalent Ratios</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;">A bakery packs <strong>3 muffins</strong> for every <strong>7 cookies</strong>. Find the missing number of muffins when there are <strong>28 cookies</strong>.</p>
+                <div class="math-line" style="font-size:9.6px;">3 : 7 = <span class="ost-box"></span> : 28</div>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Show your scaling work:</div>
+            </div>
+
+            <!-- W4: Comparing Ratios (6.RP.3a — Explicit Context, Zero Ambiguity) -->
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W4. Comparing Punch Mixes</span><span class="item-tag">6.RP.3a</span></div>
+                <p style="margin:0 0 4px 0;"><strong>Mix A</strong> uses <strong>2 cups juice</strong> to <strong>3 cups water</strong>. <strong>Mix B</strong> uses <strong>4 cups juice</strong> to <strong>5 cups water</strong>. Which mix has <strong>more juice per cup of water</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:28px;">Scale both to 15 cups of water:</div>
+              <div class="answer-row">Stronger mix: <span class="ost-box"></span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE   -->
+    <!-- =================================================================== -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 5, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP.1, 6.RP.3a</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <!-- Extended DOK 2 Section (3 Full-Width Roomy Work Boxes) -->
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Part-Part-Whole Problem Solving</span>
+          </div>
+
+          <!-- DOK 2 #1 -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. School Garden Beds</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0 0 4px 0;">A school garden has <strong>54 plants</strong> split between <strong>tomato plants</strong> and <strong>pepper plants</strong> in a ratio of <strong>5 : 4</strong>.</p>
+            <div class="scratch-area" style="min-height:56px;">Draw a tape diagram or ratio table to show your work:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f; margin-top:3px;">
+              <span>Part A: Tomato plants = <span class="ost-box"></span></span>
+              <span>Part B: Pepper plants = <span class="ost-box"></span></span>
+              <span>Part C: How many more tomato than pepper? <span class="ost-box"></span></span>
+            </div>
+          </div>
+
+          <!-- DOK 2 #2 -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Three-Part Trail Mix</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A scout troop makes a <strong>60-ounce</strong> batch of trail mix using <strong>oats, almonds, and raisins</strong> in a ratio of <strong>3 : 2 : 1</strong>. How many ounces of <strong>almonds</strong> are in the 60-ounce batch?</p>
+            <div class="scratch-area" style="min-height:56px;">Show your work:</div>
+            <div class="answer-row">Almonds = <span class="ost-box"></span> ounces</div>
+          </div>
+
+          <!-- DOK 2 #3 -->
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Adding to a Ratio</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">A bag contains <strong>36 marbles</strong> in a ratio of <strong>2 red marbles to 7 blue marbles</strong>. If <strong>6 more red marbles</strong> are added to the bag, what is the <strong>new ratio of red marbles to total marbles</strong>?</p>
+            <div class="scratch-area" style="min-height:56px;">Step 1: Find starting red &amp; blue marbles. &nbsp; Step 2: Add 6 red and update the total.</div>
+            <div class="answer-row">New ratio (red to total) = <span class="ost-box" style="min-width:66px;"></span></div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Critique &amp; Mathematical Justification</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.8px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Art Supply Kits — Analyze a Claim &amp; Design a Solution</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 5px 0;">
+                An art teacher packs supply kits with a ratio of <strong>3 colored pencils to 2 markers</strong>. Each kit must contain <strong>at least 30</strong> and <strong>at most 45</strong> total supplies.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A (Critique):</strong> Devon claims a kit can have <strong>38 total supplies</strong> while keeping the exact <strong>3 : 2</strong> ratio. Is Devon's claim mathematically valid? Explain why or why not using a tape diagram or ratio reasoning.
+              </p>
+              <p style="margin:0 0 5px 0;">
+                <strong>Part B (Design &amp; Justify):</strong> Give <strong>two different valid kit sizes</strong> between 30 and 45 total supplies. For each kit, state the exact number of <strong>colored pencils</strong>, <strong>markers</strong>, and <strong>total supplies</strong>, and prove both keep the 3 : 2 ratio.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:76px; color:#9a3412;">Show your mathematical justification for Part A and Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part A Explanation:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part B Kit 1:</span>
+                <span class="write-line" style="width:135px;"></span>
+                <span style="white-space:nowrap; margin-left:10px;">Part B Kit 2:</span>
+                <span class="write-line" style="width:135px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: TEACHER ANSWER KEY (PART 1 — DAYS 1 & 2)                    -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 5: Part-Part-Whole Ratios &amp; Tape Diagrams</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.RP.1, 6.RP.3a</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> 2 + 3 = <strong>5 equal boxes</strong> total. 35 &divide; 5 = <strong>7 cups per box</strong>. Orange juice = 2 &times; 7 = <strong>14 cups</strong>; Pineapple juice = 3 &times; 7 = <strong>21 cups</strong>.</li>
+            <li><strong>2. Draw It (Trail Mix):</strong> 4 equal boxes total; 24 &divide; 4 = <strong>6 oz per box</strong>. Pretzels = <strong>18 oz</strong>; Peanuts = <strong>6 oz</strong>. Table rows: (3, 1, 4), (6, 2, <strong>8</strong>), (12, <strong>4</strong>, 16), (<strong>18</strong>, 6, 24).</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>total (or whole)</strong>. Blank 2: <strong>total (or sum)</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: <strong>4 : 11</strong> (4 comic to 4 + 7 = 11 total). #2: 1 box = 20 &divide; 5 = <strong>4</strong>; Girls = 3 &times; 4 = <strong>12</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Flower Garden:</strong> <strong>D (2 : 9)</strong> — Total flowers = 2 + 3 + 4 = 9.</li>
+            <li><strong>2. Marker Box:</strong> <strong>12 : 5</strong> — Total markers = 5 + 7 = 12 (whole-to-part).</li>
+            <li><strong>3. Granola Mix:</strong> <strong>20 cups</strong> — 4 total boxes &times; 5 cups per box = 20 cups.</li>
+            <li><strong>4. School Band:</strong> <strong>12 brass students</strong> — 5 total boxes; 30 &divide; 5 = 6 per box; 2 &times; 6 = 12.</li>
+            <li><strong>5. Green Paint Table:</strong> Row 2: Blue = 6, Yellow = <strong>9</strong>, Total = 15. Row 3: Blue = <strong>8</strong>, Yellow = 12, Total = <strong>20</strong>.</li>
+            <li><strong>6. Fruit Basket (Select All):</strong> <strong>A, B, D</strong> (C is inverted; 6 : 15 simplifies to 2 : 5).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Part-to-Part vs. Part-to-Whole:</strong> Maya compared blue to yellow instead of blue to total (4 + 7 = 11). Correct ratio: <strong>4 : 11</strong>.</li>
+            <li><strong>2. Dividing by One Part Only:</strong> Leo should have divided by <strong>8 total boxes</strong> (3 + 5). 24 &divide; 8 = <strong>3 pets per box</strong>.</li>
+            <li><strong>3. Unequal Boxes:</strong> Every box in a tape diagram must represent the exact same amount. 35 &divide; 5 = <strong>7 cups per box</strong>.</li>
+            <li><strong>4. Reading Carefully:</strong> 1 box = 12 adults, so 5 total boxes = 5 &times; 12 = <strong>60 total people</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided DOK 1)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>7</strong> &nbsp;|&nbsp; #2: <strong>9</strong> &nbsp;|&nbsp; #3: <strong>12</strong> &nbsp;|&nbsp; #4: <strong>3</strong>.</li>
+            <li><strong>3. Guided #1 (Chess Club):</strong> 4 total boxes; 24 &divide; 4 = 6 per box; 6th graders = 3 &times; 6 = <strong>18</strong>.</li>
+            <li><strong>3. Guided #2 (Pink Paint Table):</strong> Row 2 (&times;3): <strong>6 red, 9 white</strong>, 15 total. Row 3 (&times;5): <strong>10 red, 15 white</strong>, 25 total.</li>
+            <li><strong>3. Guided #3 (Marble Jar):</strong> 9 total boxes; 27 &divide; 9 = 3 per box; Yellow = 5 &times; 3 = <strong>15 yellow marbles</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Gym Equipment:</strong> <strong>7 : 12</strong> (7 + 5 = 12 total balls).</li>
+            <li><strong>2. Smoothie Recipe:</strong> 3 berry boxes = 12 oz, so 1 box = 4 oz. 5 total boxes &times; 4 = <strong>20 oz total</strong>.</li>
+            <li><strong>3. Pet Shelter:</strong> <strong>C (24 dogs)</strong> — 40 &divide; 5 = 8 per box; 3 &times; 8 = 24 dogs.</li>
+            <li><strong>4. Concrete Mix Table:</strong> Row 2: 3 cement, <strong>12 sand</strong>, <strong>15 total</strong>. Row 3: <strong>7 cement</strong>, 28 sand, <strong>35 total</strong>.</li>
+            <li><strong>5. Reading Points:</strong> 7 total boxes; 42 &divide; 7 = 6 per box. Liam has 3 more boxes than Ava (5 &minus; 2 = 3); 3 &times; 6 = <strong>18 more points</strong>.</li>
+            <li><strong>6. Matching Tape Diagram (Select All):</strong> <strong>A (14), C (28), D (35)</strong> — Total must be a multiple of 7 (2 + 5 = 7).</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 9: TEACHER ANSWER KEY (PART 2 — DAY 3 & DOK 3 RUBRIC)          -->
+    <!-- =================================================================== -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 5: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standards: 6.RP.1, 6.RP.3a</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (T-Shirt Sales):</strong> 5 &minus; 2 = 3 extra boxes = 18 shirts. <strong>Part A:</strong> 1 box = 18 &divide; 3 = <strong>6 shirts</strong>. <strong>Part B:</strong> 7 total boxes &times; 6 = <strong>42 total shirts</strong> (30 short-sleeve, 12 long-sleeve).</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> 8 : 13 &nbsp;|&nbsp; <strong>B:</strong> 6 (30 &divide; 5) &nbsp;|&nbsp; <strong>C:</strong> 50 (5 boxes &times; 10).</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W1 (6.G.1 Triangle Area):</strong> A = (1/2) &times; 10 &times; 7 = <strong>35 sq cm</strong>.</li>
+                <li><strong>W2 (6.G.4 Prism Surface Area):</strong> 2(5&times;4) + 2(5&times;2) + 2(4&times;2) = 40 + 20 + 16 = <strong>76 sq in.</strong></li>
+                <li><strong>W3 (6.RP.3a Equivalent Ratios):</strong> 7 &times; 4 = 28, so 3 &times; 4 = <strong>12 muffins</strong>.</li>
+                <li><strong>W4 (6.RP.3a Comparing Ratios):</strong> Mix A (2:3) = 10 juice : 15 water; Mix B (4:5) = 12 juice : 15 water. Stronger mix = <strong>Mix B</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. School Garden Beds:</strong> 9 total boxes; 54 &divide; 9 = 6 plants per box. <strong>Part A:</strong> Tomato = 5 &times; 6 = <strong>30</strong>. <strong>Part B:</strong> Pepper = 4 &times; 6 = <strong>24</strong>. <strong>Part C:</strong> 30 &minus; 24 = <strong>6 more tomato plants</strong>.</li>
+            <li><strong>2. Three-Part Trail Mix:</strong> 3 + 2 + 1 = 6 total boxes; 60 &divide; 6 = 10 oz per box. Almonds = 2 &times; 10 = <strong>20 ounces</strong>.</li>
+            <li><strong>3. Adding to a Ratio:</strong> Starting: 9 total boxes; 36 &divide; 9 = 4 per box (8 red, 28 blue). Add 6 red: 8 + 6 = 14 red; new total = 36 + 6 = 42 marbles. New ratio = <strong>14 : 42</strong> (or simplified <strong>1 : 3</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.RP.1, 6.RP.3a &middot; Webb/Hess DOK 3 (Critique validity of a mathematical claim; formulate multiple valid solutions under constraints and justify).</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> <strong>No, Devon's claim is not valid.</strong> A ratio of 3 : 2 has 3 + 2 = <strong>5 equal boxes</strong> in a tape diagram, so the total number of supplies must be a <strong>multiple of 5</strong>. Because 38 &divide; 5 = 7.6 (not a whole number), you cannot pack 38 whole pencils and markers in a 3 : 2 ratio.</li>
+            <li><strong>Part B:</strong> Any two of the four valid multiples of 5 between 30 and 45:
+              <br>&bull; <strong>30 total:</strong> 18 colored pencils, 12 markers (6 per box; 18 : 12 = 3 : 2)
+              <br>&bull; <strong>35 total:</strong> 21 colored pencils, 14 markers (7 per box; 21 : 14 = 3 : 2)
+              <br>&bull; <strong>40 total:</strong> 24 colored pencils, 16 markers (8 per box; 24 : 16 = 3 : 2)
+              <br>&bull; <strong>45 total:</strong> 27 colored pencils, 18 markers (9 per box; 27 : 18 = 3 : 2)
+            </li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Correct critique with multiple-of-5 reasoning + two accurate kits with proof. <strong>2 pts</strong> = Correct critique + one accurate kit, or two accurate kits with incomplete justification. <strong>1 pt</strong> = Partial understanding (e.g., identifies "No" without mathematical reasoning, or lists one valid kit only).</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum Alignment — 6.RP.1 &amp; 6.RP.3a)</h3>
+          <p style="margin:0;">Ensure students build part-part-whole reasoning using <strong>tape diagrams</strong> and <strong>3-column tables</strong> rather than cross-multiplication. Highlight how the "Total" column in a ratio table scales multiplicatively right alongside the two part columns.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 5 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show
+          ? '7 Student Pages · 2 Teacher Key Pages'
+          : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
