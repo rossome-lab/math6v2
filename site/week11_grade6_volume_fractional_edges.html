@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 11: Volume of Right Rectangular Prisms with Fractional Edges (6.G.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.5px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 11: Volume of Right Rectangular Prisms with Fractional Edges (6.G.2)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 11, Day 1</h1>
+              <p class="page-subtitle">Volume of Right Rectangular Prisms with Fractional Edges &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.G.2</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — How Many 1/2-Unit Cubes Fill a 1-Unit Cube?</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.15fr 1.35fr; gap:10px; align-items:center;">
+              <div style="font-size:9.7px;">
+                <p style="margin:0 0 4px 0;">A <strong>1-inch cube</strong> has volume <strong>1 cubic inch</strong>. When you pack it with smaller <strong>1/2-inch cubes</strong>, you fit <strong>2 along the length</strong>, <strong>2 along the width</strong>, and <strong>2 along the height</strong>.</p>
+                <p style="margin:0;">How many <strong>1/2-inch cubes</strong> fill 1 cubic inch? What is the volume of <strong>one</strong> 1/2-inch cube?</p>
+              </div>
+              <div style="display:flex; justify-content:center; gap:14px; align-items:center;">
+                <!-- 1x1x1 cube split into 2x2x2 half-unit cubes -->
+                <svg viewBox="0 0 210 96" style="width:200px;">
+                  <!-- Front face (x=28..92, y=26..82) -->
+                  <polygon points="28,26 92,26 92,82 28,82" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Top face -->
+                  <polygon points="28,26 54,10 118,10 92,26" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Right face -->
+                  <polygon points="92,26 118,10 118,66 92,82" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Halfway grid lines -->
+                  <line x1="60" y1="26" x2="60" y2="82" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="28" y1="54" x2="92" y2="54" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="60" y1="26" x2="86" y2="10" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="41" y1="18" x2="105" y2="18" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="105" y1="18" x2="105" y2="74" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="92" y1="54" x2="118" y2="38" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2"/>
+                  <!-- Outside labels -->
+                  <text x="18" y="57" text-anchor="end" font-size="8.6" font-weight="700">1 in.</text>
+                  <text x="60" y="91" text-anchor="middle" font-size="8.6" font-weight="700">1 in.</text>
+                  <text x="124" y="76" text-anchor="start" font-size="8.6" font-weight="700">1 in.</text>
+                  <!-- Note -->
+                  <text x="132" y="28" font-size="8.4" font-weight="800" fill="#1e3a5f">2 &times; 2 &times; 2 = 8</text>
+                  <text x="132" y="40" font-size="8.2" font-weight="700" fill="#475569">small cubes</text>
+                  <text x="132" y="54" font-size="8.2" font-weight="700" fill="#475569">each = 1/8 in.&sup3;</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why do <strong>8</strong> half-inch cubes (not 2) fit inside 1 cubic inch? (2) How many <strong>1/4-inch cubes</strong> fit inside 1 cubic inch (4 &times; 4 &times; 4)?
+          </div>
+        </div>
+
+        <!-- 2. Draw It / Connect Packing to Formula -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Connect It</span>
+            <span class="section-heading">Packing Unit-Fraction Cubes vs. Using the Formula</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <div style="display:grid; grid-template-columns: 1.25fr 1fr; gap:12px; align-items:center; font-size:9.5px;">
+              <div>
+                <p style="margin:0 0 4px 0;">A prism measures <strong>2 in.</strong> long, <strong>1 1/2 in.</strong> wide, and <strong>1 in.</strong> tall.</p>
+                <p style="margin:0 0 4px 0;"><strong>Method 1 (Pack 1/2-in. cubes):</strong> 4 cubes &times; 3 cubes &times; 2 cubes = <span class="write-line" style="min-width:30px;"></span> cubes. Multiply by <strong>1/8 in.&sup3;</strong> per cube: Volume = <span class="write-line" style="min-width:30px;"></span> in.&sup3;.</p>
+                <p style="margin:0;"><strong>Method 2 (Formula <em>V = l &middot; w &middot; h</em>):</strong> 2 &times; 1 1/2 &times; 1 = <span class="write-line" style="min-width:30px;"></span> in.&sup3;.</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 190 82" style="width:185px;">
+                  <polygon points="24,24 114,24 114,66 24,66" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <polygon points="24,24 52,8 142,8 114,24" fill="#fffbeb" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <polygon points="114,24 142,8 142,50 114,66" fill="#fde68a" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <text x="69" y="78" text-anchor="middle" font-size="8.6" font-weight="700">2 in.</text>
+                  <text x="144" y="64" text-anchor="start" font-size="8.6" font-weight="700">1 1/2 in.</text>
+                  <text x="18" y="48" text-anchor="end" font-size="8.6" font-weight="700">1 in.</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">Volume is measured in <strong>cubic units</strong> (like in.&sup3; or yd&sup3;). You can use either <strong><em>V = l &middot; w &middot; h</em></strong> or <strong><em>V = B &middot; h</em></strong>.</p>
+              <p style="margin:0;">In <em>V = B &middot; h</em>, the capital letter <strong><em>B</em></strong> stands for the <span class="write-line" style="width:74px;"></span> of the base (<em>l &middot; w</em>).</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.7px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Volume (<em>V</em>):</strong> The amount of 3D space inside a solid, measured in cubic units.</p>
+              <p style="margin:0;"><strong>Volume Formulas:</strong> <em>V = l &middot; w &middot; h</em> (length &times; width &times; height) and <em>V = B &middot; h</em> (Base area &times; height).</p>
+              <p style="margin:0;"><strong>Unit-Fraction Cube:</strong> A 1/2-unit cube has volume <strong>1/8</strong> cu unit; a 1/4-unit cube has volume <strong>1/64</strong> cu unit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Volume Problems</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Using V = l &middot; w &middot; h</div>
+                <p style="margin:3px 0 4px 0;">Find the volume of a prism with length <strong>4 in.</strong>, width <strong>2 1/2 in.</strong>, and height <strong>3 in.</strong></p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work:</div>
+              <div class="answer-row">Volume = <span class="ost-box"></span> in.&sup3;</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Using V = B &middot; h</div>
+                <p style="margin:3px 0 4px 0;">A rectangular prism has base area <strong>B = 12 sq ft</strong> and height <strong>h = 1 1/2 ft</strong>. Find its volume.</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Show your work:</div>
+              <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 11, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Volume of Right Rectangular Prisms with Fractional Edges &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.G.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <!-- #1 Mirrors Ohio DOK 1 Released Item: 8 x 3 1/4 x 5 = 130 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Find Volume (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <svg viewBox="0 0 148 76" style="width:136px; flex-shrink:0;">
+                  <polygon points="22,22 92,22 92,62 22,62" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <polygon points="22,22 44,8 114,8 92,22" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <polygon points="92,22 114,8 114,48 92,62" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <text x="57" y="73" text-anchor="middle" font-size="8.2" font-weight="700">8 in.</text>
+                  <text x="116" y="59" text-anchor="start" font-size="8.2" font-weight="700">3 1/4 in.</text>
+                  <text x="17" y="45" text-anchor="end" font-size="8.2" font-weight="700">5 in.</text>
+                </svg>
+                <p style="margin:0;">What is the volume, in cubic inches, of the prism?</p>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Work:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> in.&sup3;</div>
+          </div>
+
+          <!-- #2 Mirrors Ohio DOK 1 Released Item: 2 1/2 x 4 1/2 x 1 1/2 = 16.875 -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. All Fractional Edges (OST Style)</span><span class="item-tag">Equation Response</span></div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <svg viewBox="-6 0 162 76" style="width:142px; flex-shrink:0;">
+                  <polygon points="30,26 96,26 96,60 30,60" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <polygon points="30,26 54,10 120,10 96,26" fill="#f0fdf4" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <polygon points="96,26 120,10 120,44 96,60" fill="#bbf7d0" stroke="#1e3a5f" stroke-width="1.4"/>
+                  <text x="63" y="72" text-anchor="middle" font-size="8.2" font-weight="700">2 1/2 in.</text>
+                  <text x="122" y="56" text-anchor="start" font-size="8.2" font-weight="700">4 1/2 in.</text>
+                  <text x="26" y="46" text-anchor="end" font-size="8.2" font-weight="700">1 1/2 in.</text>
+                </svg>
+                <p style="margin:0;">Find the exact volume (fraction or decimal).</p>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Work:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> in.&sup3;</div>
+          </div>
+
+          <!-- #3 Packing 1/2-unit cubes -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Packing 1/2-Foot Cubes</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A prism is completely packed with <strong>48 cubes</strong>, each with edge length <strong>1/2 foot</strong> (each cube = 1/8 ft&sup3;). What is the volume of the prism?</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">48 &times; 1/8 = ___:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+
+          <!-- #4 Using V = B * h -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Base Area &amp; Height</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A rectangular prism has base area <strong>B = 3 1/3 sq ft</strong> and height <strong>h = 1 1/2 ft</strong>. What is its volume?</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">Use V = B &middot; h = 10/3 &times; 3/2:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+
+          <!-- #5 Multiple Choice -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Match Volume = 1/2 cu ft</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which edge lengths give a volume of <strong>1/2 cubic foot</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px; font-size:9.4px;">
+                <div><strong>A.</strong> 1 ft, 1/2 ft, 1/2 ft</div>
+                <div><strong>B.</strong> 1/2 ft, 1/2 ft, 1/2 ft</div>
+                <div><strong>C.</strong> 2 ft, 1/2 ft, 1/2 ft</div>
+                <div><strong>D.</strong> 3 ft, 1/2 ft, 1/2 ft</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:34px;">Multiply l &middot; w &middot; h for each:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <!-- #6 Packing 1/4-unit cubes table -->
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Packing 1/4-Unit Cubes</span><span class="item-tag">Table Fill-In</span></div>
+              <p style="margin:0 0 4px 0;">Each <strong>1/4-unit cube</strong> has volume <strong>1/64 cu unit</strong>. Complete the volume table.</p>
+              <table class="std-table">
+                <thead><tr><th>1/4-Unit Cubes Packed</th><td>32</td><td>64</td><td>128</td></tr></thead>
+                <tbody><tr><th>Volume (cu units)</th><td style="height:22px;"></td><td></td><td></td></tr></tbody>
+              </table>
+            </div>
+            <div class="scratch-area" style="min-height:28px;">Work:</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 11, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.G.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Thinking a <strong>1/2-unit cube</strong> has volume 1/2 instead of <strong>1/8</strong> (or a 1/4-unit cube has volume 1/4 instead of <strong>1/64</strong>). (2) Multiplying mixed numbers by multiplying whole parts and fraction parts separately. (3) Adding dimensions instead of multiplying them.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Volume of One Fractional Cube</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Noah says a cube with edge length <strong>1/4 yard</strong> has a volume of <strong>1/4 cubic yard</strong>. Compute <strong>1/4 &times; 1/4 &times; 1/4</strong> to fix his mistake.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+              <div class="answer-row">Volume = <span class="ost-box"></span> yd&sup3;</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Multiplying Mixed Numbers</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">For <strong>2 1/2 &times; 2 1/2</strong>, Ava multiplied <strong>2 &times; 2 = 4</strong> and <strong>1/2 &times; 1/2 = 1/4</strong> to get <strong>4 1/4</strong>. Rewrite as <strong>5/2 &times; 5/2</strong> to find the true product.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show your work:</div>
+              <div class="answer-row">2 1/2 &times; 2 1/2 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Adding Instead of Multiplying</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A box measures <strong>3 ft &times; 2 ft &times; 1 1/2 ft</strong>. Kai added <strong>3 + 2 + 1 1/2 = 6 1/2 ft&sup3;</strong>. Find the true volume.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Use V = l &middot; w &middot; h:</div>
+              <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Confusing Cube Count with Volume</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">A prism holds <strong>24</strong> cubes of edge length <strong>1/2 inch</strong>. Is the volume <strong>24 in.&sup3;</strong>? Find the true volume in cubic inches.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">24 cubes &times; 1/8 in.&sup3; per cube:</div>
+              <div class="answer-row">Volume = <span class="ost-box"></span> in.&sup3;</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Prism Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 11, Day 2</h1>
+              <p class="page-subtitle">Volume of Right Rectangular Prisms with Fractional Edges &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.G.2</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Multiplying &amp; Dividing Fractions for Volume</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Multiply three fractions.</div>
+              <div class="math-line">1/2 &times; 1/2 &times; 1/2 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Multiply mixed numbers.</div>
+              <div class="math-line">2 1/2 &times; 1 1/5 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Divide to find a missing factor.</div>
+              <div class="math-line">45 &divide; 18 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Divide by 1/4.</div>
+              <div class="math-line">2 1/2 &divide; 1/4 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              To find a <strong>missing edge</strong> (length, width, or height), multiply the two known edges first to get the face area, then <strong>divide the Volume by that area</strong>!
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Missing Dimension &amp; Cube-Packing Items</span>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Height of Prism (V=45, l=6, w=3 -> h=2.5) -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Missing Height (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A right rectangular prism has a volume of <strong>45 cubic units</strong>, a length of <strong>6 units</strong>, and a width of <strong>3 units</strong>. What is the <strong>height</strong>, in units, of the prism?</p>
+            <div class="scratch-area" style="min-height:46px;">Step 1: Base area B = 6 &times; 3 = 18. &nbsp; Step 2: h = 45 &divide; 18.</div>
+            <div class="answer-row">Height = <span class="ost-box"></span> units</div>
+          </div>
+
+          <!-- Mirrors Ohio DOK 2 Released Item: Area of the Base (V=20, l=4, h=2 1/2 -> w=2) -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Missing Width (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A right rectangular prism has a height of <strong>2 1/2 inches</strong>, a length of <strong>4 inches</strong>, and a volume of <strong>20 cubic inches</strong>. What is the <strong>width</strong> of the prism?</p>
+            <div class="scratch-area" style="min-height:46px;">Step 1: Multiply 4 &times; 2 1/2 = 10. &nbsp; Step 2: w = 20 &divide; 10.</div>
+            <div class="answer-row">Width = <span class="ost-box"></span> inches</div>
+          </div>
+
+          <!-- Packing 1/2-ft cubes -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Crate Packed with 1/2-Foot Cubes</span><span class="item-tag">Multi-Part</span></div>
+            <p style="margin:0 0 4px 0;">A crate measures <strong>2 1/2 ft</strong> long, <strong>1 1/2 ft</strong> wide, and <strong>1 ft</strong> tall.</p>
+            <div class="scratch-area" style="min-height:42px;">Part A: V = 5/2 &times; 3/2 &times; 1. &nbsp; Part B: How many 1/2-ft cubes along each edge (5 &times; 3 &times; 2)?</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Volume = <span class="ost-box"></span> ft&sup3;</span>
+              <span>Part B: Number of 1/2-ft cubes = <span class="ost-box"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 11, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Fractional Volume &amp; Missing Dimensions</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.G.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Small Storage Box</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the volume of a rectangular prism measuring <strong>3/4 ft &times; 1/2 ft &times; 1/4 ft</strong>.</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your work:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Planter Box</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A planter box is <strong>3 1/2 ft</strong> long, <strong>1 1/2 ft</strong> wide, and <strong>1/2 ft</strong> deep. How many cubic feet of soil does it hold?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your work:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Missing Base Area</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A fish tank has a volume of <strong>9 cubic feet</strong> and a height of <strong>1 1/2 feet</strong>. What is its base area <strong>B</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Use B = V &divide; h:</div>
+            <div class="answer-row">B = <span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Missing Height</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A carton has volume <strong>5 1/4 cubic feet</strong> and base area <strong>3 1/2 square feet</strong>. Find its height.</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">Show your work (21/4 &divide; 7/2):</div>
+            <div class="answer-row">Height = <span class="ost-box"></span> ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Packed with 1/2-ft Cubes</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A prism is packed with <strong>96 cubes</strong>, each with edge length <strong>1/2 foot</strong>. What is its volume in cubic feet?</p>
+            </div>
+            <div class="scratch-area" style="min-height:52px;">96 &times; 1/8:</div>
+            <div class="answer-row">Volume = <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Comparing Two Boxes</span><span class="item-tag">Comparison</span></div>
+              <p style="margin:0 0 4px 0;"><strong>Box A</strong> is <strong>1 1/2 &times; 1 1/2 &times; 1 ft</strong>. <strong>Box B</strong> is <strong>2 &times; 1 &times; 1 ft</strong>. Which box has greater volume, and by how much?</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">Find both volumes and subtract:</div>
+            <div class="answer-row">Greater: <span class="ost-box" style="min-width:54px;"></span> by <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 11, Day 3</h1>
+              <p class="page-subtitle">Volume of Right Rectangular Prisms with Fractional Edges &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.G.2</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 (Mirrors Ohio's Shipping Container Released Item!) -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Part Shipping Container Problem (OST Released Style)</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Zante's Shipping Container</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">A rectangular shipping container measures <strong>6 yards long</strong>, <strong>2 1/2 yards wide</strong>, and <strong>2 1/2 yards high</strong>. Zante fills the container completely with cube boxes that each have an edge length of <strong>1/4 yard</strong>.</p>
+            <div class="scratch-area" style="min-height:48px;">Part A: V = 6 &times; 2.5 &times; 2.5. &nbsp; Part B: How many 1/4-yd cubes fit along each edge (24 &times; 10 &times; 10), or V &divide; (1/64)?</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Volume = <span class="ost-box"></span> yd&sup3;</span>
+              <span>Part B: Cube boxes needed = <span class="ost-box"></span> boxes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>A.</strong> V of 4 &times; 2 &times; 1 1/2 in.:</div>
+              <div class="answer-row"><span class="ost-box"></span> in.&sup3;</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>B.</strong> B = 8 sq ft, h = 1 1/4 ft:</div>
+              <div class="answer-row"><span class="ost-box"></span> ft&sup3;</div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div><strong>C.</strong> Volume of one 1/4-in. cube:</div>
+              <div class="answer-row"><span class="ost-box"></span> in.&sup3;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 7–10 OST-Style) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 7–10 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W7. Unit Rate</span><span class="item-tag">6.RP.2</span></div>
+                <p style="margin:0 0 4px 0;">A store sells <strong>6 notebooks for $9.00</strong>. What is the unit price <strong>per notebook</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row">$<span class="ost-box"></span> per notebook</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W8. Find the Whole</span><span class="item-tag">6.RP.3c</span></div>
+                <p style="margin:0 0 4px 0;"><strong>12 points</strong> is <strong>60%</strong> of the total points on a quiz. How many total points are on the quiz?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> points</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W9. Fraction Division</span><span class="item-tag">6.NS.1</span></div>
+                <p style="margin:0 0 4px 0;">How many <strong>1/4-cup</strong> servings are in <strong>2 1/2 cups</strong> of berries?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> servings</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W10. Fraction Algorithm</span><span class="item-tag">6.NS.1</span></div>
+                <p style="margin:0 0 4px 0;">Compute the exact quotient below.</p>
+                <div class="math-line" style="font-size:9.6px;">3/4 &divide; 3/8 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 11, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.G.2</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Volume Applications</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. School Locker Capacity</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0 0 4px 0;">A rectangular locker measures <strong>1 1/2 feet</strong> wide, <strong>1 foot</strong> deep, and <strong>4 feet</strong> tall.</p>
+            <div class="scratch-area" style="min-height:48px;">Find the volume, then find how many 1/2-foot cube bins fit inside:</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Volume = <span class="ost-box"></span> ft&sup3;</span>
+              <span>Part B: 1/2-ft cube bins = <span class="ost-box"></span> bins</span>
+            </div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Comparing Heights of Equal-Volume Prisms</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">Two rectangular prisms both have a volume of <strong>6 cubic feet</strong>. Prism A has base area <strong>4 sq ft</strong>, and Prism B has base area <strong>2 1/2 sq ft</strong>. Which prism is taller, and by how many feet?</p>
+            <div class="scratch-area" style="min-height:48px;">Find each height using h = V &divide; B, then subtract:</div>
+            <div class="answer-row">Taller: <span class="ost-box" style="min-width:60px;"></span> by <span class="ost-box"></span> ft</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Partially Filled Aquarium</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">An aquarium measures <strong>3 feet</strong> long, <strong>1 1/2 feet</strong> wide, and <strong>2 feet</strong> high. If water fills the tank to a height of <strong>1 1/2 feet</strong> (not all the way to the top), what is the volume of the <strong>water</strong>?</p>
+            <div class="scratch-area" style="min-height:46px;">Use water height = 1 1/2 ft:</div>
+            <div class="answer-row">Water volume = <span class="ost-box"></span> ft&sup3;</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge (Mirrors Ohio's Length and Width of Prism Released Item!) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Design Under Constraints &amp; Critique</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Designing a 25-Cubic-Unit Prism (OST DOK 3 Released Style)</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                A right rectangular prism must have a <strong>volume of 25 cubic units</strong> and a <strong>height of 4 units</strong>.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A (Design):</strong> Find the required <strong>base area (<em>B</em>)</strong>, then design <strong>two different valid pairs</strong> of possible <strong>length</strong> and <strong>width</strong> values (using fractions or decimals) that produce a volume of exactly 25 cubic units.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Critique):</strong> Mia claims that a length of <strong>3 units</strong> and a width of <strong>3.25 units</strong> will work because <strong>3 + 3.25 = 6.25</strong>. Explain Mia's error and prove what volume her dimensions actually produce.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:70px; color:#9a3412;">Show your base area, two valid (length, width) designs, and critique of Mia's claim:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12;">
+                <span>Design 1: l = <span class="write-line" style="min-width:34px;"></span>, w = <span class="write-line" style="min-width:34px;"></span></span>
+                <span>Design 2: l = <span class="write-line" style="min-width:34px;"></span>, w = <span class="write-line" style="min-width:34px;"></span></span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part B Critique:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 11: Volume with Fractional Edges</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.G.2</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> 2 &times; 2 &times; 2 = <strong>8 half-inch cubes</strong> fill 1 in.&sup3;; each half-inch cube has volume <strong>1/8 in.&sup3;</strong>. (For 1/4-inch cubes: 4 &times; 4 &times; 4 = <strong>64 cubes</strong>, each = 1/64 in.&sup3;.)</li>
+            <li><strong>2. Connect It:</strong> Method 1: 4 &times; 3 &times; 2 = <strong>24 cubes</strong>; 24 &times; 1/8 = <strong>3 in.&sup3;</strong>. Method 2: 2 &times; 1.5 &times; 1 = <strong>3 in.&sup3;</strong>.</li>
+            <li><strong>3. Define It:</strong> Blank: <strong>area</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: 4 &times; 2.5 &times; 3 = <strong>30 in.&sup3;</strong>. #2: 12 &times; 1.5 = <strong>18 ft&sup3;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Find Volume:</strong> 8 &times; 3 1/4 &times; 5 = 40 &times; 13/4 = <strong>130 in.&sup3;</strong>.</li>
+            <li><strong>2. All Fractional Edges:</strong> 5/2 &times; 9/2 &times; 3/2 = 135/8 = <strong>16 7/8</strong> (or <strong>16.875 in.&sup3;</strong>).</li>
+            <li><strong>3. Packing 1/2-ft Cubes:</strong> 48 &times; 1/8 = <strong>6 ft&sup3;</strong>.</li>
+            <li><strong>4. Base Area &amp; Height:</strong> 10/3 &times; 3/2 = 30/6 = <strong>5 ft&sup3;</strong>.</li>
+            <li><strong>5. Match 1/2 cu ft:</strong> <strong>C (2 &times; 1/2 &times; 1/2 = 1/2)</strong>.</li>
+            <li><strong>6. Packing 1/4-Unit Cubes Table:</strong> 32 cubes = <strong>1/2 (0.5)</strong>; 64 cubes = <strong>1</strong>; 128 cubes = <strong>2</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Fractional Cube Volume:</strong> 1/4 &times; 1/4 &times; 1/4 = <strong>1/64 yd&sup3;</strong>.</li>
+            <li><strong>2. Mixed Numbers:</strong> 5/2 &times; 5/2 = 25/4 = <strong>6 1/4</strong> (or <strong>6.25</strong>).</li>
+            <li><strong>3. Adding vs. Multiplying:</strong> 3 &times; 2 &times; 1.5 = <strong>9 ft&sup3;</strong>.</li>
+            <li><strong>4. Cube Count vs. Volume:</strong> No; 24 &times; 1/8 = <strong>3 in.&sup3;</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>1/8</strong> &nbsp;|&nbsp; #2: <strong>3</strong> (5/2 &times; 6/5) &nbsp;|&nbsp; #3: <strong>2.5 (2 1/2)</strong> &nbsp;|&nbsp; #4: <strong>10</strong>.</li>
+            <li><strong>3. Guided #1 (Missing Height):</strong> B = 6 &times; 3 = 18; h = 45 &divide; 18 = <strong>2.5 (2 1/2) units</strong>.</li>
+            <li><strong>3. Guided #2 (Missing Width):</strong> 4 &times; 2.5 = 10; w = 20 &divide; 10 = <strong>2 inches</strong>.</li>
+            <li><strong>3. Guided #3 (Crate):</strong> <strong>Part A:</strong> 5/2 &times; 3/2 &times; 1 = 15/4 = <strong>3 3/4 (3.75) ft&sup3;</strong>. <strong>Part B:</strong> 5 &times; 3 &times; 2 = <strong>30 cubes</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Storage Box:</strong> 3/4 &times; 1/2 &times; 1/4 = <strong>3/32 ft&sup3;</strong>.</li>
+            <li><strong>2. Planter Box:</strong> 7/2 &times; 3/2 &times; 1/2 = 21/8 = <strong>2 5/8 (2.625) ft&sup3;</strong>.</li>
+            <li><strong>3. Missing Base Area:</strong> 9 &divide; 3/2 = 9 &times; 2/3 = <strong>6 sq ft</strong>.</li>
+            <li><strong>4. Missing Height:</strong> 21/4 &divide; 7/2 = 21/4 &times; 2/7 = <strong>3/2 (1 1/2) ft</strong>.</li>
+            <li><strong>5. Packed Cubes:</strong> 96 &times; 1/8 = <strong>12 ft&sup3;</strong>.</li>
+            <li><strong>6. Comparing Boxes:</strong> Box A = 9/4 = 2.25 ft&sup3;; Box B = 2 ft&sup3;. <strong>Box A</strong> is greater by <strong>1/4 (0.25) ft&sup3;</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 11: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.G.2</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Shipping Container):</strong> <strong>Part A:</strong> 6 &times; 2.5 &times; 2.5 = <strong>37.5 yd&sup3;</strong> (or 37 1/2). <strong>Part B:</strong> 37.5 &divide; (1/64) = 37.5 &times; 64 = <strong>2,400 boxes</strong> (also 24 &times; 10 &times; 10 = 2,400).</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>A:</strong> 12 in.&sup3; &nbsp;|&nbsp; <strong>B:</strong> 10 ft&sup3; &nbsp;|&nbsp; <strong>C:</strong> 1/64 in.&sup3;.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W7 (6.RP.2):</strong> $9.00 &divide; 6 = <strong>$1.50 per notebook</strong>.</li>
+                <li><strong>W8 (6.RP.3c):</strong> 60% = 12 &rarr; 10% = 2 &rarr; 100% = <strong>20 points</strong>.</li>
+                <li><strong>W9 (6.NS.1):</strong> 2 1/2 = 10/4; 10/4 &divide; 1/4 = <strong>10 servings</strong>.</li>
+                <li><strong>W10 (6.NS.1):</strong> 3/4 &times; 8/3 = <strong>2</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. School Locker:</strong> <strong>Part A:</strong> 1.5 &times; 1 &times; 4 = <strong>6 ft&sup3;</strong>. <strong>Part B:</strong> 6 &divide; (1/8) = <strong>48 bins</strong> (3 &times; 2 &times; 8 = 48).</li>
+            <li><strong>2. Comparing Heights:</strong> Prism A: h = 6 &divide; 4 = 1.5 ft. Prism B: h = 6 &divide; 2.5 = 2.4 ft. <strong>Prism B</strong> is taller by 2.4 &minus; 1.5 = <strong>0.9 ft</strong> (or <strong>9/10 ft</strong>).</li>
+            <li><strong>3. Aquarium Water:</strong> 3 &times; 1.5 &times; 1.5 = <strong>6.75 ft&sup3;</strong> (or <strong>6 3/4 ft&sup3;</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.G.2 &middot; Modeled directly on Ohio Grade 6 DOK 3 Released Item (<em>Length and Width of Prism</em>). Requires working backwards from volume and height to design multiple valid fractional edge pairs and critiquing an additive misconception.</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A:</strong> Required base area <em>B</em> = 25 &divide; 4 = <strong>6.25</strong> (or <strong>6 1/4</strong>) sq units. Any two distinct positive pairs where <strong><em>l &middot; w</em> = 6.25</strong> are valid:
+              <br>&bull; <strong><em>l</em> = 2.5 (2 1/2), <em>w</em> = 2.5 (2 1/2)</strong> &nbsp;(2.5 &times; 2.5 &times; 4 = 25)
+              <br>&bull; <strong><em>l</em> = 5, <em>w</em> = 1.25 (1 1/4)</strong> &nbsp;(5 &times; 1.25 &times; 4 = 25)
+              <br>&bull; <strong><em>l</em> = 6.25, <em>w</em> = 1</strong> &nbsp;(6.25 &times; 1 &times; 4 = 25)
+            </li>
+            <li><strong>Part B Critique:</strong> Mia <strong>added</strong> length and width instead of <strong>multiplying</strong> them to get the base area. With <em>l</em> = 3 and <em>w</em> = 3.25, the base area is 3 &times; 3.25 = 9.75 sq units, and the actual volume is 9.75 &times; 4 = <strong>39 cubic units</strong> (not 25).</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate base area (6.25) + two valid (<em>l, w</em>) pairs + clear Part B critique with actual volume (39 cu units). <strong>2 pts</strong> = Two valid pairs with incomplete critique, or one valid pair + full critique. <strong>1 pt</strong> = Finds <em>B</em> = 6.25 or one valid pair only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum &amp; Test Specs — 6.G.2)</h3>
+          <p style="margin:0;">Per Ohio's Test Specs, keep fractional unit-cube packing strictly to <strong>1/2-unit</strong> and <strong>1/4-unit</strong> cubes, and emphasize proper cubic-unit labeling on every answer.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 11 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

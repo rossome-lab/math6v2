@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 12: Adding &amp; Subtracting Multi-Digit Decimals (6.NS.3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge--none {
+      background-color: #fef2f2; border: 1.4px solid #dc2626; color: #991b1b;
+      font-size: 8.6px; font-weight: 800; padding: 1.5px 8px; border-radius: 4px; white-space: nowrap;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.4px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3.5px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 12: Adding &amp; Subtracting Multi-Digit Decimals (6.NS.3)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 12, Day 1</h1>
+              <p class="page-subtitle">Adding &amp; Subtracting Multi-Digit Decimals &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.NS.3</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Estimate First, Then Align Place Values</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.1fr 1.3fr; gap:10px; align-items:center;">
+              <div style="font-size:9.7px;">
+                <p style="margin:0 0 4px 0;">A student computes <strong>14.6 + 3.25</strong>. Before adding, estimate: <strong>15 + 3 = 18</strong>.</p>
+                <p style="margin:0;">Look at the place-value chart. Why do we write a <strong>placeholder zero</strong> so 14.6 becomes <strong>14.60</strong>?</p>
+              </div>
+              <table class="std-table">
+                <thead><tr><th>Tens</th><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>4</td><td><strong>.</strong></td><td>6</td><td style="background:#fef3c7; font-weight:800;">0</td></tr>
+                  <tr><td></td><td>3</td><td><strong>.</strong></td><td>2</td><td>5</td></tr>
+                  <tr style="background:#eff6ff; font-weight:800;"><td>1</td><td>7</td><td><strong>.</strong></td><td>8</td><td>5</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why can't you add 6 tenths and 5 hundredths directly? (2) How does estimating 15 + 3 = 18 catch a misaligned decimal point right away?
+          </div>
+        </div>
+
+        <!-- 2. Draw It / Place-Value Alignment -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Practice Alignment</span>
+            <span class="section-heading">Use Place-Value Columns &amp; Placeholder Zeros</span>
+          </div>
+          <div class="card" style="padding:7px 10px;">
+            <p style="margin:0 0 5px 0; font-size:9.6px;">Fill in the place-value table to subtract <strong>20 &minus; 7.48</strong>. Remember: <strong>20 = 20.00</strong>!</p>
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:12px; align-items:center;">
+              <table class="std-table">
+                <thead><tr><th>Tens</th><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th></tr></thead>
+                <tbody>
+                  <tr><td>2</td><td>0</td><td><strong>.</strong></td><td style="height:20px;"></td><td></td></tr>
+                  <tr><td></td><td>7</td><td><strong>.</strong></td><td>4</td><td>8</td></tr>
+                  <tr style="background:#f8fafc;"><td style="height:22px;"></td><td></td><td><strong>.</strong></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+              <div style="font-size:9.5px;">
+                <div><strong>Estimate:</strong> 20 &minus; 7 = <span class="write-line" style="min-width:34px;"></span></div>
+                <div class="math-line" style="margin-top:8px;">20 &minus; 7.48 = <span class="ost-box"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">When adding or subtracting decimals, always line up the <span class="write-line" style="width:74px;"></span> so tenths align with tenths and hundredths align with hundredths.</p>
+              <p style="margin:0;">Adding trailing zeros (like 5.4 = 5.40) does <strong>not</strong> change the <span class="write-line" style="width:65px;"></span> of a decimal.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.7px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Place Value:</strong> The value of a digit based on its position (ones, tenths, hundredths, thousandths).</p>
+              <p style="margin:0;"><strong>Placeholder Zero:</strong> A zero annexed to the right of a decimal (or after a whole number's decimal point) to align columns when subtracting or adding.</p>
+              <p style="margin:0;"><strong>Reasonableness:</strong> Using estimation before computing to verify that the decimal point is in the right spot.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Decimal Addition &amp; Subtraction</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Add Aligned Decimals</div>
+                <div class="math-line">12.45 + 6.8 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:30px;">Estimate first, then align vertically:</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Subtract with Placeholder Zero</div>
+                <div class="math-line">15.2 &minus; 4.65 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:30px;">Write 15.20 and regroup carefully:</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 12, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Adding &amp; Subtracting Multi-Digit Decimals &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.3</span>
+            <span class="calc-badge--none">NO CALCULATOR</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Add Three Place Values</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">24.7 + 8.365 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Line up the decimal points:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Subtract from a Whole Number</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">30 &minus; 12.74 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Rewrite 30 as 30.00:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Three-Term Sum</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">4.8 + 13.09 + 0.65 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your vertical addition:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Subtract Thousandths</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">9.4 &minus; 3.825 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Write 9.400 and regroup:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Grocery Change</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Elena buys snacks costing <strong>$6.45</strong> and pays with a <strong>$10.00 bill</strong>. How much change should she receive?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> $3.45</div>
+                <div><strong>B.</strong> $3.55</div>
+                <div><strong>C.</strong> $4.55</div>
+                <div><strong>D.</strong> $4.65</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:32px;">Show your subtraction:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Order of Operations</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Evaluate inside parentheses first.</p>
+              <div class="math-line">18.5 &minus; (6.25 + 4.8) = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show both steps:</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 12, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.3</span>
+            <span class="calc-badge--none">NO CALCULATOR</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Lining up the <strong>rightmost digits</strong> instead of the <strong>decimal points</strong>. (2) Dropping down a digit in subtraction without annexing a <strong>placeholder zero</strong> and regrouping. (3) Forgetting that a whole number has an invisible decimal point on its right (<strong>15 = 15.00</strong>).
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Right-Aligned Instead of Decimal-Aligned</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">For <strong>4.5 + 1.23</strong>, Devon lined up the 5 under the 3 and got <strong>1.68</strong>. Use an estimate to prove 1.68 is impossible and find the true sum.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show aligned addition:</div>
+              <div class="answer-row">4.5 + 1.23 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Missing Placeholder Zero</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">For <strong>8.4 &minus; 2.17</strong>, Sofia brought the 7 straight down and wrote <strong>6.37</strong>. Annex a zero to 8.40 and subtract correctly.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show 8.40 &minus; 2.17:</div>
+              <div class="answer-row">8.4 &minus; 2.17 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Whole Number Decimal Point</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">For <strong>12 + 0.45</strong>, Leo wrote <strong>0.57</strong> because he placed 12 in the hundredths! Where is the decimal point in 12? Find the true sum.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show 12.00 + 0.45:</div>
+              <div class="answer-row">12 + 0.45 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Regrouping Across Zeros</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">Compute <strong>50.00 &minus; 18.63</strong> carefully and check your answer by adding your result back to 18.63.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Subtract and check:</div>
+              <div class="answer-row">50 &minus; 18.63 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Aligned Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 12, Day 2</h1>
+              <p class="page-subtitle">Adding &amp; Subtracting Multi-Digit Decimals &middot; Prerequisite Bridge &amp; Guided Fluency</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.NS.3</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Rounding &amp; Mental Estimation</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Round 17.84 to the nearest whole number.</div>
+              <div class="math-line">17.84 &approx; <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Estimate the sum by rounding to whole numbers.</div>
+              <div class="math-line">23.15 + 9.88 &approx; <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Rewrite 6.5 with hundredths.</div>
+              <div class="math-line">6.5 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Subtract whole numbers with regrouping.</div>
+              <div class="math-line">400 &minus; 167 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              Adding and subtracting decimals uses the <strong>exact same regrouping algorithm</strong> as whole numbers (like 400 &minus; 167). The only extra step is aligning the decimal points vertically and bringing the decimal point straight down into your answer!
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Fluency</span>
+            <span class="section-heading">Non-Calculator Multi-Step Decimal Problems</span>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Track Relay Times</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Four runners finish a relay with lap times of <strong>12.45 s</strong>, <strong>11.9 s</strong>, <strong>12.08 s</strong>, and <strong>11.67 s</strong>. Find the team's <strong>total relay time</strong>.</p>
+            <div class="scratch-area" style="min-height:48px;">Align all four decimals vertically (write 11.90):</div>
+            <div class="answer-row">Total time = <span class="ost-box"></span> seconds</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Perimeter of a Garden</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A triangular garden has side lengths <strong>8.75 m</strong>, <strong>6.4 m</strong>, and <strong>10.125 m</strong>. What is the <strong>perimeter</strong> of the garden?</p>
+            <div class="scratch-area" style="min-height:46px;">Annex placeholder zeros so all three have thousandths:</div>
+            <div class="answer-row">Perimeter = <span class="ost-box"></span> m</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Missing Addend (Inverse Operation)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Find the missing decimal that makes the equation true.</p>
+            <div class="math-line" style="font-size:9.8px;">14.37 + <span class="ost-box"></span> = 25.1</div>
+            <div class="scratch-area" style="min-height:42px;">Subtract 25.10 &minus; 14.37:</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT FLUENCY PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 12, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Non-Calculator Fluency Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.3</span>
+            <span class="calc-badge--none">NO CALCULATOR</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Decimal Sum</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">37.08 + 9.954 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your vertical work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Decimal Difference</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">42.3 &minus; 16.85 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your vertical work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Subtract from 100</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">100 &minus; 34.62 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Write 100.00 and regroup:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Order of Operations</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">28.4 &minus; 9.75 + 3.6 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Work left to right:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Rainfall Comparison</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">April had <strong>4.35 inches</strong> of rain and May had <strong>2.875 inches</strong>. How many <strong>more</strong> inches of rain fell in April than in May?</p>
+            </div>
+            <div class="scratch-area" style="min-height:46px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> inches</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Select Equivalent Expressions</span><span class="item-tag">Select All That Apply</span></div>
+              <p style="margin:0 0 5px 0;">Select <strong>all</strong> expressions equal to <strong>7.5</strong>.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>A.</strong>&nbsp;10 &minus; 2.5</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>B.</strong>&nbsp;4.85 + 2.65</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>C.</strong>&nbsp;9.2 &minus; 1.8</div>
+                <div style="display:flex; align-items:center;"><span class="checkbox-sq"></span><strong>D.</strong>&nbsp;3.05 + 4.45</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Check each expression:</div>
+            <div class="answer-row">Letters: <span class="ost-box" style="min-width:68px;"></span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 12, Day 3</h1>
+              <p class="page-subtitle">Adding &amp; Subtracting Multi-Digit Decimals &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.NS.3</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Step Bank Account Ledger</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Checking Account Balance</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0;">Jordan starts the week with <strong>$125.40</strong> in savings. He deposits <strong>$38.75</strong> from mowing lawns, then buys a pair of cleats for <strong>$64.99</strong> and shin guards for <strong>$19.50</strong>.</p>
+            <div class="scratch-area" style="min-height:48px;">Step 1: Add starting balance + deposit. &nbsp; Step 2: Add both purchases. &nbsp; Step 3: Subtract purchases from total.</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Total spent = $<span class="ost-box"></span></span>
+              <span>Part B: Ending balance = $<span class="ost-box"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">DOK 1 Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">6.7 + 4.85 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">10 &minus; 3.46 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">9.04 &minus; 2.8 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 8–11 OST-Style) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 8–11 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W8. Benchmark Percents</span><span class="item-tag">6.RP.3c</span></div>
+                <p style="margin:0 0 4px 0;">What is <strong>25% of 64</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W9. Fraction Model</span><span class="item-tag">6.NS.1</span></div>
+                <p style="margin:0 0 4px 0;">How many <strong>1/3-cup</strong> scoops are in <strong>4 cups</strong> of flour?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> scoops</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W10. Fraction Algorithm</span><span class="item-tag">6.NS.1</span></div>
+                <p style="margin:0 0 4px 0;">Compute the exact quotient below.</p>
+                <div class="math-line" style="font-size:9.6px;">5/8 &divide; 1/4 = <span class="ost-box"></span></div>
+              </div>
+              <div class="scratch-area" style="min-height:24px;">Work:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W11. Prism Volume</span><span class="item-tag">6.G.2</span></div>
+                <p style="margin:0 0 4px 0;">Find the volume of a prism measuring <strong>4 in. &times; 2 1/2 in. &times; 2 in.</strong></p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> in.&sup3;</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 12, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.3</span>
+            <span class="calc-badge--none">NO CALCULATOR</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Non-Calculator Decimal Applications</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Long Jump Record</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">On her first jump, Maya jumped <strong>4.68 meters</strong>. Her second jump was <strong>0.35 meters longer</strong> than her first jump. The school record is <strong>5.4 meters</strong>. How many meters short of the school record was Maya's <strong>second jump</strong>?</p>
+            <div class="scratch-area" style="min-height:48px;">Step 1: Find second jump. &nbsp; Step 2: Subtract from 5.40 m.</div>
+            <div class="answer-row"><span class="ost-box"></span> meters short</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Hiking Backpack Weight Limit</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">A hiker's pack can hold at most <strong>15.0 kilograms</strong>. She has packed a tent (<strong>3.85 kg</strong>), sleeping bag (<strong>2.4 kg</strong>), and food (<strong>4.625 kg</strong>). How many more kilograms can she pack without exceeding 15.0 kg?</p>
+            <div class="scratch-area" style="min-height:48px;">Add the three items, then subtract from 15.000 kg:</div>
+            <div class="answer-row"><span class="ost-box"></span> kg remaining</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Missing Digit Puzzle</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0 0 4px 0;">Find the exact decimal value of <strong><em>n</em></strong> that makes the equation true.</p>
+            <div class="math-line" style="font-size:9.8px;">36.2 &minus; <em>n</em> = 18.745</div>
+            <div class="scratch-area" style="min-height:42px;">Show your subtraction (36.200 &minus; 18.745):</div>
+            <div class="answer-row"><em>n</em> = <span class="ost-box"></span></div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Budget Optimization &amp; Mathematical Proof</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Class Party Shopping — Maximize Items Under a $25.00 Budget</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                A committee has exactly <strong>$25.00</strong> to spend on snacks from this price list (each item may be bought <strong>at most once</strong>): <strong>Pretzels ($4.79)</strong>, <strong>Fruit Tray ($9.45)</strong>, <strong>Juice Box Pack ($6.85)</strong>, <strong>Cookies ($5.38)</strong>, and <strong>Popcorn ($3.95)</strong>.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A (Optimize):</strong> Choose a combination of <strong>4 different items</strong> whose total cost is as close as possible to <strong>$25.00 without going over</strong>. Show the exact sum and the exact change remaining.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Justify):</strong> Prove mathematically why it is <strong>impossible</strong> to buy all 4 items if the committee insists on including <strong>both</strong> the Fruit Tray and the Juice Box Pack alongside two other items.
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:70px; color:#9a3412;">Show your exact non-calculator additions and proof for Part A and Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12;">
+                <span>Part A Total: $<span class="write-line" style="width:62px;"></span></span>
+                <span>Change Left: $<span class="write-line" style="width:62px;"></span></span>
+                <span>Item Left Out: <span class="write-line" style="width:95px;"></span></span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part B Proof:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 12: Adding &amp; Subtracting Decimals</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.NS.3 (NO CALCULATOR)</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Placeholder zero aligns hundredths (6 tenths = 60 hundredths) so like place values add cleanly. 14.60 + 3.25 = 17.85 (close to estimate 18).</li>
+            <li><strong>2. Practice Alignment:</strong> 20.00 &minus; 7.48 = <strong>12.52</strong> (Estimate: 20 &minus; 7 = 13).</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>decimal points</strong>. Blank 2: <strong>value</strong>.</li>
+            <li><strong>4. Do It:</strong> #1: 12.45 + 6.80 = <strong>19.25</strong>. #2: 15.20 &minus; 4.65 = <strong>10.55</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational DOK 1 Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 24.700 + 8.365 = <strong>33.065</strong>.</li>
+            <li><strong>2.</strong> 30.00 &minus; 12.74 = <strong>17.26</strong>.</li>
+            <li><strong>3.</strong> 4.80 + 13.09 + 0.65 = <strong>18.54</strong>.</li>
+            <li><strong>4.</strong> 9.400 &minus; 3.825 = <strong>5.575</strong>.</li>
+            <li><strong>5.</strong> <strong>B ($3.55)</strong> — 10.00 &minus; 6.45 = 3.55.</li>
+            <li><strong>6.</strong> 6.25 + 4.80 = 11.05; 18.50 &minus; 11.05 = <strong>7.45</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Right-Aligned:</strong> Estimate 4.5 + 1.2 &approx; 5.7 (cannot be 1.68). True sum: 4.50 + 1.23 = <strong>5.73</strong>.</li>
+            <li><strong>2. Missing Placeholder Zero:</strong> 8.40 &minus; 2.17 = <strong>6.23</strong>.</li>
+            <li><strong>3. Whole Number Decimal Point:</strong> 12 = 12.00; 12.00 + 0.45 = <strong>12.45</strong>.</li>
+            <li><strong>4. Regrouping Across Zeros:</strong> 50.00 &minus; 18.63 = <strong>31.37</strong> (Check: 31.37 + 18.63 = 50.00).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Fluency)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>18</strong> &nbsp;|&nbsp; #2: <strong>33</strong> (23 + 10) &nbsp;|&nbsp; #3: <strong>6.50</strong> &nbsp;|&nbsp; #4: <strong>233</strong>.</li>
+            <li><strong>3. Guided #1 (Track Relay):</strong> 12.45 + 11.90 + 12.08 + 11.67 = <strong>48.10 seconds</strong> (or 48.1).</li>
+            <li><strong>3. Guided #2 (Garden Perimeter):</strong> 8.750 + 6.400 + 10.125 = <strong>25.275 m</strong>.</li>
+            <li><strong>3. Guided #3 (Missing Addend):</strong> 25.10 &minus; 14.37 = <strong>10.73</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Fluency Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 37.080 + 9.954 = <strong>47.034</strong>.</li>
+            <li><strong>2.</strong> 42.30 &minus; 16.85 = <strong>25.45</strong>.</li>
+            <li><strong>3.</strong> 100.00 &minus; 34.62 = <strong>65.38</strong>.</li>
+            <li><strong>4.</strong> 28.40 &minus; 9.75 = 18.65; 18.65 + 3.60 = <strong>22.25</strong>.</li>
+            <li><strong>5.</strong> 4.350 &minus; 2.875 = <strong>1.475 inches</strong>.</li>
+            <li><strong>6. Select All (= 7.5):</strong> <strong>A (10 &minus; 2.5), B (4.85 + 2.65), D (3.05 + 4.45)</strong>. (C = 7.4.)</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 12: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.NS.3 (NO CALCULATOR)</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Checking Balance):</strong> $125.40 + $38.75 = $164.15. <strong>Part A (Total spent):</strong> $64.99 + $19.50 = <strong>$84.49</strong>. <strong>Part B (Ending balance):</strong> $164.15 &minus; $84.49 = <strong>$79.66</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> <strong>11.55</strong> &nbsp;|&nbsp; <strong>6.54</strong> &nbsp;|&nbsp; <strong>6.24</strong>.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W8 (6.RP.3c):</strong> 25% of 64 = 64 &divide; 4 = <strong>16</strong>.</li>
+                <li><strong>W9 (6.NS.1):</strong> 4 &divide; 1/3 = <strong>12 scoops</strong>.</li>
+                <li><strong>W10 (6.NS.1):</strong> 5/8 &times; 4/1 = 20/8 = <strong>5/2</strong> (or <strong>2 1/2</strong>).</li>
+                <li><strong>W11 (6.G.2):</strong> 4 &times; 2.5 &times; 2 = <strong>20 in.&sup3;</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Long Jump Record:</strong> Second jump = 4.68 + 0.35 = 5.03 m. Short of record = 5.40 &minus; 5.03 = <strong>0.37 meters short</strong>.</li>
+            <li><strong>2. Backpack Limit:</strong> Packed = 3.850 + 2.400 + 4.625 = 10.875 kg. Remaining = 15.000 &minus; 10.875 = <strong>4.125 kg</strong>.</li>
+            <li><strong>3. Missing Digit Puzzle:</strong> <em>n</em> = 36.200 &minus; 18.745 = <strong>17.455</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.NS.3 (Non-Calculator) &middot; Webb/Hess DOK 3 (Optimize a multi-item decimal sum under a strict budget constraint and construct a mathematical proof by checking the minimum possible combination).</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A (Optimal 4-Item Set):</strong> All 5 items total $4.79 + $9.45 + $6.85 + $5.38 + $3.95 = $30.42. To stay &le; $25.00, we must leave out an item costing at least $30.42 &minus; $25.00 = $5.42. Leaving out <strong>Juice Box Pack ($6.85)</strong> gives the closest total under $25: <strong>Fruit Tray ($9.45) + Cookies ($5.38) + Pretzels ($4.79) + Popcorn ($3.95) = $23.57</strong>, with <strong>$1.43</strong> change remaining. *(Leaving out Fruit Tray gives $20.97, which is farther from $25.)*</li>
+            <li><strong>Part B Proof:</strong> Fruit Tray ($9.45) + Juice Box Pack ($6.85) = <strong>$16.30</strong>. Even if you add the two <strong>cheapest</strong> remaining items — Popcorn ($3.95) + Pretzels ($4.79) = <strong>$8.74</strong> — the minimum possible 4-item total is $16.30 + $8.74 = <strong>$25.04</strong>, which exceeds $25.00 by $0.04!</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Identifies optimal 4-item set ($23.57, $1.43 change, leaving out Juice Box Pack) + proves minimum with Fruit Tray &amp; Juice Box is $25.04 &gt; $25.00. <strong>2 pts</strong> = Accurate Part A or accurate Part B with minor arithmetic slip. <strong>1 pt</strong> = Finds a valid under-$25 4-item set (e.g., $20.97) without optimizing or proving Part B.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum &amp; Test Specs — 6.NS.3)</h3>
+          <p style="margin:0;">Ohio's Test Specs strictly prohibit calculators on <strong>6.NS.3</strong> items. Require students to write a quick whole-number estimate before every calculation and check subtraction by adding back.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 12 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

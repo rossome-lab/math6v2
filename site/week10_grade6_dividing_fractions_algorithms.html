@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 10: Dividing Fractions Using Common Denominators &amp; Algorithms (6.NS.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 48px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .checkbox-sq {
+      display: inline-block; width: 11px; height: 11px; border: 1.4px solid #1e3a5f;
+      border-radius: 2px; vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 10: Dividing Fractions Using Common Denominators &amp; Algorithms (6.NS.1)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 10, Day 1</h1>
+              <p class="page-subtitle">Dividing Fractions Using Common Denominators &amp; Algorithms &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.NS.1</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Two Strategies for 2/3 &divide; 3/4</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:5px;">
+            <div class="card" style="font-size:9.6px; background:#f8fafc;">
+              <div class="prob-num" style="margin-bottom:3px;">Strategy A: Common Denominator</div>
+              <div class="math-line" style="font-size:9.8px;">2/3 &divide; 3/4 = 8/12 &divide; 9/12 = 8/9</div>
+              <p style="margin:4px 0 0 0;">Both fractions are rewritten in twelfths, then we divide the numerators: <strong>8 &divide; 9 = 8/9</strong>.</p>
+            </div>
+            <div class="card" style="font-size:9.6px; background:#eff6ff;">
+              <div class="prob-num" style="margin-bottom:3px;">Strategy B: Multiply by the Reciprocal</div>
+              <div class="math-line" style="font-size:9.8px;">2/3 &divide; 3/4 = 2/3 &times; 4/3 = 8/9</div>
+              <p style="margin:4px 0 0 0;">We multiply the dividend (<strong>2/3</strong>) by the reciprocal of the divisor (<strong>4/3</strong>) to get <strong>8/9</strong>.</p>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) Why do both strategies give <strong>8/9</strong>? (2) Check with multiplication: does <strong>3/4 &times; 8/9 = 2/3</strong>?
+          </div>
+        </div>
+
+        <!-- 2. Draw It / Connect Both Strategies -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Connect It</span>
+            <span class="section-heading">Solve One Problem Both Ways</span>
+          </div>
+          <div class="card" style="padding:8px 10px;">
+            <p style="margin:0 0 6px 0; font-size:9.7px;">Compute <strong>3/5 &divide; 2/3</strong> using both strategies and confirm that you get the exact same quotient.</p>
+            <div class="grid-2" style="font-size:9.5px;">
+              <div style="border:1px solid #cbd5e1; border-radius:6px; padding:7px 9px; background:#f8fafc;">
+                <strong>Way 1: Common Denominator (15ths)</strong>
+                <div class="math-line" style="margin-top:6px;">3/5 &divide; 2/3 = <span class="write-line" style="min-width:24px;"></span>/15 &divide; <span class="write-line" style="min-width:24px;"></span>/15 = <span class="ost-box"></span></div>
+              </div>
+              <div style="border:1px solid #cbd5e1; border-radius:6px; padding:7px 9px; background:#eff6ff;">
+                <strong>Way 2: Multiply by the Reciprocal</strong>
+                <div class="math-line" style="margin-top:6px;">3/5 &divide; 2/3 = 3/5 &times; <span class="write-line" style="min-width:34px;"></span> = <span class="ost-box"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.8px; justify-content:center; gap:7px;">
+              <p style="margin:0;">Two numbers are <strong>reciprocals</strong> if their product equals <span class="write-line" style="min-width:34px;"></span>.</p>
+              <p style="margin:0;">Before dividing with <strong>mixed numbers</strong>, rewrite each mixed number as a <span class="write-line" style="width:72px;"></span> greater than 1.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.7px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Reciprocal:</strong> Two nonzero fractions whose product is 1 (example: the reciprocal of 3/4 is 4/3 because 3/4 &times; 4/3 = 1).</p>
+              <p style="margin:0;"><strong>Common-Denominator Method:</strong> Rewrite both fractions with the same denominator, then divide the numerators.</p>
+              <p style="margin:0;"><strong>Invert-and-Multiply Rule:</strong> (<em>a/b</em>) &divide; (<em>c/d</em>) = (<em>a/b</em>) &times; (<em>d/c</em>) = (<em>a &middot; d</em>) / (<em>b &middot; c</em>).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Algorithm Practice</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Proper Fraction Division</div>
+                <div class="math-line">4/7 &divide; 2/3 = ?</div>
+              </div>
+              <div class="scratch-area" style="min-height:30px;">Show your work:</div>
+              <div class="answer-row">Quotient = <span class="ost-box"></span></div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Mixed Number Division</div>
+                <div class="math-line">2 1/2 &divide; 5/6 = ?</div>
+              </div>
+              <div class="scratch-area" style="min-height:30px;">Rewrite 2 1/2 as 5/2 first:</div>
+              <div class="answer-row">Quotient = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL ALGORITHM PRACTICE -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 10, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Dividing Fractions Using Common Denominators &amp; Algorithms &middot; Foundational Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.1</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Fraction by Fraction</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of the expression below.</p>
+              <div class="math-line">5/6 &divide; 2/3 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show your work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Fraction by Whole Number</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of the expression below.</p>
+              <div class="math-line">9/4 &divide; 3 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Rewrite 3 as 3/1:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Whole Number by Fraction</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of the expression below.</p>
+              <div class="math-line">6 &divide; 3/5 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Show your work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Mixed Number by Fraction</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of the expression below.</p>
+              <div class="math-line">3 1/3 &divide; 5/6 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Rewrite 3 1/3 as 10/3:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Equivalent Multiplication</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">Which expression has the exact same value as <strong>7/8 &divide; 3/4</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 8/7 &times; 3/4</div>
+                <div><strong>B.</strong> 7/8 &times; 3/4</div>
+                <div><strong>C.</strong> 7/8 &times; 4/3</div>
+                <div><strong>D.</strong> 8/7 &times; 4/3</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:32px;">Show your reasoning:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Mixed Number by Mixed Number</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the value of the expression below.</p>
+              <div class="math-line">4 1/2 &divide; 1 1/2 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:50px;">Rewrite both mixed numbers as halves:</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 10, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.1</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+
+          <div class="callout-amber" style="font-size:9.7px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) Inverting the <strong>first fraction (dividend)</strong> instead of the <strong>second fraction (divisor)</strong>. (2) Trying to divide whole numbers and fractions separately in a mixed number. (3) Forgetting to keep the remainder as a fraction of the divisor (or rounding down for "complete items").
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.9px;">
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Inverting the Wrong Fraction</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">To solve <strong>2/5 &divide; 4/3</strong>, Ben wrote <strong>5/2 &times; 4/3 = 20/6</strong>. Explain Ben's error and compute the true quotient.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Show the correct reciprocal step:</div>
+              <div class="answer-row">2/5 &divide; 4/3 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Splitting Mixed Numbers Wrong</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">For <strong>3 1/2 &divide; 1 1/4</strong>, Maya divided <strong>3 &divide; 1 = 3</strong> and <strong>1/2 &divide; 1/4 = 2</strong> and wrote <strong>3 + 2 = 5</strong>. Rewrite both as fractions greater than 1 and solve correctly.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">7/2 &divide; 5/4 = ___:</div>
+              <div class="answer-row">3 1/2 &divide; 1 1/4 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Whole Number Divisor</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">For <strong>5/6 &divide; 2</strong>, Kai multiplied <strong>5/6 &times; 2 = 10/6</strong>. Why should dividing by 2 make 5/6 <strong>smaller</strong>, not larger? Find the right answer.</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Multiply 5/6 by the reciprocal of 2 (which is 1/2):</div>
+              <div class="answer-row">5/6 &divide; 2 = <span class="ost-box"></span></div>
+            </div>
+
+            <div class="card" style="gap:5px;">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Complete Portions Only</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A baker has <strong>7 cups</strong> of flour and needs <strong>1 1/2 cups</strong> per loaf. She finds <strong>7 &divide; 1 1/2 = 4 2/3</strong>. How many <strong>complete loaves</strong> can she bake?</p>
+              </div>
+              <div class="scratch-area" style="min-height:36px;">Explain why you round down to whole loaves:</div>
+              <div class="answer-row"><span class="ost-box"></span> complete loaves</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Worked Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:14px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED PRACTICE -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 10, Day 2</h1>
+              <p class="page-subtitle">Dividing Fractions Using Common Denominators &amp; Algorithms &middot; Prerequisite Bridge &amp; Guided Practice</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.NS.1</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Reciprocals &amp; Multiplying Fractions</span>
+          </div>
+          <div class="grid-2" style="gap:8px; font-size:9.8px;">
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>1.</strong> Write the reciprocal of 5/8.</div>
+              <div class="math-line">5/8 &times; <span class="ost-box"></span> = 1</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>2.</strong> Write the reciprocal of 6.</div>
+              <div class="math-line">6 &times; <span class="ost-box"></span> = 1</div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>3.</strong> Multiply the two fractions.</div>
+              <div class="math-line">3/4 &times; 5/6 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:7px 9px;">
+              <div><strong>4.</strong> Rewrite 4 2/5 as a fraction greater than 1.</div>
+              <div class="math-line">4 2/5 = <span class="ost-box"></span> / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:7px 11px;">
+            <div style="font-size:10px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — How This Connects</div>
+            <p style="margin:0; font-size:9.8px;">
+              When mixed numbers have large or messy denominators, converting each mixed number to a single fraction and <strong>multiplying by the reciprocal of the divisor</strong> is fast, accurate, and always matches the visual model!
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided Practice</span>
+            <span class="section-heading">OST-Style Algorithm Problems</span>
+          </div>
+
+          <!-- Mirrors Ohio's Cord Bracelets Released Item! -->
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Cord Bracelets (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Frances makes cord bracelets. She has <strong>71 1/2 inches</strong> of cord. Each bracelet uses <strong>6 5/6 inches</strong> of cord. How many <strong>complete</strong> bracelets can Frances make?</p>
+            <div class="scratch-area" style="min-height:48px;">Step 1: 71 1/2 = 143/2 and 6 5/6 = 41/6. &nbsp; Step 2: Compute 143/2 &times; 6/41 = 429/41.</div>
+            <div class="answer-row"><span class="ost-box"></span> complete bracelets</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Rectangular Garden Width</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A rectangular garden bed has an area of <strong>11 1/4 square feet</strong> and a length of <strong>4 1/2 feet</strong>. What is the <strong>width</strong> of the garden bed?</p>
+            <div class="scratch-area" style="min-height:46px;">Width = Area &divide; Length = 45/4 &divide; 9/2:</div>
+            <div class="answer-row">Width = <span class="ost-box"></span> feet</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Bare Mixed-Number Expression</span><span class="item-tag">Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">Find the exact value of the expression below.</p>
+            <div class="math-line" style="font-size:9.8px;">5 1/4 &divide; 7/8 = <span class="ost-box"></span></div>
+            <div class="scratch-area" style="min-height:42px;">Show your work:</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT PRACTICE -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 10, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent Practice — Common Denominators &amp; Fraction Division Algorithm</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.1</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:11px; flex:1; font-size:10px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Compute Quotient</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">7/9 &divide; 2/3 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Compute Quotient</span><span class="item-tag">Equation Response</span></div>
+              <div class="math-line">15/4 &divide; 5 = <span class="ost-box"></span></div>
+            </div>
+            <div class="scratch-area" style="min-height:54px;">Show your work:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Trail Mix Bags</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A camp has <strong>8 3/4 pounds</strong> of trail mix and packs <strong>5/8 pound</strong> into each bag. How many bags can be filled?</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> bags</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Wooden Dowels</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 5px 0;">A <strong>10 1/2-foot</strong> dowel is cut into pieces that are <strong>1 3/4 feet</strong> long. How many pieces are cut?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-left:4px;">
+                <div><strong>A.</strong> 5 pieces</div>
+                <div><strong>B.</strong> 6 pieces</div>
+                <div><strong>C.</strong> 7 pieces</div>
+                <div><strong>D.</strong> 8 pieces</div>
+              </div>
+            </div>
+            <div class="scratch-area" style="min-height:34px;">21/2 &divide; 7/4:</div>
+            <div class="answer-row">Choice: <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Missing Factor</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">Find the missing fraction that makes the equation true.</p>
+              <div class="math-line"><span class="ost-box"></span> &times; 3/5 = 9/10</div>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Solve using 9/10 &divide; 3/5:</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Complete Bottles</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0 0 4px 0;">A tank holds <strong>9 1/2 liters</strong> of juice. Each bottle holds <strong>1 1/4 liters</strong>. How many <strong>complete</strong> bottles can be filled?</p>
+            </div>
+            <div class="scratch-area" style="min-height:48px;">Show your work:</div>
+            <div class="answer-row"><span class="ost-box"></span> complete bottles</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, LOCK-IN & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 10, Day 3</h1>
+              <p class="page-subtitle">Dividing Fractions Using Common Denominators &amp; Algorithms &middot; Guided DOK 2, Lock-In &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standard: 6.NS.1</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Multi-Step Fraction Division &amp; Cost</span>
+          </div>
+          <div class="work-box" style="font-size:9.8px; gap:5px;">
+            <div class="card-top"><span class="prob-num">Art Class Paint Jars</span><span class="item-tag">DOK 2 &middot; Multi-Part</span></div>
+            <p style="margin:0;">An art teacher buys <strong>4 jugs of paint</strong>. Each jug holds <strong>1 1/2 liters</strong>. She pours <strong>3/8 liter</strong> of paint into each table jar.</p>
+            <div class="scratch-area" style="min-height:48px;">Step 1: Total liters = 4 &times; 1 1/2. &nbsp; Step 2: Divide total liters by 3/8 liter per jar.</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#1e3a5f;">
+              <span>Part A: Total paint = <span class="ost-box"></span> liters</span>
+              <span>Part B: Table jars filled = <span class="ost-box"></span> jars</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lock-In Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Lock-In</span>
+            <span class="section-heading">Quick Check</span>
+          </div>
+          <div class="grid-3" style="font-size:9.5px;">
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">3/5 &divide; 3/10 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">8/3 &divide; 4 = <span class="ost-box"></span></div>
+            </div>
+            <div class="card" style="padding:6px 8px;">
+              <div class="math-line" style="margin:0;">2 1/4 &divide; 3/4 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 6–9 OST-Style) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 6–9 OST-Style Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; gap:8px; font-size:9.6px;">
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W6. Unit Conversion</span><span class="item-tag">6.RP.3d</span></div>
+                <p style="margin:0 0 4px 0;">A shelf is <strong>4.5 feet</strong> long (<strong>1 ft = 12 in.</strong>). What is the length of the shelf in <strong>inches</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> inches</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W7. Constant Speed</span><span class="item-tag">6.RP.3b</span></div>
+                <p style="margin:0 0 4px 0;">A train travels <strong>180 miles in 3 hours</strong>. At this rate, how far does it travel in <strong>5 hours</strong>?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Work:</div>
+              <div class="answer-row"><span class="ost-box"></span> miles</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W8. Benchmark Percents</span><span class="item-tag">6.RP.3c</span></div>
+                <p style="margin:0 0 4px 0;">A sweater costs <strong>$40</strong>. During a sale, it is <strong>15% off</strong>. How many dollars is the discount?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">10% + 5%:</div>
+              <div class="answer-row">$<span class="ost-box"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W9. Story Context</span><span class="item-tag">6.NS.1</span></div>
+                <p style="margin:0 0 4px 0;">A jug has <strong>6 cups</strong> of cider. Each mug holds <strong>3/4 cup</strong>. How many mugs can be filled?</p>
+              </div>
+              <div class="scratch-area" style="min-height:26px;">Model or divide 6 &divide; 3/4:</div>
+              <div class="answer-row"><span class="ost-box"></span> mugs</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 + MANDATORY DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 10, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standard: 6.NS.1</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">Extended DOK 2</span>
+            <span class="section-heading">Multi-Step Fraction Division Problems</span>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">1. Rectangular Rug Length</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0 0 4px 0;">A rectangular hallway rug has an area of <strong>16 1/2 square feet</strong> and a width of <strong>2 3/4 feet</strong>. What is the <strong>length</strong> of the rug?</p>
+            <div class="scratch-area" style="min-height:50px;">Show your work (33/2 &divide; 11/4):</div>
+            <div class="answer-row">Length = <span class="ost-box"></span> feet</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">2. Hiking Water Refills</span><span class="item-tag">DOK 2 &middot; Multi-Step</span></div>
+            <p style="margin:0 0 4px 0;">A hiker carries <strong>3 canteens</strong>, each holding <strong>1 1/3 liters</strong> of water. She drinks <strong>2/5 liter</strong> every mile. For how many miles will her water last?</p>
+            <div class="scratch-area" style="min-height:50px;">Step 1: Total liters = 3 &times; 1 1/3. &nbsp; Step 2: Divide by 2/5.</div>
+            <div class="answer-row"><span class="ost-box"></span> miles</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.8px;">
+            <div class="card-top"><span class="prob-num">3. Comparing Quotients Without Calculating</span><span class="item-tag">DOK 2 &middot; Reasoning</span></div>
+            <p style="margin:0 0 4px 0;">Without computing the exact answers, circle which expression has the <strong>greater quotient</strong>: &nbsp; <strong>5/6 &divide; 1/3</strong> &nbsp; or &nbsp; <strong>5/6 &divide; 2/3</strong>. Then verify by computing both.</p>
+            <div class="scratch-area" style="min-height:46px;">Explain why dividing by a smaller divisor gives a greater quotient, then compute both:</div>
+            <div class="answer-row">5/6 &divide; 1/3 = <span class="ost-box"></span> &nbsp;|&nbsp; 5/6 &divide; 2/3 = <span class="ost-box"></span></div>
+          </div>
+        </div>
+
+        <!-- Mandatory Day 3 DOK 3 Challenge -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill section-pill--dok3">DOK 3 Challenge</span>
+            <span class="section-heading">Strategic Thinking, Remainder Analysis &amp; Design</span>
+          </div>
+          <div class="callout-dok3" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:9.7px;">
+            <div>
+              <div class="card-top">
+                <span class="prob-num" style="color:#7c2d12;">4. Ribbon Cutting Plan — Minimize Waste &amp; Justify</span>
+                <span class="item-tag" style="border-color:#9a3412; color:#7c2d12; background:#ffedd5;">DOK 3 &middot; Constructed Response</span>
+              </div>
+              <p style="margin:0 0 4px 0;">
+                A craft club has a <strong>14-foot</strong> spool of ribbon to make award sashes. They are choosing between two sash lengths: <strong>Plan A uses 1 3/4 feet per sash</strong>, and <strong>Plan B uses 1 1/2 feet per sash</strong>.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part A:</strong> Find how many <strong>complete sashes</strong> each plan produces from the 14-foot spool, and calculate the exact <strong>leftover ribbon (in feet)</strong> for each plan.
+              </p>
+              <p style="margin:0 0 4px 0;">
+                <strong>Part B (Justify &amp; Design):</strong> Which plan wastes <strong>zero ribbon</strong>? For the plan that has leftover ribbon, how many additional feet of ribbon would the club need to buy to make <strong>one more complete sash</strong> with zero waste?
+              </p>
+            </div>
+            <div class="scratch-area" style="background:#ffffff; border-color:#fdba74; min-height:74px; color:#9a3412;">Show your division, leftover-ribbon calculations, and justification for Part A and Part B:</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; font-weight:700; color:#7c2d12;">
+                <span>Plan A: <span class="write-line" style="min-width:30px;"></span> sashes (<span class="write-line" style="min-width:30px;"></span> ft left)</span>
+                <span>Plan B: <span class="write-line" style="min-width:30px;"></span> sashes (<span class="write-line" style="min-width:30px;"></span> ft left)</span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:6px; font-size:9.5px; font-weight:700; color:#7c2d12;">
+                <span style="white-space:nowrap;">Part B Answer &amp; Proof:</span>
+                <span class="full-write-line" style="height:14px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 10: Dividing Fractions Algorithms</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.NS.1</div>
+            <div>Key Page 1 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 1 (Conceptual Launch)</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Check: 3/4 &times; 8/9 = 24/36 = 2/3. Both strategies compute the exact same ratio of numerators over a common unit.</li>
+            <li><strong>2. Connect It:</strong> Way 1: 9/15 &divide; 10/15 = <strong>9/10</strong>. Way 2: 3/5 &times; <strong>3/2</strong> = <strong>9/10</strong>.</li>
+            <li><strong>3. Define It:</strong> Blank 1: <strong>1</strong>. Blank 2: <strong>fraction</strong> (improper fraction / fraction greater than 1).</li>
+            <li><strong>4. Do It:</strong> #1: 4/7 &times; 3/2 = 12/14 = <strong>6/7</strong>. #2: 5/2 &times; 6/5 = 30/10 = <strong>3</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 2 (Foundational Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 5/6 &times; 3/2 = 15/12 = <strong>5/4</strong> (or <strong>1 1/4</strong>).</li>
+            <li><strong>2.</strong> 9/4 &times; 1/3 = 9/12 = <strong>3/4</strong>.</li>
+            <li><strong>3.</strong> 6 &times; 5/3 = 30/3 = <strong>10</strong>.</li>
+            <li><strong>4.</strong> 10/3 &times; 6/5 = 60/15 = <strong>4</strong>.</li>
+            <li><strong>5.</strong> <strong>C (7/8 &times; 4/3)</strong>.</li>
+            <li><strong>6.</strong> 9/2 &divide; 3/2 = <strong>3</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Page 3 (Common Misconceptions)</h3>
+          <ul class="key-list">
+            <li><strong>1. Inverting Wrong Fraction:</strong> Ben inverted the dividend instead of the divisor. 2/5 &times; 3/4 = 6/20 = <strong>3/10</strong>.</li>
+            <li><strong>2. Mixed Numbers:</strong> 7/2 &divide; 5/4 = 7/2 &times; 4/5 = 28/10 = <strong>14/5</strong> (or <strong>2 4/5</strong>).</li>
+            <li><strong>3. Whole Number Divisor:</strong> Splitting 5/6 into 2 equal shares makes each share half as big: 5/6 &times; 1/2 = <strong>5/12</strong>.</li>
+            <li><strong>4. Complete Loaves:</strong> 2/3 of a loaf is not a complete loaf, so <strong>4 complete loaves</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Page 4 (Prerequisite Bridge &amp; Guided Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1. Warm-Up:</strong> #1: <strong>8/5</strong> &nbsp;|&nbsp; #2: <strong>1/6</strong> &nbsp;|&nbsp; #3: <strong>15/24</strong> (or <strong>5/8</strong>) &nbsp;|&nbsp; #4: <strong>22</strong> (22/5).</li>
+            <li><strong>3. Guided #1 (Cord Bracelets):</strong> 143/2 &times; 6/41 = 429/41 = 10 19/41 &rarr; <strong>10 complete bracelets</strong>.</li>
+            <li><strong>3. Guided #2 (Garden Width):</strong> 45/4 &times; 2/9 = 90/36 = <strong>5/2</strong> (or <strong>2 1/2 feet</strong>).</li>
+            <li><strong>3. Guided #3:</strong> 21/4 &times; 8/7 = 168/28 = <strong>6</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0;">
+          <h3>Day 2 — Page 5 (Independent Practice)</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> 7/9 &times; 3/2 = 21/18 = <strong>7/6</strong> (or <strong>1 1/6</strong>).</li>
+            <li><strong>2.</strong> 15/4 &times; 1/5 = 15/20 = <strong>3/4</strong>.</li>
+            <li><strong>3.</strong> 35/4 &times; 8/5 = 280/20 = <strong>14 bags</strong>.</li>
+            <li><strong>4.</strong> <strong>B (6 pieces)</strong> — 21/2 &times; 4/7 = 84/14 = 6.</li>
+            <li><strong>5.</strong> 9/10 &times; 5/3 = 45/30 = <strong>3/2</strong> (or <strong>1 1/2</strong>).</li>
+            <li><strong>6.</strong> 19/2 &times; 4/5 = 76/10 = 7 6/10 &rarr; <strong>7 complete bottles</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10 Teacher Key</span>
+        <span>Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3 & DOK 3 RUBRIC) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &middot; Do Not Distribute to Students</div>
+            <div class="teacher-banner-title">Grade 6 Targeted Math Instruction — Week 10: Day 3 Solutions &amp; DOK 3 Rubric</div>
+          </div>
+          <div style="text-align:right; font-size:9.5px; font-weight:700;">
+            <div>Standard: 6.NS.1</div>
+            <div>Key Page 2 of 2</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 6 (Guided DOK 2, Lock-In &amp; Spiral Review)</h3>
+          <ul class="key-list">
+            <li><strong>1. Guided DOK 2 (Paint Jars):</strong> <strong>Part A:</strong> 4 &times; 1 1/2 = <strong>6 liters</strong>. <strong>Part B:</strong> 6 &divide; 3/8 = 6 &times; 8/3 = <strong>16 jars</strong>.</li>
+            <li><strong>2. Lock-In Quick Check:</strong> 3/5 &divide; 3/10 = <strong>2</strong> &nbsp;|&nbsp; 8/3 &divide; 4 = <strong>2/3</strong> &nbsp;|&nbsp; 2 1/4 &divide; 3/4 = <strong>3</strong>.</li>
+            <li><strong>3. Spiral Review:</strong>
+              <ul style="margin:2px 0 0 0; padding-left:16px;">
+                <li><strong>W6 (6.RP.3d):</strong> 4.5 &times; 12 = <strong>54 inches</strong>.</li>
+                <li><strong>W7 (6.RP.3b):</strong> 180 &divide; 3 = 60 mph; 60 &times; 5 = <strong>300 miles</strong>.</li>
+                <li><strong>W8 (6.RP.3c):</strong> 10% = $4, 5% = $2 &rarr; <strong>$6.00</strong>.</li>
+                <li><strong>W9 (6.NS.1):</strong> 6 &divide; 3/4 = 24/4 &divide; 3/4 = <strong>8 mugs</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Page 7 (Extended DOK 2 Application)</h3>
+          <ul class="key-list">
+            <li><strong>1. Rug Length:</strong> 16 1/2 &divide; 2 3/4 = 33/2 &times; 4/11 = 132/22 = <strong>6 feet</strong>.</li>
+            <li><strong>2. Hiking Water:</strong> Total = 3 &times; 4/3 = 4 liters. 4 &divide; 2/5 = 4 &times; 5/2 = <strong>10 miles</strong>.</li>
+            <li><strong>3. Comparing Quotients:</strong> <strong>5/6 &divide; 1/3</strong> is greater because dividing the same amount into smaller pieces produces more pieces. Values: 5/6 &divide; 1/3 = <strong>5/2 (2 1/2)</strong> vs. 5/6 &divide; 2/3 = <strong>5/4 (1 1/4)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section" style="border-color:#9a3412; background:#fff7ed;">
+          <h3 style="color:#7c2d12; border-bottom-color:#fed7aa;">Day 3 — Page 7, #4 (DOK 3 Challenge Rubric &amp; Exemplar)</h3>
+          <p style="margin:0 0 4px 0;"><strong>Alignment:</strong> 6.NS.1 &middot; Webb/Hess DOK 3 (Analyze two fraction-division plans, convert fractional remainder back into original feet, and determine exact additional material needed).</p>
+          <p style="margin:0 0 4px 0;"><strong>Exemplar Response:</strong></p>
+          <ul class="key-list" style="margin-bottom:5px;">
+            <li><strong>Part A — Plan A:</strong> 14 &divide; 1 3/4 = 14 &divide; 7/4 = 14 &times; 4/7 = <strong>8 complete sashes</strong>, with <strong>0 feet</strong> left over (8 &times; 1 3/4 = 14 ft).</li>
+            <li><strong>Part A — Plan B:</strong> 14 &divide; 1 1/2 = 14 &divide; 3/2 = 28/3 = 9 1/3 &rarr; <strong>9 complete sashes</strong>. Ribbon used = 9 &times; 1 1/2 = 13 1/2 ft, leaving 14 &minus; 13 1/2 = <strong>1/2 foot</strong> left over.</li>
+            <li><strong>Part B:</strong> <strong>Plan A</strong> wastes zero ribbon. For Plan B, 1/2 foot is left over and each sash needs 1 1/2 feet, so the club needs 1 1/2 &minus; 1/2 = <strong>1 additional foot</strong> of ribbon to make a 10th complete sash with zero waste.</li>
+          </ul>
+          <p style="margin:0;"><strong>Scoring Guide (3 pts):</strong> <strong>3 pts</strong> = Accurate Plan A (8 sashes, 0 ft) + accurate Plan B (9 sashes, 1/2 ft left) + identifies Plan A and computes 1 additional foot correctly. <strong>2 pts</strong> = Accurate sash counts with minor leftover-unit error (e.g., 1/3 instead of 1/2 ft). <strong>1 pt</strong> = Accurate division for one plan only.</p>
+        </div>
+
+        <div class="key-section" style="margin-bottom:0; background:#f8fafc;">
+          <h3>Instructional Coaching Note (Model Curriculum &amp; Test Specs — 6.NS.1)</h3>
+          <p style="margin:0;">Accept any equivalent fraction or mixed number on student responses (per Ohio's 6.NS.1 Test Specs). Emphasize converting remainders from "fraction of a group" back to "feet/units left over" when solving real-world problems.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 10 Teacher Key</span>
+        <span>Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const badge = document.getElementById('pageSummaryBadge');
+      const page7 = document.getElementById('page-7');
+      const page9 = document.getElementById('page-9');
+      function updateVisibility() {
+        const show = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !show));
+        page7.classList.toggle('last-visible', !show);
+        page9.classList.toggle('last-visible', show);
+        badge.textContent = show ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages Only (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
