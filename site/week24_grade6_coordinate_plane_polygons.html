@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 24: Four-Quadrant Graphing, Distance &amp; Polygons on the Grid (6.NS.8, 6.G.3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.35;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.38in 0.44in 0.34in 0.44in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.2px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 8px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.6px; font-weight: 600; color: #334155; margin-bottom: 4px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 12px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 2px 0 0 0; font-size: 10.4px; font-weight: 600; color: #475569; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge {
+      background-color: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 8.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.6px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.8px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .section-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .section-pill {
+      background-color: #1e3a5f; color: #ffffff; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+    }
+    .section-pill--dok3 { background-color: #7c2d12; }
+    .section-heading { font-size: 10.6px; font-weight: 800; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.02em; }
+    .callout-navy {
+      background-color: #eff6ff; border: 1.4px solid #1e3a5f; border-left: 5px solid #1e3a5f;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-amber {
+      background-color: #fffbeb; border: 1.4px solid #d97706; border-left: 5px solid #d97706;
+      border-radius: 6px; padding: 6px 10px;
+    }
+    .callout-dok3 {
+      background-color: #fff7ed; border: 1.6px solid #9a3412; border-left: 6px solid #9a3412;
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .card, .work-box {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scratch-area {
+      border: 1px dashed #cbd5e1; border-radius: 5px; background-color: #f8fafc;
+      min-height: 36px; flex: 1 1 auto; margin: 4px 0; padding: 3px 6px;
+      font-size: 8.2px; color: #94a3b8; font-weight: 600;
+    }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 3px; white-space: nowrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .prob-num { font-size: 10.4px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .write-line { display: inline-block; border-bottom: 1.25px solid #334155; min-width: 48px; height: 1.05em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #64748b; height: 17px; }
+    .ost-box {
+      display: inline-block; min-width: 52px; height: 21px; border: 1.75px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 4px;
+    }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9.7px; font-weight: 700; color: #1e3a5f; margin-top: 3px;
+    }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 9.1px; text-align: center; }
+    table.std-table th, table.std-table td { border: 1.15px solid #475569; padding: 3px 5px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .dot-grid-box {
+      background-color: #ffffff; background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+      background-size: 14px 14px; border: 1.25px solid #cbd5e1; border-radius: 6px;
+      flex: 1; min-height: 105px;
+    }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 8px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.6px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.25px solid #cbd5e1; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; font-size: 9.5px;
+    }
+    .key-section h3 {
+      margin: 0 0 4px 0; font-size: 10px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5px;
+    }
+    .key-list { margin: 0; padding-left: 16px; }
+    .key-list li { margin-bottom: 2.5px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 24: Four-Quadrant Graphing, Distance &amp; Polygons on the Grid (6.NS.8, 6.G.3)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">7 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 8–9)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 — CONCEPTUAL LAUNCH -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 24, Day 1</h1>
+              <p class="page-subtitle">Four-Quadrant Graphing, Distance &amp; Polygons on the Grid &middot; Conceptual Understanding</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Discuss It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Discuss It</span>
+            <span class="section-heading">Notice &amp; Wonder — Distance Across Axes Using Absolute Value</span>
+          </div>
+          <div class="card" style="padding:7px 10px; margin-bottom:5px;">
+            <div style="display:grid; grid-template-columns: 1.05fr 1.25fr; gap:10px; align-items:center;">
+              <div style="font-size:9.5px;">
+                <p style="margin:0 0 4px 0;">Points <strong>A(&minus;5, 1)</strong> and <strong>B(5, 1)</strong> share the same <em>y</em>-coordinate. Point <strong>C(5, &minus;3)</strong> shares the same <em>x</em>-coordinate as <strong>B</strong>.</p>
+                <p style="margin:0;">How can we use <strong>absolute values</strong> to find the horizontal distance from <strong>A to B</strong> and the vertical distance from <strong>B to C</strong>?</p>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 220 132" style="width:208px;">
+                  <!-- 4-quadrant grid: origin (110, 66), x step 14px (-6..6), y step 14px (-4..4) -->
+                  <line x1="26" y1="24" x2="194" y2="24" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="26" y1="38" x2="194" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="26" y1="52" x2="194" y2="52" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="26" y1="80" x2="194" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="26" y1="94" x2="194" y2="94" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="26" y1="108" x2="194" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="40" y1="14" x2="40" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="68" y1="14" x2="68" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="96" y1="14" x2="96" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="124" y1="14" x2="124" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="152" y1="14" x2="152" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="180" y1="14" x2="180" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+                  <!-- Axes -->
+                  <line x1="20" y1="66" x2="202" y2="66" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <line x1="110" y1="10" x2="110" y2="122" stroke="#1e3a5f" stroke-width="1.6"/>
+                  <!-- Segments AB and BC: A(-5,1)=(40,52), B(5,1)=(180,52), C(5,-3)=(180,108) -->
+                  <line x1="40" y1="52" x2="180" y2="52" stroke="#2563eb" stroke-width="2.4"/>
+                  <line x1="180" y1="52" x2="180" y2="108" stroke="#dc2626" stroke-width="2.4"/>
+                  <circle cx="40" cy="52" r="4" fill="#2563eb"/>
+                  <circle cx="180" cy="52" r="4" fill="#1e3a5f"/>
+                  <circle cx="180" cy="108" r="4" fill="#dc2626"/>
+                  <text x="40" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#2563eb">A(-5, 1)</text>
+                  <text x="180" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#1e3a5f">B(5, 1)</text>
+                  <text x="176" y="120" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">C(5, -3)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px; display:flex; align-items:flex-end; gap:6px; margin-bottom:4px;">
+            <span style="font-weight:700; white-space:nowrap;">Notice:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+            <span style="font-weight:700; white-space:nowrap; margin-left:8px;">Wonder:</span>
+            <span class="full-write-line" style="height:14px;"></span>
+          </div>
+          <div class="callout-amber" style="font-size:9px; padding:4px 9px;">
+            <strong>Teacher Guiding Questions:</strong> (1) When two points are on <strong>opposite sides</strong> of an axis, do we add or subtract their absolute values? (2) What if both points are on the <strong>same side</strong> of the axis?
+          </div>
+        </div>
+
+        <!-- 2. Draw It -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. Draw It</span>
+            <span class="section-heading">Plot a Polygon &amp; Find Its Side Lengths (OST Released Style)</span>
+          </div>
+          <div class="card" style="padding:7px 10px; font-size:9.4px;">
+            <div style="display:grid; grid-template-columns: 1.1fr 1.15fr; gap:10px; align-items:center;">
+              <div>
+                <p style="margin:0 0 5px 0;">Plot the vertices <strong>(&minus;2, 2)</strong>, <strong>(&minus;2, 6)</strong>, <strong>(6, 6)</strong>, and <strong>(6, 2)</strong> on the grid and connect them in order.</p>
+                <div style="display:flex; flex-direction:column; gap:5px; font-weight:700; color:#1e3a5f;">
+                  <div>Shape name: <span class="write-line" style="min-width:80px;"></span></div>
+                  <div>Length (horizontal): <span class="write-line" style="min-width:34px;"></span> units</div>
+                  <div>Width (vertical): <span class="write-line" style="min-width:34px;"></span> units</div>
+                  <div>Perimeter: <span class="write-line" style="min-width:44px;"></span> units</div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 215 142" style="width:205px;">
+                  <!-- Grid: x=-4 to 8 step 2 (18px per 2 -> 9px per 1), origin at (60, 114), y=-2 to 8 step 2 (16px per 2 -> 8px per 1) -->
+                  <line x1="24" y1="34" x2="186" y2="34" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="24" y1="50" x2="186" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="24" y1="66" x2="186" y2="66" stroke="#cbd5e1" stroke-width="1"/>
+                  <line x1="24" y1="82" x2="186" y2="82" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="24" y1="98" x2="186" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="24" y1="130" x2="186" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="24" y1="24" x2="24" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="42" y1="24" x2="42" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="78" y1="24" x2="78" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="96" y1="24" x2="96" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="114" y1="24" x2="114" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="132" y1="24" x2="132" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="150" y1="24" x2="150" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="168" y1="24" x2="168" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="186" y1="24" x2="186" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+                  <!-- Axes -->
+                  <line x1="18" y1="114" x2="196" y2="114" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <line x1="60" y1="16" x2="60" y2="134" stroke="#1e3a5f" stroke-width="1.8"/>
+                  <text x="200" y="117" font-size="8.2" font-weight="800" fill="#1e3a5f">x</text>
+                  <text x="66" y="21" font-size="8.2" font-weight="800" fill="#1e3a5f">y</text>
+                  <!-- Labels -->
+                  <text x="24" y="126" text-anchor="middle" font-size="7.5" font-weight="700">-4</text>
+                  <text x="42" y="126" text-anchor="middle" font-size="7.5" font-weight="700">-2</text>
+                  <text x="96" y="126" text-anchor="middle" font-size="7.5" font-weight="700">2</text>
+                  <text x="132" y="126" text-anchor="middle" font-size="7.5" font-weight="700">4</text>
+                  <text x="168" y="126" text-anchor="middle" font-size="7.5" font-weight="700">6</text>
+                  <text x="53" y="101" text-anchor="end" font-size="7.5" font-weight="700">2</text>
+                  <text x="53" y="85" text-anchor="end" font-size="7.5" font-weight="700">4</text>
+                  <text x="53" y="69" text-anchor="end" font-size="7.5" font-weight="700">6</text>
+                  <text x="53" y="53" text-anchor="end" font-size="7.5" font-weight="700">8</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Define It & Important Vocabulary -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">3. Define It</span>
+            <span class="section-heading">In Your Own Words &amp; Important Vocabulary</span>
+          </div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card" style="font-size:9.6px; justify-content:center; gap:7px;">
+              <p style="margin:0;">When two points are in <strong>different quadrants</strong> (opposite signs), <span class="write-line" style="min-width:52px;"></span> their absolute values to find the distance.</p>
+              <p style="margin:0;">When two points are in the <strong>same quadrant</strong> (same sign), <span class="write-line" style="min-width:56px;"></span> their absolute values to find the distance.</p>
+            </div>
+            <div class="callout-navy" style="font-size:9.2px; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="font-size:9.8px; font-weight:800; color:#1e3a5f; text-transform:uppercase;">Important Vocabulary</div>
+              <p style="margin:0;"><strong>Horizontal Distance:</strong> Distance between two points with the <strong>same <em>y</em>-coordinate</strong>.</p>
+              <p style="margin:0;"><strong>Vertical Distance:</strong> Distance between two points with the <strong>same <em>x</em>-coordinate</strong>.</p>
+              <p style="margin:0;"><strong>Coordinate Scale:</strong> Always check the axis labels! One grid square might represent 1, 2, 5, or 10 units.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Do It -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">4. Do It</span>
+            <span class="section-heading">Entry-Level Distance Practice</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.8px;">
+            <div class="card">
+              <div>
+                <div class="prob-num">1. Across the x-Axis</div>
+                <p style="margin:3px 0 0 0;">Find the distance between <strong>(4, &minus;5)</strong> and <strong>(4, 8)</strong>.</p>
+              </div>
+              <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="prob-num">2. Same Quadrant</div>
+                <p style="margin:3px 0 0 0;">Find the distance between <strong>(2, 3)</strong> and <strong>(9, 3)</strong>.</p>
+              </div>
+              <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 1 &middot; Page 1 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 (Page 2) — FOUNDATIONAL DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 24, Day 1 (Page 2)</h2>
+            <p class="compact-sub">Coordinate Distance &amp; Polygons &middot; Foundational DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.8px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Scale-by-10 Distance</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">On a coordinate plane scaled by 10s, find the distance between <strong>(&minus;20, 15)</strong> and <strong>(20, 15)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Horizontal Segment</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the distance between <strong>A(&minus;5, 1)</strong> and <strong>B(5, 1)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Triangle Side Length</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Triangle <strong>ABC</strong> has vertices <strong>A(1, 2)</strong>, <strong>B(1, 8)</strong>, and <strong>C(5, 2)</strong>. What is the length of side <strong>AC</strong>?</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Length of AC: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Vertical Distance in QIII</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the distance between <strong>(&minus;3, &minus;2)</strong> and <strong>(&minus;3, &minus;9)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Distance From the x-Axis</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Which statement correctly compares points <strong>(1, &minus;3)</strong> and <strong>(2, 3)</strong>?</p>
+              <div style="font-size:8.8px; line-height:1.3;">
+                <div><strong>A.</strong> Both are the same distance from the <em>x</em>-axis.</div>
+                <div><strong>B.</strong> Both are the same distance from the <em>y</em>-axis.</div>
+                <div><strong>C.</strong> Both are in the same quadrant.</div>
+                <div><strong>D.</strong> They are reflections across the <em>x</em>-axis.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Rectangle Perimeter</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A rectangle has vertices at <strong>(&minus;2, 7)</strong>, <strong>(2, 7)</strong>, <strong>(&minus;2, 1)</strong>, and <strong>(2, 1)</strong>. What is its perimeter?</p>
+            </div>
+            <div class="scratch-area">Find length and width first:</div>
+            <div class="answer-row">Perimeter: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Missing Vertex of a Rectangle</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Three vertices of a rectangle are <strong>(&minus;3, 4)</strong>, <strong>(2, 4)</strong>, and <strong>(2, &minus;1)</strong>. Find the fourth vertex.</p>
+            </div>
+            <div class="scratch-area">Match x and y coordinates:</div>
+            <div class="answer-row">Fourth vertex: (<span class="ost-box" style="min-width:34px;"></span>, <span class="ost-box" style="min-width:34px;"></span>)</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Area of a Right Triangle</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Using Triangle <strong>ABC</strong> from Problem 3—<strong>A(1, 2)</strong>, <strong>B(1, 8)</strong>, <strong>C(5, 2)</strong>—find its area.</p>
+            </div>
+            <div class="scratch-area">Base = AC, Height = AB:</div>
+            <div class="answer-row">Area: <span class="ost-box"></span> sq units</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 1 &middot; Page 2 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 (Page 3) — COMMON MISCONCEPTIONS & SUMMARY NOTES -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 24, Day 1 (Page 3)</h2>
+            <p class="compact-sub">Common Misconceptions &amp; Consolidated Notes</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <div class="section-bar">
+            <span class="section-pill">Common Misconceptions</span>
+            <span class="section-heading">Spot &amp; Fix the Error</span>
+          </div>
+          <div class="callout-amber" style="font-size:9.6px; margin-bottom:8px;">
+            <strong>Top 3 Traps:</strong> (1) <strong>Subtracting</strong> instead of <strong>adding</strong> absolute values when points cross an axis (e.g., saying &minus;4 to 4 is 0 units instead of 8!). (2) <strong>Ignoring the grid scale</strong> (counting 4 squares as 4 units when each square is 5 or 10 units). (3) Confusing <strong>perimeter</strong> with <strong>area</strong> of a coordinate rectangle.
+          </div>
+
+          <div class="grid-2" style="gap:9px; font-size:9.6px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">1. Distance Crossing the y-Axis</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Jordan said the distance from <strong>(&minus;6, 2)</strong> to <strong>(4, 2)</strong> is <strong>2 units</strong> because 6 &minus; 4 = 2. Explain Jordan's error and find the true distance.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain &amp; fix:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">2. Reading a Scaled Axis</span><span class="item-tag">Trap #2</span></div>
+                <p style="margin:0;">On a grid where each grid square represents <strong>5 units</strong>, a segment spans <strong>6 grid squares</strong>. Maya wrote the length is 6 units. What is the actual length?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain &amp; fix:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">3. Adding Instead of Subtracting</span><span class="item-tag">Trap #1</span></div>
+                <p style="margin:0;">Liam added |&minus;2| + |&minus;7| = 9 to find the distance between <strong>(5, &minus;2)</strong> and <strong>(5, &minus;7)</strong>. Why should he have subtracted instead?</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Explain &amp; fix:</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">4. Perimeter vs. Area</span><span class="item-tag">Trap #3</span></div>
+                <p style="margin:0;">A rectangle on a grid has side lengths <strong>4 units</strong> and <strong>6 units</strong>. Find both its <strong>perimeter</strong> and its <strong>area</strong>.</p>
+              </div>
+              <div class="scratch-area" style="min-height:38px;">Perimeter = _______ &nbsp;&nbsp; Area = _______</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consolidated Notes -->
+        <div style="flex:1; display:flex; flex-direction:column; border:2px solid #1e3a5f; border-radius:8px; padding:9px 11px; background:#f8fafc;">
+          <div style="font-size:11.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:7px;">
+            What I Need to Remember <span style="font-weight:600; text-transform:none; color:#475569;">(Notes to My Future Forgetful Self)</span>
+          </div>
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Big Idea</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px;">
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+                <span class="full-write-line"></span>
+              </div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">My Own Example</div>
+              <div class="dot-grid-box"></div>
+            </div>
+            <div class="card" style="padding:7px 9px; justify-content:flex-start;">
+              <div style="font-size:10px; font-weight:800; color:#1e3a5f; margin-bottom:5px;">Don't Fall For This Trap!</div>
+              <div style="display:flex; flex-direction:column; gap:15px; margin-top:4px; font-size:10.5px; color:#1e3a5f; font-weight:700;">
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+                <div style="display:flex; align-items:flex-end; gap:5px;"><span>&bull;</span><span class="full-write-line"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 1 &middot; Page 3 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 (Front) — PREREQUISITE BRIDGE & GUIDED DOK 1 FLUENCY -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 24, Day 2</h1>
+              <p class="page-subtitle">Coordinate Distance &amp; Polygons &middot; Prerequisite Bridge &amp; Guided DOK 1</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Prerequisite Warm-Up -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Prerequisite Warm-Up</span>
+            <span class="section-heading">Absolute Value &amp; Perimeter</span>
+          </div>
+          <div class="grid-2" style="font-size:9.6px;">
+            <div class="card">
+              <div><strong>1.</strong> Evaluate: <strong>|&minus;8| + |5|</strong> = <span class="write-line" style="min-width:34px;"></span></div>
+              <div style="margin-top:4px;"><strong>2.</strong> Evaluate: <strong>|&minus;9| &minus; |&minus;3|</strong> = <span class="write-line" style="min-width:34px;"></span></div>
+            </div>
+            <div class="card">
+              <div><strong>3.</strong> Perimeter of a <strong>7 by 4</strong> rectangle: <span class="write-line" style="min-width:38px;"></span> units</div>
+              <div style="margin-top:4px;"><strong>4.</strong> Area of a triangle (<em>b</em> = 6, <em>h</em> = 5): <span class="write-line" style="min-width:38px;"></span> sq units</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Explicit Bridge -->
+        <div style="margin-bottom: 8px;">
+          <div class="callout-navy" style="padding:6px 10px;">
+            <div style="font-size:10.2px; font-weight:800; color:#1e3a5f; text-transform:uppercase; margin-bottom:2px;">2. The Explicit Bridge — From Absolute Value to Side Lengths</div>
+            <p style="margin:0; font-size:9.7px;">
+              Every horizontal or vertical side of a polygon on a coordinate grid is just a distance problem! Find each side length using absolute values, then use your perimeter and area formulas from Week 1.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Guided DOK 1 Practice -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="section-bar" style="margin-bottom:0;">
+            <span class="section-pill">3. Guided DOK 1 Practice</span>
+            <span class="section-heading">OST-Style Items (Work Together)</span>
+          </div>
+
+          <div class="work-box" style="flex:1.25; font-size:9.5px;">
+            <div class="card-top"><span class="prob-num">1. Jasmine's Town Map (OST Released Style)</span><span class="item-tag">Equation Response</span></div>
+            <div style="display:grid; grid-template-columns: 1.25fr 1fr; gap:10px; align-items:center;">
+              <div>
+                <p style="margin:0 0 4px 0;">On a town map (1 unit = 1 block), Jasmine walks from the <strong>School (&minus;4, 1)</strong> to the <strong>Post Office (2, 1)</strong>, and then to the <strong>Library (2, &minus;4)</strong>.</p>
+                <div class="scratch-area" style="min-height:36px;">School to Post Office + Post Office to Library:</div>
+                <div class="answer-row">Total distance: <span class="ost-box"></span> blocks</div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg viewBox="0 0 180 120" style="width:168px;">
+                  <!-- Origin (90, 60), step 12px (-6..6, -5..5) -->
+                  <line x1="18" y1="60" x2="162" y2="60" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <line x1="90" y1="10" x2="90" y2="112" stroke="#1e3a5f" stroke-width="1.5"/>
+                  <!-- School (-4,1)=(42,48), PO (2,1)=(114,48), Library (2,-4)=(114,108) -->
+                  <line x1="42" y1="48" x2="114" y2="48" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4 2"/>
+                  <line x1="114" y1="48" x2="114" y2="108" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2"/>
+                  <circle cx="42" cy="48" r="4" fill="#2563eb"/>
+                  <circle cx="114" cy="48" r="4" fill="#1e3a5f"/>
+                  <circle cx="114" cy="108" r="4" fill="#dc2626"/>
+                  <text x="42" y="38" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">School (-4,1)</text>
+                  <text x="136" y="38" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e3a5f">PO (2,1)</text>
+                  <text x="140" y="112" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">Lib (2,-4)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Classify &amp; Find Area</span><span class="item-tag">Multi-Part</span></div>
+              <p style="margin:0;">A quadrilateral has vertices <strong>(&minus;3, 2)</strong>, <strong>(5, 2)</strong>, <strong>(5, &minus;2)</strong>, and <strong>(&minus;3, &minus;2)</strong>. Find its length, width, and area.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Length: <span class="ost-box" style="min-width:36px;"></span> &nbsp; Width: <span class="ost-box" style="min-width:36px;"></span> &nbsp; Area: <span class="ost-box" style="min-width:44px;"></span> sq units</div>
+          </div>
+
+          <div class="work-box" style="flex:1; font-size:9.5px;">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Find a Missing Endpoint</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Point <strong>R</strong> is at <strong>(&minus;3, 5)</strong>. Point <strong>S</strong> is <strong>9 units directly to the right</strong> of point <strong>R</strong>. What are the coordinates of point <strong>S</strong>?</p>
+            </div>
+            <div class="scratch-area">Move 3 units to reach the y-axis, then how many more units right?</div>
+            <div class="answer-row">S = (<span class="ost-box" style="min-width:34px;"></span>, <span class="ost-box" style="min-width:34px;"></span>)</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 2 &middot; Page 4 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 (Back) — INDEPENDENT DOK 1 PRACTICE (8 PROBLEMS) -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 24, Day 2 (Back)</h2>
+            <p class="compact-sub">Independent DOK 1 Practice</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, 1fr); gap:10px; flex:1; font-size:9.7px;">
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Across the y-Axis</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the distance between <strong>(&minus;7, 4)</strong> and <strong>(6, 4)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Same Quadrant (QIV)</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the distance between <strong>(8, &minus;2)</strong> and <strong>(8, &minus;11)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. Scaled Coordinate Plane</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the distance between <strong>(&minus;15, &minus;10)</strong> and <strong>(25, &minus;10)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. Square Perimeter</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A square has vertices <strong>(&minus;3, 3)</strong>, <strong>(3, 3)</strong>, <strong>(3, &minus;3)</strong>, and <strong>(&minus;3, &minus;3)</strong>. What is its perimeter?</p>
+            </div>
+            <div class="scratch-area">Find one side length first:</div>
+            <div class="answer-row">Perimeter: <span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. Missing Vertex</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">Three vertices of a rectangle are <strong>(&minus;4, 5)</strong>, <strong>(1, 5)</strong>, and <strong>(&minus;4, &minus;2)</strong>. What is the fourth vertex?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700;">
+                <div>A. (1, &minus;2)</div><div>B. (&minus;2, 1)</div><div>C. (1, 2)</div><div>D. (&minus;1, &minus;2)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. Distance From the y-Axis</span><span class="item-tag">Multiple Choice</span></div>
+              <p style="margin:0 0 3px 0;">How far is point <strong>(&minus;9, 4)</strong> from the <strong><em>y</em>-axis</strong>?</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; padding-left:4px; font-weight:700;">
+                <div>A. 4 units</div><div>B. 5 units</div><div>C. 9 units</div><div>D. 13 units</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. Right Triangle Area</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">A right triangle has vertices <strong>(&minus;2, 1)</strong>, <strong>(4, 1)</strong>, and <strong>(&minus;2, 5)</strong>. Find its area.</p>
+            </div>
+            <div class="scratch-area">Base &amp; height:</div>
+            <div class="answer-row">Area: <span class="ost-box"></span> sq units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. Decimal Distance</span><span class="item-tag">Equation Response</span></div>
+              <p style="margin:0;">Find the distance between <strong>(2.5, &minus;3.5)</strong> and <strong>(2.5, 4.5)</strong>.</p>
+            </div>
+            <div class="scratch-area">Show work:</div>
+            <div class="answer-row">Distance: <span class="ost-box"></span> units</div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 2 &middot; Page 5 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 3 (Front) — GUIDED DOK 2, QUICK CHECK & SPIRAL REVIEW -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 230px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Grade 6 Targeted Math Instruction — Week 24, Day 3</h1>
+              <p class="page-subtitle">Coordinate Distance &amp; Polygons &middot; Guided DOK 2 &amp; Spiral Review</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+              <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Guided DOK 2 -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">1. Guided DOK 2</span>
+            <span class="section-heading">Partitioning Segments &amp; Coordinate Perimeters (OST Released Style)</span>
+          </div>
+          <div class="work-box" style="font-size:9.4px; margin-bottom:7px;">
+            <div class="card-top"><span class="prob-num">1. Segment MN Partition (OST Released Style)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0;">Line segment <strong>MN</strong> has endpoints <strong>M(&minus;4, 4)</strong> and <strong>N(&minus;4, &minus;5)</strong>. Point <strong>P</strong> lies on segment MN so that <strong>P is twice as far from M as it is from N</strong>. Find the coordinates of point <strong>P</strong>.</p>
+            <div class="scratch-area" style="min-height:32px;">Total length MN = 9 units. Split 9 into 3 equal parts (6 units from M, 3 units from N):</div>
+            <div class="answer-row">P = (<span class="ost-box" style="min-width:34px;"></span>, <span class="ost-box" style="min-width:34px;"></span>)</div>
+          </div>
+
+          <div class="work-box" style="font-size:9.4px;">
+            <div class="card-top"><span class="prob-num">2. Rectangle With Perimeter 20 (OST Released Style)</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+            <p style="margin:0;">A rectangle on a coordinate plane has a <strong>perimeter of 20 units</strong>. One horizontal side connects <strong>(&minus;2, 6)</strong> and <strong>(5, 6)</strong>. What is the <strong>width</strong> (vertical side length) of the rectangle?</p>
+            <div class="scratch-area" style="min-height:30px;">Find the horizontal length first, then use P = 2L + 2W:</div>
+            <div class="answer-row">Width: <span class="ost-box"></span> units</div>
+          </div>
+        </div>
+
+        <!-- 2. DOK 1 Quick Check -->
+        <div style="margin-bottom: 8px;">
+          <div class="section-bar">
+            <span class="section-pill">2. DOK 1 Quick Check</span>
+            <span class="section-heading">Lock In the Skill</span>
+          </div>
+          <div class="grid-2" style="font-size:9.3px;">
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>A.</strong> Distance from (&minus;4, 2) to (3, 2): <span class="write-line" style="min-width:38px;"></span> units</div>
+              <div style="margin-top:4px;"><strong>B.</strong> Distance from (5, &minus;1) to (5, &minus;8): <span class="write-line" style="min-width:38px;"></span> units</div>
+            </div>
+            <div class="card" style="padding:6px 9px;">
+              <div><strong>C.</strong> Area of a 6 &times; 5 rectangle: <span class="write-line" style="min-width:38px;"></span> sq units</div>
+              <div style="margin-top:4px;"><strong>D.</strong> Perimeter of a 6 &times; 5 rectangle: <span class="write-line" style="min-width:38px;"></span> units</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spiral Review (Weeks 21–23) -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="section-bar">
+            <span class="section-pill">3. Spiral Review</span>
+            <span class="section-heading">Weeks 21–23 Mixed Review</span>
+          </div>
+          <div class="grid-2" style="flex:1; font-size:9.3px;">
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W21. Two-Variable Table (6.EE.9)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">A cyclist rides at <strong>12 miles per hour</strong>. Write an equation for total distance <em>d</em> after <em>h</em> hours.</p>
+              </div>
+              <div class="answer-row">Equation: <span class="ost-box" style="min-width:64px;"></span></div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W22. Real-World Integer (6.NS.5)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">A hiker descends <strong>180 feet</strong> into a canyon. Write an integer for this elevation change.</p>
+              </div>
+              <div class="answer-row">Integer: <span class="ost-box" style="min-width:46px;"></span> feet</div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W23. Ordering Negatives (6.NS.7)</span><span class="item-tag">Fill-In</span></div>
+                <p style="margin:0;">Write <strong>&lt;</strong> or <strong>&gt;</strong> in the blank to make a true statement:</p>
+                <div class="math-line">&minus;6.4 <span class="write-line" style="min-width:26px;"></span> &minus;6.1</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div>
+                <div class="card-top"><span class="prob-num">W23. Absolute Value (6.NS.7c)</span><span class="item-tag">Equation Response</span></div>
+                <p style="margin:0;">Which balance represents a <strong>greater debt</strong>: <strong>&minus;$52</strong> or <strong>&minus;$39</strong>?</p>
+              </div>
+              <div class="answer-row">Greater debt: <span class="ost-box" style="min-width:52px;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 3 &middot; Page 6 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 (Back) — EXTENDED DOK 2 APPLICATION & DOK 3 CHALLENGE -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Grade 6 Targeted Math Instruction — Week 24, Day 3 (Back)</h2>
+            <p class="compact-sub">Extended DOK 2 Application &amp; DOK 3 Strategic Thinking</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.NS.8, 6.G.3</span>
+            <span class="calc-badge">Calculator Allowed &middot; Try Without a Calculator First!</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; font-size:9.6px;">
+
+          <!-- DOK 2 #1 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">1. Park Trail Perimeter</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+              <p style="margin:0;">A rectangular park has corners at <strong>(&minus;4, 3)</strong>, <strong>(5, 3)</strong>, <strong>(5, &minus;4)</strong>, and <strong>(&minus;4, &minus;4)</strong>, where each unit equals <strong>10 yards</strong>. What is the perimeter of the park in <strong>yards</strong>?</p>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Find length and width in grid units, then multiply by 10 yards per unit:</div>
+            <div class="answer-row">Perimeter: <span class="ost-box"></span> yards</div>
+          </div>
+
+          <!-- DOK 2 #2 -->
+          <div class="work-box" style="flex:0.95;">
+            <div>
+              <div class="card-top"><span class="prob-num">2. Coordinate Parallelogram Area</span><span class="item-tag">DOK 2 &middot; Equation Response</span></div>
+              <p style="margin:0;">A parallelogram has vertices at <strong>(&minus;3, &minus;1)</strong>, <strong>(3, &minus;1)</strong>, <strong>(5, 4)</strong>, and <strong>(&minus;1, 4)</strong>. Find its base, perpendicular height, and area.</p>
+            </div>
+            <div class="scratch-area" style="min-height:30px;">Base = horizontal side; Height = vertical distance between y = -1 and y = 4:</div>
+            <div class="answer-row">Area: <span class="ost-box"></span> sq units</div>
+          </div>
+
+          <!-- DOK 3 Challenge (OST Released Style: dok3_released.pdf p. 27 Fatima's Quadrilateral) -->
+          <div class="callout-dok3" style="flex:2.1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="section-bar" style="margin-bottom:4px;">
+                <span class="section-pill section-pill--dok3">DOK 3 Strategic Thinking</span>
+                <span class="section-heading" style="color:#7c2d12;">Fatima's Quadrilateral on the Coordinate Plane (OST Released Style)</span>
+              </div>
+              <div style="display:grid; grid-template-columns: 1.05fr 1.15fr; gap:10px; align-items:center;">
+                <div style="font-size:9.3px;">
+                  <p style="margin:0 0 5px 0;">Fatima wants to draw a <strong>trapezoid</strong> (exactly one pair of parallel sides) on the coordinate plane with these rules:</p>
+                  <ul style="margin:0 0 6px 0; padding-left:16px;">
+                    <li>Two vertices are already plotted at <strong>A(&minus;4, 5)</strong> and <strong>B(2, &minus;3)</strong>.</li>
+                    <li>At least <strong>one side</strong> must have a length of <strong>5 units</strong>.</li>
+                    <li>The shape must be a <strong>trapezoid</strong> (NOT a rectangle or parallelogram).</li>
+                  </ul>
+                  <p style="margin:0 0 5px 0;"><strong>Part A:</strong> Plot two more vertices <strong>C</strong> and <strong>D</strong> on the grid and connect all four vertices to form a valid trapezoid.</p>
+                  <div class="answer-row" style="justify-content:flex-start; margin-bottom:5px;">
+                    C = (<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>) &nbsp;
+                    D = (<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>)
+                  </div>
+                  <p style="margin:0 0 3px 0;"><strong>Part B:</strong> Prove your figure meets all three rules (parallel sides, side of length 5, not a parallelogram):</p>
+                  <span class="full-write-line" style="height:15px;"></span>
+                  <span class="full-write-line" style="height:15px;"></span>
+                  <span class="full-write-line" style="height:15px;"></span>
+                </div>
+                <div style="display:flex; justify-content:center;">
+                  <svg viewBox="0 0 232 232" style="width:222px;">
+                    <!-- 4-quadrant grid: -6 to 6 on both axes, origin (116, 116), step 16px -->
+                    <g stroke="#e2e8f0" stroke-width="1">
+                      <line x1="20" y1="20" x2="212" y2="20"/><line x1="20" y1="36" x2="212" y2="36"/>
+                      <line x1="20" y1="52" x2="212" y2="52"/><line x1="20" y1="68" x2="212" y2="68"/>
+                      <line x1="20" y1="84" x2="212" y2="84"/><line x1="20" y1="100" x2="212" y2="100"/>
+                      <line x1="20" y1="132" x2="212" y2="132"/><line x1="20" y1="148" x2="212" y2="148"/>
+                      <line x1="20" y1="164" x2="212" y2="164"/><line x1="20" y1="180" x2="212" y2="180"/>
+                      <line x1="20" y1="196" x2="212" y2="196"/><line x1="20" y1="212" x2="212" y2="212"/>
+                      <line x1="20" y1="20" x2="20" y2="212"/><line x1="36" y1="20" x2="36" y2="212"/>
+                      <line x1="52" y1="20" x2="52" y2="212"/><line x1="68" y1="20" x2="68" y2="212"/>
+                      <line x1="84" y1="20" x2="84" y2="212"/><line x1="100" y1="20" x2="100" y2="212"/>
+                      <line x1="132" y1="20" x2="132" y2="212"/><line x1="148" y1="20" x2="148" y2="212"/>
+                      <line x1="164" y1="20" x2="164" y2="212"/><line x1="180" y1="20" x2="180" y2="212"/>
+                      <line x1="196" y1="20" x2="196" y2="212"/><line x1="212" y1="20" x2="212" y2="212"/>
+                    </g>
+                    <!-- Axes -->
+                    <line x1="14" y1="116" x2="218" y2="116" stroke="#1e3a5f" stroke-width="1.8"/>
+                    <line x1="116" y1="14" x2="116" y2="218" stroke="#1e3a5f" stroke-width="1.8"/>
+                    <text x="223" y="119" font-size="8.2" font-weight="800" fill="#1e3a5f">x</text>
+                    <text x="122" y="18" font-size="8.2" font-weight="800" fill="#1e3a5f">y</text>
+                    <!-- Axis Labels -->
+                    <text x="52" y="128" text-anchor="middle" font-size="7.5" font-weight="700">-4</text>
+                    <text x="84" y="128" text-anchor="middle" font-size="7.5" font-weight="700">-2</text>
+                    <text x="148" y="128" text-anchor="middle" font-size="7.5" font-weight="700">2</text>
+                    <text x="180" y="128" text-anchor="middle" font-size="7.5" font-weight="700">4</text>
+                    <text x="108" y="87" text-anchor="end" font-size="7.5" font-weight="700">2</text>
+                    <text x="108" y="55" text-anchor="end" font-size="7.5" font-weight="700">4</text>
+                    <text x="108" y="151" text-anchor="end" font-size="7.5" font-weight="700">-2</text>
+                    <text x="108" y="183" text-anchor="end" font-size="7.5" font-weight="700">-4</text>
+                    <!-- Plotted points: A(-4, 5) -> (52, 36), B(2, -3) -> (148, 164) -->
+                    <circle cx="52" cy="36" r="4.5" fill="#9a3412"/>
+                    <text x="52" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#9a3412">A(-4, 5)</text>
+                    <circle cx="148" cy="164" r="4.5" fill="#9a3412"/>
+                    <text x="154" y="177" text-anchor="middle" font-size="8" font-weight="800" fill="#9a3412">B(2, -3)</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24</span>
+        <span>Day 3 &middot; Page 7 of 7</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-8">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Instructional Notes (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 24: Four-Quadrant Graphing, Distance &amp; Polygons on the Grid (6.NS.8, 6.G.3)</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 1 — Day 1 Conceptual Launch</h3>
+          <ul class="key-list">
+            <li><strong>1. Discuss It:</strong> Horizontal distance AB = |&minus;5| + |5| = <strong>10 units</strong>. Vertical distance BC = |1| + |&minus;3| = <strong>4 units</strong>. Opposite sides of an axis: add absolute values; same side: subtract.</li>
+            <li><strong>2. Draw It:</strong> Shape: <strong>Rectangle</strong>. Length = |&minus;2| + |6| = <strong>8 units</strong>. Width = 6 &minus; 2 = <strong>4 units</strong>. Perimeter = 2(8) + 2(4) = <strong>24 units</strong>.</li>
+            <li><strong>3. Define It:</strong> Different quadrants: <strong>add</strong>; same quadrant: <strong>subtract</strong>.</li>
+            <li><strong>4. Do It:</strong> (1) |&minus;5| + |8| = <strong>13 units</strong>. (2) 9 &minus; 2 = <strong>7 units</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 2 — Day 1 Foundational DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> |&minus;20| + |20| = <strong>40 units</strong></li>
+            <li><strong>2.</strong> |&minus;5| + |5| = <strong>10 units</strong></li>
+            <li><strong>3.</strong> Side AC: 5 &minus; 1 = <strong>4 units</strong></li>
+            <li><strong>4.</strong> |&minus;9| &minus; |&minus;2| = <strong>7 units</strong></li>
+            <li><strong>5.</strong> A (Both are 3 units from the <em>x</em>-axis since |&minus;3| = |3| = 3.)</li>
+            <li><strong>6.</strong> Length = |&minus;2| + |2| = 4; Width = 7 &minus; 1 = 6; Perimeter = 2(4) + 2(6) = <strong>20 units</strong></li>
+            <li><strong>7.</strong> Fourth vertex: <strong>(&minus;3, &minus;1)</strong></li>
+            <li><strong>8.</strong> Base AC = 4, Height AB = 8 &minus; 2 = 6; Area = &frac12;(4)(6) = <strong>12 sq units</strong></li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 3 — Day 1 Common Misconceptions</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> (&minus;6, 2) and (4, 2) are on opposite sides of the <em>y</em>-axis, so add: |&minus;6| + |4| = <strong>10 units</strong>.</li>
+            <li><strong>2.</strong> 6 grid squares &times; 5 units per square = <strong>30 units</strong>.</li>
+            <li><strong>3.</strong> Both points are in Quadrant IV (same side of the <em>x</em>-axis), so subtract: |&minus;7| &minus; |&minus;2| = <strong>5 units</strong>.</li>
+            <li><strong>4.</strong> Perimeter = 2(4) + 2(6) = <strong>20 units</strong>; Area = 4 &times; 6 = <strong>24 sq units</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 4 — Day 2 Prerequisite Bridge &amp; Guided DOK 1</h3>
+          <ul class="key-list">
+            <li><strong>Warm-Up:</strong> (1) <strong>13</strong> &nbsp;|&nbsp; (2) <strong>6</strong> &nbsp;|&nbsp; (3) <strong>22</strong> units &nbsp;|&nbsp; (4) <strong>15</strong> sq units.</li>
+            <li><strong>Guided 1:</strong> School to PO = |&minus;4| + |2| = 6 blocks; PO to Library = |1| + |&minus;4| = 5 blocks; Total = <strong>11 blocks</strong>.</li>
+            <li><strong>Guided 2:</strong> Length = |&minus;3| + |5| = <strong>8</strong>; Width = |2| + |&minus;2| = <strong>4</strong>; Area = <strong>32 sq units</strong>.</li>
+            <li><strong>Guided 3:</strong> Move 3 units right from &minus;3 to 0, then 6 more units right: <strong>S = (6, 5)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 5 — Day 2 Independent DOK 1 Practice</h3>
+          <ul class="key-list">
+            <li><strong>1.</strong> <strong>13 units</strong> &nbsp;|&nbsp; <strong>2.</strong> <strong>9 units</strong> &nbsp;|&nbsp; <strong>3.</strong> <strong>40 units</strong> &nbsp;|&nbsp; <strong>4.</strong> Side = 6; Perimeter = <strong>24 units</strong></li>
+            <li><strong>5.</strong> A (1, &minus;2) &nbsp;|&nbsp; <strong>6.</strong> C (9 units) &nbsp;|&nbsp; <strong>7.</strong> Base = 6, Height = 4; Area = <strong>12 sq units</strong> &nbsp;|&nbsp; <strong>8.</strong> |&minus;3.5| + |4.5| = <strong>8 units</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24 Teacher Key</span>
+        <span>Teacher Key &middot; Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: TEACHER ANSWER KEY (DAY 3) -->
+    <section class="page teacher-key-page" id="page-9">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; Rubric (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 24: Day 3 DOK 2, Spiral Review &amp; DOK 3 Key</div>
+          </div>
+          <span class="calc-badge">Calculator Allowed &middot; Try First!</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 6 — Day 3 Guided DOK 2, Quick Check &amp; Spiral Review</h3>
+          <ul class="key-list">
+            <li><strong>Guided DOK 2 #1:</strong> Total length MN = |4| + |&minus;5| = 9 units. Twice as far from M as N means 6 units below M(4 &minus; 6 = &minus;2) and 3 units above N(&minus;5 + 3 = &minus;2). <strong>P = (&minus;4, &minus;2)</strong>.</li>
+            <li><strong>Guided DOK 2 #2:</strong> Horizontal length = |&minus;2| + |5| = 7 units. Perimeter = 2(7) + 2<em>W</em> = 20, so 2<em>W</em> = 6 and <strong>Width = 3 units</strong>.</li>
+            <li><strong>DOK 1 Quick Check:</strong> A. <strong>7</strong> units &nbsp;|&nbsp; B. <strong>7</strong> units &nbsp;|&nbsp; C. <strong>30</strong> sq units &nbsp;|&nbsp; D. <strong>22</strong> units.</li>
+            <li><strong>Spiral Review:</strong> W21: <strong><em>d</em> = 12<em>h</em></strong>. W22: <strong>&minus;180</strong> feet. W23 (order): <strong>&minus;6.4 &lt; &minus;6.1</strong>. W23 (debt): <strong>&minus;$52</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Page 7 — Day 3 Extended DOK 2 &amp; DOK 3 Strategic Thinking</h3>
+          <ul class="key-list">
+            <li><strong>DOK 2 #1:</strong> Length = |&minus;4| + |5| = 9 units; Width = |3| + |&minus;4| = 7 units; Grid perimeter = 2(9 + 7) = 32 units. In yards: 32 &times; 10 = <strong>320 yards</strong>.</li>
+            <li><strong>DOK 2 #2:</strong> Base = |&minus;3| + |3| = 6 units; Height = |&minus;1| + |4| = 5 units; Area = 6 &times; 5 = <strong>30 sq units</strong>.</li>
+            <li><strong>DOK 3 Part A (Sample Valid Trapezoids):</strong>
+              <ul>
+                <li><em>Horizontal bases example:</em> Place <strong>C(1, 5)</strong> and <strong>D(&minus;5, &minus;3)</strong> (or D(&minus;4, &minus;3) for a right trapezoid!). Check: top base AC goes from (&minus;4, 5) to (1, 5), which has length |&minus;4| + |1| = <strong>5 units</strong> and is horizontal (<em>y</em> = 5). Bottom base DB goes from (&minus;5, &minus;3) to (2, &minus;3), which has length <strong>7 units</strong> and is horizontal (<em>y</em> = &minus;3).</li>
+                <li><em>Vertical bases example:</em> Place <strong>C(&minus;4, 0)</strong> and <strong>D(2, 4)</strong>. Left vertical side AC has length 5 &minus; 0 = <strong>5 units</strong>; right vertical side BD has length 7 units.</li>
+              </ul>
+            </li>
+            <li><strong>DOK 3 Part B (Rubric):</strong> Full credit requires verifying (1) exactly one pair of parallel horizontal or vertical sides, (2) one side has exact length 5 units, and (3) the opposite parallel side has a different length (so the other two sides are not parallel, making it a trapezoid and not a parallelogram).</li>
+          </ul>
+        </div>
+
+        <div class="key-section">
+          <h3>Ohio Test Spec Notes (6.NS.8, 6.G.3)</h3>
+          <ul class="key-list">
+            <li><strong>Axis Scales:</strong> Items include both 1-unit grids and scaled grids (by 2s, 5s, 10s) to mirror Ohio State Test conventions.</li>
+            <li><strong>Distance Guardrail:</strong> All distance segments share either the same <em>x</em>-coordinate or the same <em>y</em>-coordinate.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 24 Teacher Key</span>
+        <span>Teacher Key &middot; Page 9 of 9</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const allPages = document.querySelectorAll('.page');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateVisibility() {
+        const showKey = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !showKey));
+        allPages.forEach(p => p.classList.remove('last-visible'));
+        const visiblePages = Array.from(allPages).filter(p => !p.classList.contains('hidden-key'));
+        if (visiblePages.length > 0) visiblePages[visiblePages.length - 1].classList.add('last-visible');
+        badge.textContent = showKey ? '7 Student Pages · 2 Teacher Key Pages' : '7 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
