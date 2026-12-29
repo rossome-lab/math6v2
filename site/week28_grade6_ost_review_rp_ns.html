@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 28: Spring OST Review (Ratios, Rates, Percents &amp; Number System)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.3;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.36in 0.42in 0.32in 0.42in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 7px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.2px; font-weight: 600; color: #334155; margin-bottom: 3px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 11px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 1.5px 0 0 0; font-size: 10px; font-weight: 600; color: #475569; }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.4px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.5px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.2px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge--none {
+      background-color: #fef2f2; border: 1.4px solid #dc2626; color: #991b1b;
+      font-size: 8.6px; font-weight: 800; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .calc-badge--allowed {
+      background-color: #ecfdf5; border: 1.4px solid #059669; color: #065f46;
+      font-size: 8.6px; font-weight: 800; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .review-grid {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 1fr);
+      gap: 7px; flex: 1; font-size: 9.1px;
+    }
+    .card {
+      border: 1.2px solid #cbd5e1; border-radius: 6px; padding: 6px 8px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 4px; }
+    .prob-num { font-size: 9.6px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.3px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+    }
+    .item-tag--dok2 { background-color: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 2px; white-space: nowrap; }
+    .ost-box {
+      display: inline-block; min-width: 44px; height: 19px; border: 1.6px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 3px;
+    }
+    .write-line { display: inline-block; border-bottom: 1.2px solid #334155; min-width: 42px; height: 1em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #94a3b8; height: 22px; }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 9px; font-weight: 700; color: #1e3a5f; margin-top: 2px;
+    }
+    .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; padding-left: 2px; font-size: 8.6px; }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 8.4px; text-align: center; margin: 2px 0; }
+    table.std-table th, table.std-table td { border: 1px solid #475569; padding: 2px 4px; }
+    table.std-table th { background-color: #f1f5f9; color: #1e3a5f; font-weight: 700; }
+    /* Reflection Page */
+    .reflect-banner {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2b5485 100%); color: #ffffff;
+      border-radius: 8px; padding: 12px 16px; margin-bottom: 12px;
+    }
+    .reflect-banner h2 { margin: 0 0 3px 0; font-size: 14px; font-weight: 800; }
+    .reflect-banner p { margin: 0; font-size: 9.8px; color: #e2e8f0; }
+    .reflect-box {
+      border: 1.5px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: 8px;
+      padding: 12px 14px; background: #f8fafc; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .reflect-box--amber { border-left-color: #d97706; background: #fffbeb; }
+    .reflect-box--rose { border-left-color: #dc2626; background: #fef2f2; }
+    .reflect-prompt { font-size: 11px; font-weight: 800; color: #1e3a5f; margin-bottom: 2px; }
+    .reflect-sub { font-size: 9.2px; color: #475569; margin-bottom: 8px; }
+    /* Teacher Key */
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 7px 12px;
+      margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 8.8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.2px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.2px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; font-size: 8.7px;
+    }
+    .key-section h3 {
+      margin: 0 0 3px 0; font-size: 9.4px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px;
+    }
+    .key-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 28: Spring OST Review (Ratios, Rates, Percents &amp; Number System)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">9 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 10–11)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 FRONT — NO CALCULATOR (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 220px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Spring OST Review — Week 28, Day 1 (Part 1)</h1>
+              <p class="page-subtitle">Ratios, Rates, Percents &amp; Number System Fluency &middot; Non-Calculator Session</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP, 6.NS</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. (6.NS.2) Multi-Digit Division</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the exact quotient without a calculator:</p>
+              <div class="math-line">3,528 &divide; 24 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. (6.NS.3) Decimal Operations</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the exact value without a calculator:</p>
+              <div class="math-line">18.4 &minus; 6.75 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. (6.NS.4) Greatest Common Factor</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is the <strong>greatest common factor (GCF)</strong> of <strong>36</strong> and <strong>48</strong>?</p>
+            </div>
+            <div class="answer-row">GCF = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. (6.NS.5) Real-World Integer</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A diver descends 18 feet below sea level. Which integer represents this elevation?</p>
+              <div class="mc-grid"><div><strong>A.</strong> &minus;18</div><div><strong>B.</strong> &minus;1/18</div><div><strong>C.</strong> 0</div><div><strong>D.</strong> 18</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. (6.NS.6) Opposite of a Number</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is the value of <strong>&minus;(&minus;4.5)</strong>?</p>
+            </div>
+            <div class="answer-row">Value = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. (6.NS.7) Ordering Negatives</span><span class="item-tag">DOK 1 &middot; Select All</span></div>
+              <p style="margin:0 0 2px 0;">Select <strong>all</strong> temperatures warmer than <strong>&minus;15&deg;F</strong>.</p>
+              <div class="mc-grid"><div>&#9744; A. &minus;18&deg;F</div><div>&#9744; B. &minus;12&deg;F</div><div>&#9744; C. 0&deg;F</div><div>&#9744; D. &minus;20&deg;F</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. (6.RP.1) Part-to-Total Ratio</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A bag holds <strong>5 red</strong> and <strong>7 blue</strong> marbles. What is the ratio of <strong>red marbles to all marbles</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> 5 : 7</div><div><strong>B.</strong> 7 : 5</div><div><strong>C.</strong> 5 : 12</div><div><strong>D.</strong> 7 : 12</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. (6.NS.6) Axis Reflection</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Point <strong>A(&minus;4, 7)</strong> is reflected across the <strong><em>y</em>-axis</strong> to point <strong>B</strong>. Write the coordinates of <strong>B</strong>.</p>
+            </div>
+            <div class="answer-row">B = (<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>)</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">9. (6.NS.7) Absolute Value &amp; Debt</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Inline</span></div>
+              <p style="margin:0;">Account X has <strong>&minus;$32</strong> and Account Y has <strong>&minus;$19</strong>. Account X has a [ <strong>greater</strong> / <strong>smaller</strong> ] balance, but a [ <strong>greater</strong> / <strong>smaller</strong> ] debt.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">10. (6.NS.8) Coordinate Distance</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Find the distance between <strong>(&minus;6, 4)</strong> and <strong>(9, 4)</strong> on a coordinate plane.</p>
+            </div>
+            <div class="answer-row">Distance = <span class="ost-box"></span> units</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 1 &middot; Page 1 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 BACK — CALCULATOR ALLOWED (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 28, Day 1 (Part 2)</h2>
+            <p class="compact-sub">Ratios, Rates, Percents &amp; Fraction Division &middot; Calculator Session</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP, 6.NS.1</span>
+            <span class="calc-badge--allowed">CALCULATOR ALLOWED</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">11. (6.RP.2) Unit Rate</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A car travels <strong>240 miles in 4 hours</strong> at a constant speed. What is the unit rate in miles per hour?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> mph</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">12. (6.RP.3a) Ratio Table</span><span class="item-tag">DOK 1 &middot; Table</span></div>
+              <p style="margin:0;">Complete the equivalent ratio table:</p>
+              <table class="std-table">
+                <thead><tr><th>Cups Flour</th><td>3</td><td>6</td><td>12</td></tr></thead>
+                <tbody><tr><th>Eggs</th><td>2</td><td></td><td></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">13. (6.RP.3b) Unit Pricing</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A 6-pack of juice costs <strong>$4.50</strong>. What is the cost of <strong>1 bottle</strong> of juice?</p>
+            </div>
+            <div class="answer-row">$<span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">14. (6.RP.3c) Percent of a Quantity</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is <strong>35% of 80</strong>?</p>
+            </div>
+            <div class="answer-row">Answer = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">15. (6.RP.3d) Unit Conversion</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Convert <strong>4.5 feet</strong> to inches (1 foot = 12 inches).</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> inches</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">16. (6.NS.1) Divide Fractions</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Compute the exact quotient:</p>
+              <div class="math-line">3/4 &divide; 1/8 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">17. (6.RP.1) Possible Count</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">The ratio of dogs to cats at a shelter is <strong>3 : 5</strong>. Which is a possible number of <strong>cats</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> 9</div><div><strong>B.</strong> 12</div><div><strong>C.</strong> 15</div><div><strong>D.</strong> 18</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">18. (6.RP.3b) Better Buy</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Store A sells <strong>4 lbs</strong> of grapes for <strong>$9.00</strong>. Store B sells <strong>5 lbs</strong> for <strong>$10.75</strong>. Which store has the lower price per pound?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Store A ($2.25/lb)</div><div><strong>B.</strong> Store B ($2.15/lb)</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">19. (6.RP.3c) Find the Whole</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;"><strong>18 students</strong> in a club represent <strong>60%</strong> of the club. How many total students are in the club?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> students</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">20. (6.NS.1) Fraction Division Story</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A ribbon is <strong>2 1/2 yards</strong> long. How many <strong>1/4-yard</strong> pieces can be cut from the ribbon?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> pieces</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 1 &middot; Page 2 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 REFLECTION — NOTE TO MY TEACHER -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 28, Day 1 Reflection</h2>
+            <p class="compact-sub">Note to My Teacher &middot; Ratios, Rates, Percents &amp; Number System</p>
+          </div>
+          <span class="std-badge">Daily Check-In</span>
+        </div>
+
+        <div class="reflect-banner">
+          <h2>Note to My Teacher — Day 1</h2>
+          <p>Take 3 minutes to reflect honestly on today's 20 review questions. Your note helps me plan exactly what to review with you tomorrow!</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div class="reflect-box">
+            <div>
+              <div class="reflect-prompt">1. What I Felt Confident On Today</div>
+              <div class="reflect-sub">Which problem numbers or topics felt clear and solid?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+          <div class="reflect-box reflect-box--amber">
+            <div>
+              <div class="reflect-prompt" style="color:#92400e;">2. What I Need a Bit More Practice On</div>
+              <div class="reflect-sub">Which questions did you mostly get, but want 1 or 2 more tries to feel fast and sure?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+          <div class="reflect-box reflect-box--rose">
+            <div>
+              <div class="reflect-prompt" style="color:#991b1b;">3. What I Would Like Explained Again</div>
+              <div class="reflect-sub">Write the problem number(s) or step where you got stuck so we can walk through it together.</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 1 Reflection &middot; Page 3 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 FRONT — NO CALCULATOR (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 220px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Spring OST Review — Week 28, Day 2 (Part 1)</h1>
+              <p class="page-subtitle">Ratios, Rates, Percents &amp; Number System Fluency &middot; Non-Calculator Session</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP, 6.NS</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. (6.NS.4) Least Common Multiple</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is the <strong>least common multiple (LCM)</strong> of <strong>6</strong> and <strong>8</strong>?</p>
+            </div>
+            <div class="answer-row">LCM = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. (6.NS.5) Meaning of Zero</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A player gains 15 points (+15) and then loses 15 points (&minus;15). What is the player's total change?</p>
+              <div class="mc-grid"><div><strong>A.</strong> &minus;30</div><div><strong>B.</strong> &minus;15</div><div><strong>C.</strong> 0</div><div><strong>D.</strong> 30</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. (6.NS.6) Same Quadrant</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Quadrant IV has (+, &minus;) signs. Which point is in the same quadrant as <strong>(5, &minus;2)</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> (&minus;5, 2)</div><div><strong>B.</strong> (3, &minus;8)</div><div><strong>C.</strong> (&minus;3, &minus;8)</div><div><strong>D.</strong> (3, 8)</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. (6.NS.7) Evaluate Absolute Value</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the value of <strong>|&minus;9.4|</strong>.</p>
+            </div>
+            <div class="answer-row">Value = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. (6.NS.7) Number Line Position</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Point <strong><em>p</em></strong> is to the <strong>left</strong> of <strong>&minus;2.5</strong> on a horizontal number line. Write an inequality comparing <em>p</em> and &minus;2.5.</p>
+            </div>
+            <div class="answer-row">Inequality: <span class="ost-box" style="min-width:64px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. (6.NS.8) Vertical Distance</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the distance between <strong>(3, &minus;5)</strong> and <strong>(3, 7)</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. (6.RP.1) Equivalent Ratios</span><span class="item-tag">DOK 1 &middot; Select All</span></div>
+              <p style="margin:0 0 2px 0;">Select <strong>all</strong> ratios equivalent to <strong>4 : 6</strong>.</p>
+              <div class="mc-grid"><div>&#9744; A. 2 : 3</div><div>&#9744; B. 6 : 8</div><div>&#9744; C. 8 : 12</div><div>&#9744; D. 12 : 18</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. (6.NS.7) Order Mixed Values</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Order</span></div>
+              <p style="margin:0;">Order from <strong>least to greatest</strong>:</p>
+              <div class="math-line">&minus;3.2, &nbsp; |&minus;2.5|, &nbsp; &minus;4, &nbsp; 0, &nbsp; &minus;1.5</div>
+            </div>
+            <div class="answer-row">Order: <span class="write-line" style="min-width:140px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">9. (6.NS.6) Double Reflection</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Point <strong>(2, &minus;5)</strong> is reflected across the <em>x</em>-axis, then across the <em>y</em>-axis. What are the final coordinates?</p>
+            </div>
+            <div class="answer-row">(<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>)</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">10. (6.NS.8) Map Walk</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Maya walks from <strong>(&minus;3, 2)</strong> to <strong>(4, 2)</strong> and then to <strong>(4, &minus;3)</strong> (1 unit = 1 block). How many blocks in all?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> blocks</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 2 &middot; Page 4 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 BACK — CALCULATOR ALLOWED (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 28, Day 2 (Part 2)</h2>
+            <p class="compact-sub">Ratios, Rates, Percents &amp; Fraction Division &middot; Calculator Session</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP, 6.NS.1</span>
+            <span class="calc-badge--allowed">CALCULATOR ALLOWED</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">11. (6.RP.2) Unit Rate Words</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A printer prints <strong>150 pages in 5 minutes</strong>. How many pages does it print per minute?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> pages/min</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">12. (6.RP.2) Constant Speed</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A cyclist rides <strong>36 miles in 3 hours</strong>. At this rate, how far does the cyclist ride in <strong>5 hours</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> miles</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">13. (6.RP.3a) Missing Table Value</span><span class="item-tag">DOK 1 &middot; Table</span></div>
+              <table class="std-table">
+                <thead><tr><th>Pounds</th><td>2</td><td>5</td><td>8</td></tr></thead>
+                <tbody><tr><th>Cost ($)</th><td>$3.00</td><td></td><td>$12.00</td></tr></tbody>
+              </table>
+              <p style="margin:2px 0 0 0;">Find the missing cost for 5 pounds.</p>
+            </div>
+            <div class="answer-row">$<span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">14. (6.RP.3c) Benchmark Percent</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A jacket costs <strong>$60</strong> and is on sale for <strong>25% off</strong>. How many dollars is the discount?</p>
+            </div>
+            <div class="answer-row">$<span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">15. (6.RP.3d) Metric Conversion</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Convert <strong>3.2 kilometers</strong> to meters (1 km = 1,000 m).</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> meters</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">16. (6.NS.1) Fraction Division</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Compute the exact quotient:</p>
+              <div class="math-line">5/6 &divide; 2/3 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">17. (6.RP.1) Ratio Language</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">There are 8 flutes and 12 clarinets in a band. For every <strong>2 flutes</strong>, there are how many clarinets?</p>
+              <div class="mc-grid"><div><strong>A.</strong> 2</div><div><strong>B.</strong> 3</div><div><strong>C.</strong> 4</div><div><strong>D.</strong> 6</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">18. (6.RP.3a) Comparing Ratios</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Mix A uses <strong>2 cups mix : 5 cups water</strong>. Mix B uses <strong>3 cups mix : 7 cups water</strong>. Which mix is stronger (more mix per cup of water)?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Mix A</div><div><strong>B.</strong> Mix B</div><div><strong>C.</strong> Equal</div><div><strong>D.</strong> Cannot tell</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">19. (6.RP.3c) Percent of a Total</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Out of <strong>25 free throws</strong>, Jayden made <strong>21</strong>. What percent of his free throws did Jayden make?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span>%</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">20. (6.NS.1) Rectangle Missing Side</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A rectangle has an area of <strong>3/4 sq ft</strong> and width <strong>1/2 ft</strong>. What is its length?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> ft</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 2 &middot; Page 5 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 2 REFLECTION — NOTE TO MY TEACHER -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 28, Day 2 Reflection</h2>
+            <p class="compact-sub">Note to My Teacher &middot; Ratios, Rates, Percents &amp; Number System</p>
+          </div>
+          <span class="std-badge">Daily Check-In</span>
+        </div>
+
+        <div class="reflect-banner">
+          <h2>Note to My Teacher — Day 2</h2>
+          <p>Let me know how today's review felt! Be specific with question numbers so I can help you right where you need it.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div class="reflect-box">
+            <div>
+              <div class="reflect-prompt">1. What I Felt Confident On Today</div>
+              <div class="reflect-sub">Which skills or problem numbers are starting to feel automatic?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+          <div class="reflect-box reflect-box--amber">
+            <div>
+              <div class="reflect-prompt" style="color:#92400e;">2. What I Need a Bit More Practice On</div>
+              <div class="reflect-sub">Which problems took extra time or made you double-check your steps?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+          <div class="reflect-box reflect-box--rose">
+            <div>
+              <div class="reflect-prompt" style="color:#991b1b;">3. What I Would Like Explained Again</div>
+              <div class="reflect-sub">Which question(s) should we go over together before Day 3?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 2 Reflection &middot; Page 6 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 FRONT — NO CALCULATOR (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 220px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Spring OST Review — Week 28, Day 3 (Part 1)</h1>
+              <p class="page-subtitle">Ratios, Rates, Percents &amp; Number System Fluency &middot; Non-Calculator Session</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Standards: 6.RP, 6.NS</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. (6.NS.5) Below Sea Level</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A valley is located <strong>more than 200 feet below sea level</strong>. Write one possible integer elevation.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> feet</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. (6.NS.6) Opposite Fraction</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is the opposite of <strong>&minus;7/3</strong>?</p>
+            </div>
+            <div class="answer-row">Opposite = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. (6.NS.7) Compare Using &lt; or &gt;</span><span class="item-tag">DOK 1 &middot; Fill-In</span></div>
+              <p style="margin:0;">Write <strong>&lt;</strong> or <strong>&gt;</strong> in each blank:</p>
+              <div class="math-line">a) &minus;8.2 <span class="write-line" style="min-width:22px;"></span> &minus;8.5 &nbsp;&nbsp; b) |&minus;8.2| <span class="write-line" style="min-width:22px;"></span> |&minus;8.5|</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. (6.NS.7) Same Distance From 0</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Numbers <em>a</em> and <em>b</em> are the same distance from 0 on opposite sides. Which statement is true?</p>
+              <div class="mc-grid"><div><strong>A.</strong> <em>a</em> = <em>b</em></div><div><strong>B.</strong> |<em>a</em>| = |<em>b</em>|</div><div><strong>C.</strong> |<em>a</em>| &gt; |<em>b</em>|</div><div><strong>D.</strong> <em>a</em> &gt; 0</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. (6.NS.8) Distance on Scaled Grid</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the distance between <strong>(&minus;15, 20)</strong> and <strong>(25, 20)</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. (6.RP.1) Part-to-Part Ratio</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A classroom has <strong>14 girls</strong> and <strong>10 boys</strong>. Write the ratio of boys to girls in simplest equivalent form.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. (6.RP.1) Tape Diagram Value</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A ratio of apples to oranges is <strong>2 : 3</strong> with <strong>25 total pieces of fruit</strong>. How many are apples?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> apples</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. (6.NS.6) Farthest From &minus;3</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Which number is <strong>farthest from &minus;3</strong> on a horizontal number line?</p>
+              <div class="mc-grid"><div><strong>A.</strong> 5</div><div><strong>B.</strong> 0</div><div><strong>C.</strong> &minus;1</div><div><strong>D.</strong> &minus;10</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">9. (6.NS.7) Warmer Variable</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Monday was <strong>&minus;5&deg;C</strong>. Tuesday was <strong>&minus;<em>m</em>&deg;C</strong>, which was <strong>warmer</strong> than Monday. Write one possible positive integer for <em>m</em>.</p>
+            </div>
+            <div class="answer-row"><em>m</em> = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">10. (6.NS.8) Missing Endpoint</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Point <strong>M</strong> is at <strong>(&minus;4, 3)</strong>. Point <strong>N</strong> is <strong>10 units to the right</strong> of M. Find the coordinates of N.</p>
+            </div>
+            <div class="answer-row">N = (<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>)</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 3 &middot; Page 7 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: DAY 3 BACK — CALCULATOR ALLOWED (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-8">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 28, Day 3 (Part 2)</h2>
+            <p class="compact-sub">Ratios, Rates, Percents &amp; Fraction Division &middot; Calculator Session</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Standards: 6.RP, 6.NS.1</span>
+            <span class="calc-badge--allowed">CALCULATOR ALLOWED</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">11. (6.RP.2) Unit Rate Cost</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Eight notebooks cost <strong>$10.00</strong>. What is the unit price per notebook?</p>
+            </div>
+            <div class="answer-row">$<span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">12. (6.RP.2) Unit Rate Words</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A baker uses <strong>12 cups of flour</strong> to make <strong>3 cakes</strong>. How many cups of flour per cake?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cups/cake</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">13. (6.RP.3a) Scale a Recipe</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A recipe uses <strong>3 cups oats</strong> to <strong>4 cups milk</strong>. How many cups of milk are needed for <strong>15 cups of oats</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cups milk</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">14. (6.RP.3b) Constant Speed Time</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A train travels at <strong>65 miles per hour</strong>. How many hours will it take to travel <strong>325 miles</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> hours</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">15. (6.RP.3c) Percent of a Number</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is <strong>15% of 200</strong>?</p>
+            </div>
+            <div class="answer-row">Answer = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">16. (6.RP.3d) Customary Weight</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Convert <strong>48 ounces</strong> to pounds (1 pound = 16 ounces).</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> pounds</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">17. (6.NS.1) Divide Fractions</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Compute the exact quotient:</p>
+              <div class="math-line">4/5 &divide; 2/5 = <span class="ost-box"></span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">18. (6.RP.3c) Sale Price</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Shoes originally cost <strong>$80</strong> and are discounted by <strong>20%</strong>. What is the <strong>final sale price</strong>?</p>
+            </div>
+            <div class="answer-row">$<span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">19. (6.RP.3d) Multi-Step Conversion</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A pitcher holds <strong>2 gallons</strong> of lemonade. How many <strong>1-cup</strong> servings can it fill? (1 gal = 4 qt; 1 qt = 4 cups)</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cups</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">20. (6.NS.1) Trail Mix Servings</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Elena has <strong>3 3/4 cups</strong> of trail mix and puts <strong>3/4 cup</strong> in each bag. How many full bags can she make?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> bags</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 3 &middot; Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: DAY 3 REFLECTION — NOTE TO MY TEACHER -->
+    <section class="page" id="page-9">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 28, Day 3 Reflection</h2>
+            <p class="compact-sub">Note to My Teacher &middot; Week 28 Wrap-Up</p>
+          </div>
+          <span class="std-badge">Weekly Wrap-Up</span>
+        </div>
+
+        <div class="reflect-banner">
+          <h2>Note to My Teacher — Day 3 (Week 28 Wrap-Up)</h2>
+          <p>You just completed 60 OST-style review questions on Ratios, Rates, Percents, and the Number System! Share your takeaway below.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div class="reflect-box">
+            <div>
+              <div class="reflect-prompt">1. What I Felt Confident On Today</div>
+              <div class="reflect-sub">Which topics from Week 28 are you ready to crush on the state test?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+          <div class="reflect-box reflect-box--amber">
+            <div>
+              <div class="reflect-prompt" style="color:#92400e;">2. What I Need a Bit More Practice On</div>
+              <div class="reflect-sub">Which problem types do you want to see a couple more times next week?</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+
+          <div class="reflect-box reflect-box--rose">
+            <div>
+              <div class="reflect-prompt" style="color:#991b1b;">3. What I Would Like Explained Again</div>
+              <div class="reflect-sub">List any question numbers or concepts you still want a 1-on-1 walkthrough on.</div>
+            </div>
+            <div>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+              <span class="full-write-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 OST Review</span>
+        <span>Day 3 Reflection &middot; Page 9 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 10: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-10">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; OST Historical Weighting (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 28 OST Review: Ratios, Rates, Percents &amp; Number System (60 Items: 70% DOK 1 / 30% DOK 2)</div>
+          </div>
+          <span class="std-badge" style="background:#ffffff;">6.RP, 6.NS</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Part 1 (NO CALCULATOR, Q1–10) &amp; Part 2 (CALCULATOR ALLOWED, Q11–20)</h3>
+          <div class="key-cols">
+            <div>
+              <strong>1.</strong> 147 &nbsp;|&nbsp; <strong>2.</strong> 11.65 &nbsp;|&nbsp; <strong>3.</strong> 12<br>
+              <strong>4.</strong> A (&minus;18) &nbsp;|&nbsp; <strong>5.</strong> 4.5 &nbsp;|&nbsp; <strong>6.</strong> B, C<br>
+              <strong>7.</strong> C (5 : 12) &nbsp;|&nbsp; <strong>8.</strong> (4, 7)<br>
+              <strong>9.</strong> smaller; greater &nbsp;|&nbsp; <strong>10.</strong> 15 units
+            </div>
+            <div>
+              <strong>11.</strong> 60 mph &nbsp;|&nbsp; <strong>12.</strong> 4, 8 &nbsp;|&nbsp; <strong>13.</strong> $0.75<br>
+              <strong>14.</strong> 28 &nbsp;|&nbsp; <strong>15.</strong> 54 in. &nbsp;|&nbsp; <strong>16.</strong> 6<br>
+              <strong>17.</strong> C (15) &nbsp;|&nbsp; <strong>18.</strong> B (Store B, $2.15/lb)<br>
+              <strong>19.</strong> 30 students &nbsp;|&nbsp; <strong>20.</strong> 10 pieces
+            </div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Part 1 (NO CALCULATOR, Q1–10) &amp; Part 2 (CALCULATOR ALLOWED, Q11–20)</h3>
+          <div class="key-cols">
+            <div>
+              <strong>1.</strong> 24 &nbsp;|&nbsp; <strong>2.</strong> C (0) &nbsp;|&nbsp; <strong>3.</strong> B (3, &minus;8)<br>
+              <strong>4.</strong> 9.4 &nbsp;|&nbsp; <strong>5.</strong> <em>p</em> &lt; &minus;2.5 &nbsp;|&nbsp; <strong>6.</strong> 12 units<br>
+              <strong>7.</strong> A, C, D &nbsp;|&nbsp; <strong>8.</strong> &minus;4, &minus;3.2, &minus;1.5, 0, |&minus;2.5|<br>
+              <strong>9.</strong> (&minus;2, 5) &nbsp;|&nbsp; <strong>10.</strong> 12 blocks (7 + 5)
+            </div>
+            <div>
+              <strong>11.</strong> 30 pages/min &nbsp;|&nbsp; <strong>12.</strong> 60 miles &nbsp;|&nbsp; <strong>13.</strong> $7.50<br>
+              <strong>14.</strong> $15 &nbsp;|&nbsp; <strong>15.</strong> 3,200 m &nbsp;|&nbsp; <strong>16.</strong> 5/4 (or 1 1/4)<br>
+              <strong>17.</strong> B (3) &nbsp;|&nbsp; <strong>18.</strong> B (Mix B: 6:14 vs 6:15)<br>
+              <strong>19.</strong> 84% &nbsp;|&nbsp; <strong>20.</strong> 3/2 ft (or 1.5 ft)
+            </div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Ohio OST Historical Weighting Alignment (Spring 2021–2026)</h3>
+          <p style="margin:0;">Allocated proportionally from Ohio's 6-year OST Historical Item Analysis: high-frequency standards <strong>6.RP.3</strong> (15 Qs), <strong>6.RP.1</strong> (8 Qs), <strong>6.NS.7</strong> (8 Qs), <strong>6.RP.2</strong> (7 Qs), <strong>6.NS.1/6/8</strong> (5 Qs each); low-frequency standards <strong>6.NS.2</strong> (1 Q) and <strong>6.NS.3</strong> (1 Q) intentionally minimized.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 Teacher Key</span>
+        <span>Teacher Key &middot; Page 10 of 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 11: TEACHER ANSWER KEY (DAY 3) -->
+    <section class="page teacher-key-page" id="page-11">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 28 OST Review — Day 3 Key</div>
+          </div>
+          <span class="std-badge" style="background:#ffffff;">6.RP, 6.NS</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Part 1 (NO CALCULATOR, Q1–10) &amp; Part 2 (CALCULATOR ALLOWED, Q11–20)</h3>
+          <div class="key-cols">
+            <div>
+              <strong>1.</strong> Any integer &lt; &minus;200 (e.g., &minus;250)<br>
+              <strong>2.</strong> 7/3 (or 2 1/3)<br>
+              <strong>3.</strong> a) &gt; &nbsp;|&nbsp; b) &lt;<br>
+              <strong>4.</strong> B (|<em>a</em>| = |<em>b</em>|)<br>
+              <strong>5.</strong> 40 units (|&minus;15| + |25|)<br>
+              <strong>6.</strong> 5 : 7<br>
+              <strong>7.</strong> 10 apples<br>
+              <strong>8.</strong> A (5 is 8 units from &minus;3; &minus;10 is 7 units)<br>
+              <strong>9.</strong> Any positive integer &lt; 5 (1, 2, 3, or 4)<br>
+              <strong>10.</strong> (6, 3)
+            </div>
+            <div>
+              <strong>11.</strong> $1.25<br>
+              <strong>12.</strong> 4 cups/cake<br>
+              <strong>13.</strong> 20 cups milk<br>
+              <strong>14.</strong> 5 hours<br>
+              <strong>15.</strong> 30<br>
+              <strong>16.</strong> 3 pounds<br>
+              <strong>17.</strong> 2<br>
+              <strong>18.</strong> $64 ($80 &minus; $16)<br>
+              <strong>19.</strong> 32 cups (2 &times; 4 &times; 4)<br>
+              <strong>20.</strong> 5 bags (15/4 &divide; 3/4)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 28 Teacher Key</span>
+        <span>Teacher Key &middot; Page 11 of 11</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const allPages = document.querySelectorAll('.page');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateVisibility() {
+        const showKey = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !showKey));
+        allPages.forEach(p => p.classList.remove('last-visible'));
+        const visiblePages = Array.from(allPages).filter(p => !p.classList.contains('hidden-key'));
+        if (visiblePages.length > 0) visiblePages[visiblePages.length - 1].classList.add('last-visible');
+        badge.textContent = showKey ? '9 Student Pages · 2 Teacher Key Pages' : '9 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>

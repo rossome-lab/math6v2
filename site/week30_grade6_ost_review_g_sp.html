@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grade 6 Targeted Math Instruction — Week 30: Spring OST Review (Area, Surface Area, Volume, Polygons &amp; Data Displays)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #cbd5e1; color: #0f172a; line-height: 1.3;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background-color: #1e3a5f; color: #ffffff; border-bottom: 2px solid #0f243f;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); padding: 9px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px;
+    }
+    .back-link:hover { background-color: rgba(255, 255, 255, 0.24); }
+    .toolbar-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .toolbar-badge {
+      background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; user-select: none;
+    }
+    .toggle-label input { width: 15px; height: 15px; cursor: pointer; accent-color: #38bdf8; }
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 7px; background-color: #ffffff; color: #1e3a5f;
+      border: none; border-radius: 7px; padding: 6px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .print-btn:hover { background-color: #f1f5f9; }
+    .pages-wrapper {
+      padding: 72px 16px 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.36in 0.42in 0.32in 0.42in; box-sizing: border-box;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; page-break-after: always; break-after: page;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); border-radius: 3px; position: relative;
+    }
+    .page-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .page-footer {
+      flex: 0 0 auto; border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9px; font-weight: 500; color: #64748b;
+    }
+    .full-header { border-bottom: 2.5px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 7px; flex: 0 0 auto; }
+    .student-meta {
+      display: flex; justify-content: space-between; gap: 14px;
+      font-size: 10.2px; font-weight: 600; color: #334155; margin-bottom: 3px;
+    }
+    .meta-line { display: inline-block; border-bottom: 1.25px solid #64748b; height: 11px; vertical-align: bottom; }
+    .header-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-title { margin: 0; font-size: 14px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 1.5px 0 0 0; font-size: 10px; font-weight: 600; color: #475569; }
+    .compact-header {
+      border-bottom: 2px solid #1e3a5f; padding-bottom: 5px; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto;
+    }
+    .compact-title { font-size: 12.4px; font-weight: 800; color: #1e3a5f; margin: 0; }
+    .compact-sub { font-size: 9.5px; font-weight: 600; color: #475569; margin: 1px 0 0 0; }
+    .badge-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .std-badge {
+      background-color: #f1f5f9; border: 1.25px solid #1e3a5f; color: #1e3a5f;
+      font-size: 9.2px; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .calc-badge--none {
+      background-color: #fef2f2; border: 1.4px solid #dc2626; color: #991b1b;
+      font-size: 8.6px; font-weight: 800; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .calc-badge--allowed {
+      background-color: #ecfdf5; border: 1.4px solid #059669; color: #065f46;
+      font-size: 8.6px; font-weight: 800; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .review-grid {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 1fr);
+      gap: 7px; flex: 1; font-size: 9px;
+    }
+    .card {
+      border: 1.2px solid #cbd5e1; border-radius: 6px; padding: 6px 8px;
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 4px; }
+    .prob-num { font-size: 9.5px; font-weight: 800; color: #1e3a5f; }
+    .item-tag {
+      font-size: 7.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;
+      background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+    }
+    .item-tag--dok2 { background-color: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .math-line { font-weight: 800; color: #1e3a5f; margin-top: 2px; white-space: nowrap; }
+    .ost-box {
+      display: inline-block; min-width: 44px; height: 19px; border: 1.6px solid #1e3a5f;
+      border-radius: 4px; background: #ffffff; vertical-align: middle; margin: 0 3px;
+    }
+    .write-line { display: inline-block; border-bottom: 1.2px solid #334155; min-width: 42px; height: 1em; vertical-align: baseline; }
+    .full-write-line { display: block; width: 100%; border-bottom: 1.1px solid #94a3b8; height: 22px; }
+    .answer-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 8.9px; font-weight: 700; color: #1e3a5f; margin-top: 2px;
+    }
+    .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; padding-left: 2px; font-size: 8.4px; }
+    svg { display: block; max-width: 100%; height: auto; }
+    svg text {
+      font-family: 'Inter', system-ui, Arial, sans-serif; fill: #0f172a;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+    }
+    .reflect-banner {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2b5485 100%); color: #ffffff;
+      border-radius: 8px; padding: 12px 16px; margin-bottom: 12px;
+    }
+    .reflect-banner h2 { margin: 0 0 3px 0; font-size: 14px; font-weight: 800; }
+    .reflect-banner p { margin: 0; font-size: 9.8px; color: #e2e8f0; }
+    .reflect-box {
+      border: 1.5px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: 8px;
+      padding: 12px 14px; background: #f8fafc; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .reflect-box--amber { border-left-color: #d97706; background: #fffbeb; }
+    .reflect-box--rose { border-left-color: #dc2626; background: #fef2f2; }
+    .reflect-prompt { font-size: 11px; font-weight: 800; color: #1e3a5f; margin-bottom: 2px; }
+    .reflect-sub { font-size: 9.2px; color: #475569; margin-bottom: 8px; }
+    .teacher-banner {
+      background-color: #1e3a5f; color: #ffffff; border-radius: 7px; padding: 7px 12px;
+      margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .teacher-banner-kicker { font-size: 8.8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; }
+    .teacher-banner-title { font-size: 12.2px; font-weight: 800; margin-top: 1px; }
+    .key-section {
+      border: 1.2px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; font-size: 8.7px;
+    }
+    .key-section h3 {
+      margin: 0 0 3px 0; font-size: 9.4px; font-weight: 800; color: #1e3a5f;
+      text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px;
+    }
+    .key-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; }
+    .hidden-key { display: none !important; }
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .pages-wrapper { padding: 0; gap: 0; display: block; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; page-break-after: always; break-after: page; }
+      .page.last-visible { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrapper { align-items: flex-start; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link no-print">&larr; Back to Hub</a>
+      <div class="toolbar-title">Grade 6 Targeted Math Instruction — Week 30: Spring OST Review (Geometry &amp; Statistics)</div>
+      <span class="toolbar-badge" id="pageSummaryBadge">9 Student Pages · 2 Teacher Key Pages</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleTeacherKey" checked>
+        <span>Show Teacher Answer Key (Pages 10–11)</span>
+      </label>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Packet
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- PAGE 1: DAY 1 FRONT — NO CALCULATOR (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-1">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 220px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Spring OST Review — Week 30, Day 1 (Part 1)</h1>
+              <p class="page-subtitle">Geometry &amp; Statistics &middot; Non-Calculator Session (Calculator-Neutral Concepts)</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Domains: 6.G, 6.SP</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. (6.SP.1) Statistical Question</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Which question is a <strong>statistical question</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> How many days in May?</div><div><strong>B.</strong> How old is our school?</div><div><strong>C.</strong> How many pets do classmates own?</div><div><strong>D.</strong> Who is the principal?</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. (6.SP.1) GAISE Model Order</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Which GAISE step comes right after <strong>Collect Data</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Formulate</div><div><strong>B.</strong> Analyze Data</div><div><strong>C.</strong> Interpret</div><div><strong>D.</strong> Survey</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. (6.SP.2) Distribution Features</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A numerical distribution is described by its:</p>
+              <div class="mc-grid"><div><strong>A.</strong> Area &amp; volume</div><div><strong>B.</strong> Center, spread, shape</div><div><strong>C.</strong> Sum &amp; product</div><div><strong>D.</strong> Axes &amp; origin</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. (6.SP.3) Measure of Variation</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Which measure describes how spread out data values are?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Mean</div><div><strong>B.</strong> Median</div><div><strong>C.</strong> Range</div><div><strong>D.</strong> Mode</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. (6.SP.4) Box Plot Quarters</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">In a box plot of <strong>60 students</strong>, about how many students fall inside the box (from Q1 to Q3)?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> students</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. (6.G.3) Missing Vertex</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Three vertices of a rectangle are <strong>(&minus;2, 5)</strong>, <strong>(4, 5)</strong>, and <strong>(4, 1)</strong>. Find the fourth vertex.</p>
+            </div>
+            <div class="answer-row">(<span class="ost-box" style="min-width:30px;"></span>, <span class="ost-box" style="min-width:30px;"></span>)</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. (6.G.4) Identify 3D Solid</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A net is made of <strong>1 square</strong> and <strong>4 congruent triangles</strong>. Which 3D figure does it fold into?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Cube</div><div><strong>B.</strong> Square pyramid</div><div><strong>C.</strong> Triangular prism</div><div><strong>D.</strong> Cylinder</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. (6.SP.2) Skewed Shape</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Inline</span></div>
+              <p style="margin:0;">Data set: <strong>2, 3, 3, 4, 23</strong>. The distribution is [ <strong>symmetric</strong> / <strong>skewed</strong> ], and the mean is [ <strong>greater than</strong> / <strong>less than</strong> ] the median.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">9. (6.SP.5a) Scaled Dot Plot</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A dot plot has <strong>14 dots</strong> with key <strong>1 dot = 2 students</strong>. How many students were surveyed?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> students</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">10. (6.G.3) Triangle Side Length</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Triangle ABC has vertices <strong>A(&minus;3, 2)</strong>, <strong>B(&minus;3, 7)</strong>, <strong>C(4, 2)</strong>. Find the length of side <strong>AC</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> units</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 1 &middot; Page 1 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DAY 1 BACK — CALCULATOR ALLOWED (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-2">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 30, Day 1 (Part 2)</h2>
+            <p class="compact-sub">Area, Surface Area Nets, Fractional Volume &amp; Statistics &middot; Calculator Session</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Domains: 6.G, 6.SP</span>
+            <span class="calc-badge--allowed">CALCULATOR ALLOWED</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">11. (6.G.1) Triangle Area</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the area of a triangle with <strong>base = 14 cm</strong> and <strong>height = 9 cm</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq cm</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">12. (6.G.1) Parallelogram Area</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A parallelogram has <strong>base = 8.5 ft</strong>, <strong>slant side = 5 ft</strong>, and <strong>height = 4 ft</strong>. Find its area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">13. (6.G.2) Fractional Volume</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the volume of a rectangular prism measuring <strong>2 1/2 ft &times; 2 ft &times; 1 1/2 ft</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cu ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">14. (6.G.2) Packing 1/2-Unit Cubes</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">How many <strong>1/2-inch cubes</strong> fit inside a <strong>2 in. &times; 1 1/2 in. &times; 1 in.</strong> box?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cubes</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">15. (6.G.4) Surface Area From Net</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg viewBox="0 -4 146 68" style="width:128px; flex-shrink:0;">
+                  <rect x="44" y="4" width="32" height="14" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="20" y="18" width="24" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="44" y="18" width="32" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="76" y="18" width="24" height="24" fill="#dcfce7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="100" y="18" width="32" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <rect x="44" y="42" width="32" height="14" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <text x="60" y="2" text-anchor="middle" font-size="7.5" font-weight="800">6</text>
+                  <text x="82" y="13" font-size="7.5" font-weight="800">2</text>
+                  <text x="14" y="33" text-anchor="end" font-size="7.5" font-weight="800">4</text>
+                </svg>
+                <div style="font-size:8.4px;">Find surface area of this net (in cm).</div>
+              </div>
+              <div class="answer-row"><span class="ost-box"></span> sq cm</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">16. (6.SP.5c) Find the Mean</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the mean of these 6 quiz scores: <strong>80, 84, 86, 88, 90, 94</strong>.</p>
+            </div>
+            <div class="answer-row">Mean = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">17. (6.SP.5c) Find Range &amp; IQR</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Ordered data: <strong>5, 8, 10, 12, 16, 18, 25</strong>. Find the <strong>range</strong> and <strong>IQR</strong>.</p>
+            </div>
+            <div class="answer-row">Range: <span class="ost-box" style="min-width:34px;"></span> &nbsp; IQR: <span class="ost-box" style="min-width:34px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">18. (6.G.3) Coordinate Perimeter</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A rectangle has vertices <strong>(&minus;3, 5)</strong>, <strong>(4, 5)</strong>, <strong>(4, &minus;1)</strong>, and <strong>(&minus;3, &minus;1)</strong>. Find its perimeter.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">19. (6.G.4) Cube Net Surface Area</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A cube net has 6 congruent squares, each with side length <strong>4.5 in.</strong> Find the total surface area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">20. (6.SP.5c) Missing Value for Mean</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Five test scores have a mean of <strong>84</strong>. The first four scores are <strong>80, 82, 86, and 88</strong>. Find the 5th score.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 1 &middot; Page 2 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: DAY 1 REFLECTION -->
+    <section class="page" id="page-3">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 30, Day 1 Reflection</h2>
+            <p class="compact-sub">Note to My Teacher &middot; Geometry &amp; Statistics</p>
+          </div>
+          <span class="std-badge">Daily Check-In</span>
+        </div>
+
+        <div class="reflect-banner">
+          <h2>Note to My Teacher — Day 1</h2>
+          <p>Share how today's Geometry &amp; Statistics review went so we can make every minute count before the state test!</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div class="reflect-box">
+            <div>
+              <div class="reflect-prompt">1. What I Felt Confident On Today</div>
+              <div class="reflect-sub">Which problem numbers or formulas felt solid?</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+          <div class="reflect-box reflect-box--amber">
+            <div>
+              <div class="reflect-prompt" style="color:#92400e;">2. What I Need a Bit More Practice On</div>
+              <div class="reflect-sub">Which questions do you want a little more practice on?</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+          <div class="reflect-box reflect-box--rose">
+            <div>
+              <div class="reflect-prompt" style="color:#991b1b;">3. What I Would Like Explained Again</div>
+              <div class="reflect-sub">Write any problem numbers you want us to walk through tomorrow.</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 1 Reflection &middot; Page 3 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: DAY 2 FRONT — NO CALCULATOR (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-4">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 220px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Spring OST Review — Week 30, Day 2 (Part 1)</h1>
+              <p class="page-subtitle">Geometry &amp; Statistics &middot; Non-Calculator Session</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Domains: 6.G, 6.SP</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. (6.SP.1) Fair Survey Plan</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">To learn the favorite fruit of store shoppers, which method is most accurate?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Ask 5 workers</div><div><strong>B.</strong> Survey 200 shoppers</div><div><strong>C.</strong> Count display bins</div><div><strong>D.</strong> Ask 10 neighbors</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. (6.SP.2) Outlier &amp; Gap</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Data: <strong>4, 5, 5, 6, 6, 7, 19</strong>. Identify the outlier in this distribution.</p>
+            </div>
+            <div class="answer-row">Outlier = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. (6.SP.3) What Mean Describes</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A park records bear sightings for 5 years and computes the mean. The mean describes:</p>
+              <div class="mc-grid"><div><strong>A.</strong> Total sightings</div><div><strong>B.</strong> Average per year</div><div><strong>C.</strong> Max minus min</div><div><strong>D.</strong> Year 1 sightings</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. (6.SP.4) Compare Box Plots</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Brand A has <strong>Median = 3</strong> TVs/day; Brand B has <strong>Median = 7</strong> TVs/day. Find the difference in medians.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> TVs</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. (6.SP.5b) Attribute &amp; Units</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Each ride ticket costs <strong>$6</strong>. To count visitors spending <strong>$30+</strong>, count visitors buying:</p>
+              <div class="mc-grid"><div><strong>A.</strong> 3+ tickets</div><div><strong>B.</strong> 5+ tickets</div><div><strong>C.</strong> 6+ tickets</div><div><strong>D.</strong> 30+ tickets</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. (6.G.3) Classify Polygon</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Vertices <strong>(&minus;2, 2), (&minus;2, 6), (6, 6), (6, 2)</strong> form what specific quadrilateral?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box" style="min-width:74px;"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. (6.G.4) Match Solid to Net</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A net has <strong>2 congruent triangles</strong> and <strong>3 rectangles</strong>. Which solid does it form?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Rectangular prism</div><div><strong>B.</strong> Triangular prism</div><div><strong>C.</strong> Triangular pyramid</div><div><strong>D.</strong> Cube</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. (6.SP.3) Effect of Extremes</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Data has Min=1, Med=3, Mean=2, Max=5. Adding <strong>0</strong> and <strong>7</strong> keeps which measure the same?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Mean</div><div><strong>B.</strong> Range</div><div><strong>C.</strong> Median</div><div><strong>D.</strong> Maximum</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">9. (6.SP.5d) Choose Best Summary</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A skewed data set has a high outlier. Which pair best summarizes center and spread?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Mean &amp; Range</div><div><strong>B.</strong> Median &amp; IQR</div><div><strong>C.</strong> Mean &amp; Max</div><div><strong>D.</strong> Mode &amp; Min</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">10. (6.G.3) Right Triangle Area</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Find the area of the right triangle with vertices <strong>(1, 2)</strong>, <strong>(1, 8)</strong>, and <strong>(5, 2)</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq units</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 2 &middot; Page 4 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: DAY 2 BACK — CALCULATOR ALLOWED (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-5">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 30, Day 2 (Part 2)</h2>
+            <p class="compact-sub">Area, Surface Area Nets, Fractional Volume &amp; Statistics &middot; Calculator Session</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Domains: 6.G, 6.SP</span>
+            <span class="calc-badge--allowed">CALCULATOR ALLOWED</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">11. (6.G.1) Trapezoid Area</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A trapezoid has parallel bases <strong>8 in.</strong> and <strong>12 in.</strong>, and height <strong>5 in.</strong> Find its area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">12. (6.G.2) Volume Formula V=Bh</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A prism has base area <strong><em>B</em> = 4 1/2 sq ft</strong> and height <strong><em>h</em> = 3 ft</strong>. Find its volume.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cu ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">13. (6.G.2) Missing Height</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A rectangular prism has volume <strong>15 cu in.</strong> and base area <strong>6 sq in.</strong> Find its height.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> in.</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">14. (6.G.4) Square Pyramid Net</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg viewBox="0 -2 76 74" style="width:68px; flex-shrink:0;">
+                  <rect x="24" y="24" width="24" height="24" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <polygon points="24,24 48,24 36,6" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <polygon points="24,48 48,48 36,66" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <polygon points="24,24 24,48 6,36" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <polygon points="48,24 48,48 66,36" fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.2"/>
+                  <line x1="36" y1="6" x2="36" y2="24" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 2"/>
+                  <text x="41" y="18" font-size="7" font-weight="800" fill="#dc2626">5</text>
+                  <text x="36" y="40" text-anchor="middle" font-size="7.5" font-weight="800">4</text>
+                </svg>
+                <div style="font-size:8.4px;">Square base side = 4 ft, triangle height = 5 ft. Find surface area.</div>
+              </div>
+              <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">15. (6.SP.4) Histogram Count</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Histogram bar heights for 0–9, 10–19, 20–29, 30–39 are <strong>3, 8, 6, 4</strong>. How many values are <strong>20 or greater</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">16. (6.SP.5c) Missing Max From Range</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A dot plot has minimum <strong>2</strong> and a <strong>range of 7</strong>. What is the maximum value?</p>
+            </div>
+            <div class="answer-row">Max = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">17. (6.SP.5c) Median of Even Set</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the median of: <strong>14, 9, 11, 18, 12, 16</strong>.</p>
+            </div>
+            <div class="answer-row">Median = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">18. (6.G.1) Composite L-Shape</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A garden is an <strong>8 ft &times; 6 ft</strong> rectangle with a <strong>3 ft &times; 2 ft</strong> corner cut out. Find the garden's area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">19. (6.G.2) Packing 1/4-Unit Cubes</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A prism is packed with <strong>96 cubes</strong>, each with edge length <strong>1/4 unit</strong> (volume 1/64 cu unit). Find the prism's volume.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cu units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">20. (6.G.3) Missing Rectangle Width</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A coordinate rectangle has perimeter <strong>24 units</strong> and a horizontal side from <strong>(&minus;2, 5)</strong> to <strong>(5, 5)</strong>. Find its width.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> units</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 2 &middot; Page 5 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: DAY 2 REFLECTION -->
+    <section class="page" id="page-6">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 30, Day 2 Reflection</h2>
+            <p class="compact-sub">Note to My Teacher &middot; Geometry &amp; Statistics</p>
+          </div>
+          <span class="std-badge">Daily Check-In</span>
+        </div>
+
+        <div class="reflect-banner">
+          <h2>Note to My Teacher — Day 2</h2>
+          <p>One day of review left! Let me know what clicked today and what we should polish on Day 3.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div class="reflect-box">
+            <div>
+              <div class="reflect-prompt">1. What I Felt Confident On Today</div>
+              <div class="reflect-sub">Which problem numbers or skills are you feeling strong on?</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+          <div class="reflect-box reflect-box--amber">
+            <div>
+              <div class="reflect-prompt" style="color:#92400e;">2. What I Need a Bit More Practice On</div>
+              <div class="reflect-sub">Which questions do you want 1 or 2 more practice reps on?</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+          <div class="reflect-box reflect-box--rose">
+            <div>
+              <div class="reflect-prompt" style="color:#991b1b;">3. What I Would Like Explained Again</div>
+              <div class="reflect-sub">List the question number(s) or topic you want reviewed together tomorrow.</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 2 Reflection &middot; Page 6 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: DAY 3 FRONT — NO CALCULATOR (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-7">
+      <div class="page-body">
+        <div class="full-header">
+          <div class="student-meta">
+            <span>Name: <span class="meta-line" style="width: 220px;"></span></span>
+            <span>Date: <span class="meta-line" style="width: 110px;"></span></span>
+            <span>Period: <span class="meta-line" style="width: 65px;"></span></span>
+          </div>
+          <div class="header-title-row">
+            <div>
+              <h1 class="page-title">Spring OST Review — Week 30, Day 3 (Part 1)</h1>
+              <p class="page-subtitle">Geometry &amp; Statistics &middot; Final Non-Calculator Session</p>
+            </div>
+            <div class="badge-stack">
+              <span class="std-badge">Domains: 6.G, 6.SP</span>
+              <span class="calc-badge--none">NO CALCULATOR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">1. (6.SP.1) Select Two Statistical</span><span class="item-tag">DOK 1 &middot; Select 2</span></div>
+              <p style="margin:0 0 2px 0;">Select the <strong>two</strong> statistical questions:</p>
+              <div class="mc-grid"><div>&#9744; A. Favorite ice cream?</div><div>&#9744; B. Year US founded?</div><div>&#9744; C. Hours slept last night?</div><div>&#9744; D. Feet in 1 mile?</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">2. (6.SP.2) Uniform Shape</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">A dot plot has 4 dots on every integer from 1 to 5. Its shape is:</p>
+              <div class="mc-grid"><div><strong>A.</strong> Skewed left</div><div><strong>B.</strong> Skewed right</div><div><strong>C.</strong> Uniform</div><div><strong>D.</strong> Bimodal</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">3. (6.SP.3) Center vs. Spread</span><span class="item-tag">DOK 1 &middot; Inline</span></div>
+              <p style="margin:0;"><strong>IQR</strong> is a measure of [ <strong>center</strong> / <strong>variation</strong> ], and <strong>median</strong> is a measure of [ <strong>center</strong> / <strong>variation</strong> ].</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">4. (6.SP.4) Best Display for Mean</span><span class="item-tag">DOK 1 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">From which plot can you always find the <strong>exact mean</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Dot plot</div><div><strong>B.</strong> Histogram</div><div><strong>C.</strong> Box plot</div><div><strong>D.</strong> All three</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">5. (6.SP.5b) Video Lesson Units</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Each lesson is <strong>15 minutes</strong>. At least how many lessons equal <strong>2 hours</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> lessons</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">6. (6.G.3) Distance From x-Axis</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">How many units is point <strong>(&minus;4, &minus;7)</strong> from the <strong><em>x</em>-axis</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">7. (6.G.4) Rectangular Prism Faces</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">How many rectangular faces are in the net of any rectangular prism?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> faces</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">8. (6.SP.2) Median Interpretation</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Name lengths: <strong>5,5,5,6,6,7,8,8,9,9</strong> (median = 6.5). What does the median tell us?</p>
+              <div class="mc-grid"><div><strong>A.</strong> Half have &lt; 7 letters</div><div><strong>B.</strong> All have 6.5 letters</div><div><strong>C.</strong> Range is 6.5</div><div><strong>D.</strong> Most have 9 letters</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">9. (6.SP.4) Box Plot Percentile</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">In a box plot of <strong>80 scores</strong>, Q3 = 88. About how many students scored <strong>88 or lower</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> students</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">10. (6.SP.5d) Mean &lt; Median</span><span class="item-tag item-tag--dok2">DOK 2 &middot; MC</span></div>
+              <p style="margin:0 0 2px 0;">Which fish-length set has a <strong>mean less than its median</strong>?</p>
+              <div class="mc-grid"><div><strong>A.</strong> 6, 9, 9, 10, 10, 13</div><div><strong>B.</strong> 6, 11, 11, 12, 12, 13</div><div><strong>C.</strong> 7, 8, 9, 10, 11</div><div><strong>D.</strong> 6, 7, 7, 8, 15</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 3 &middot; Page 7 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: DAY 3 BACK — CALCULATOR ALLOWED (10 QUESTIONS: 7 DOK 1, 3 DOK 2) -->
+    <section class="page" id="page-8">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 30, Day 3 (Part 2)</h2>
+            <p class="compact-sub">Area, Surface Area Nets, Fractional Volume &amp; Statistics &middot; Final Calculator Session</p>
+          </div>
+          <div class="badge-stack">
+            <span class="std-badge">Domains: 6.G, 6.SP</span>
+            <span class="calc-badge--allowed">CALCULATOR ALLOWED</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">11. (6.G.1) Triangle Missing Height</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A triangle has <strong>area = 36 sq cm</strong> and <strong>base = 9 cm</strong>. What is its height?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cm</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">12. (6.G.2) Fractional Edge Volume</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">Find the volume of a prism measuring <strong>3/2 m &times; 1/2 m &times; 2 m</strong>.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cu m</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">13. (6.G.2) Cube Volume</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">What is the volume of a cube with edge length <strong>1/4 inch</strong>?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> cu in.</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">14. (6.G.4) Prism Net Surface Area</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A rectangular prism net has dimensions <strong>5 ft &times; 3 ft &times; 2 ft</strong>. Find its total surface area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq ft</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">15. (6.G.4) Triangular Prism Net</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A triangular prism net has <strong>2 right triangles</strong> (legs 3 cm, 4 cm; hypotenuse 5 cm) and <strong>3 rectangles</strong> of length 10 cm. Find its surface area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq cm</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">16. (6.SP.5c) Mean of Dot Plot</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A dot plot shows values <strong>3, 3, 3, 4, 6, 6, 7, 8</strong>. What is the mean?</p>
+            </div>
+            <div class="answer-row">Mean = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">17. (6.SP.5c) Five-Number IQR</span><span class="item-tag">DOK 1 &middot; Eq</span></div>
+              <p style="margin:0;">A box plot has Min=10, Q1=14, Med=19, Q3=26, Max=35. Find the <strong>IQR</strong>.</p>
+            </div>
+            <div class="answer-row">IQR = <span class="ost-box"></span></div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">18. (6.G.3) Coordinate Parallelogram</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">A parallelogram has vertices <strong>(&minus;2, 1), (4, 1), (6, 5), (0, 5)</strong>. Find its area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq units</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">19. (6.G.4) Open-Top Box Net</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">An <strong>open-top</strong> box net has a <strong>6 in. &times; 4 in.</strong> bottom and four walls of height <strong>3 in.</strong> (no top face). Find the cardboard area.</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> sq in.</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top"><span class="prob-num">20. (6.SP.5c) Compare Range Change</span><span class="item-tag item-tag--dok2">DOK 2 &middot; Eq</span></div>
+              <p style="margin:0;">Monday temps: <strong>1, 3, 6, 6, 7, 9, 10</strong>. Tuesday temps: <strong>4, 4, 7, 7, 7, 10, 10</strong>. By how many degrees did the <strong>range</strong> decrease?</p>
+            </div>
+            <div class="answer-row"><span class="ost-box"></span> &deg;C</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 3 &middot; Page 8 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: DAY 3 REFLECTION — FINAL COURSE WRAP-UP -->
+    <section class="page" id="page-9">
+      <div class="page-body">
+        <div class="compact-header">
+          <div>
+            <h2 class="compact-title">Spring OST Review — Week 30, Day 3 Reflection</h2>
+            <p class="compact-sub">Note to My Teacher &middot; Ready for the Ohio State Test!</p>
+          </div>
+          <span class="std-badge">Final Check-In</span>
+        </div>
+
+        <div class="reflect-banner">
+          <h2>Note to My Teacher — Final OST Readiness Check-In</h2>
+          <p>Congratulations on finishing all 3 weeks of Spring OST Review (180 review questions)! Share your final thoughts before test day.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div class="reflect-box">
+            <div>
+              <div class="reflect-prompt">1. What I Feel Most Confident On Going Into the Test</div>
+              <div class="reflect-sub">Which Grade 6 math skills are your biggest strengths now?</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+          <div class="reflect-box reflect-box--amber">
+            <div>
+              <div class="reflect-prompt" style="color:#92400e;">2. One Skill I Want a Quick Warm-Up On Before Test Day</div>
+              <div class="reflect-sub">Which formula, graph, or problem type should we do one last quick review of?</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+          <div class="reflect-box reflect-box--rose">
+            <div>
+              <div class="reflect-prompt" style="color:#991b1b;">3. Anything Else I Want Explained Again</div>
+              <div class="reflect-sub">Write any final question number(s) or reminders you want from your teacher.</div>
+            </div>
+            <div><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span><span class="full-write-line"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 OST Review</span>
+        <span>Day 3 Reflection &middot; Page 9 of 9</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 10: TEACHER ANSWER KEY (DAYS 1 & 2) -->
+    <section class="page teacher-key-page" id="page-10">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key &amp; OST Historical Weighting (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 30 OST Review: Geometry &amp; Statistics (60 Items: 70% DOK 1 / 30% DOK 2)</div>
+          </div>
+          <span class="std-badge" style="background:#ffffff;">Domains: 6.G, 6.SP</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 1 — Part 1 (NO CALCULATOR, Q1–10) &amp; Part 2 (CALCULATOR ALLOWED, Q11–20)</h3>
+          <div class="key-cols">
+            <div>
+              <strong>1.</strong> C &nbsp;|&nbsp; <strong>2.</strong> B (Analyze Data) &nbsp;|&nbsp; <strong>3.</strong> B<br>
+              <strong>4.</strong> C (Range) &nbsp;|&nbsp; <strong>5.</strong> 30 students &nbsp;|&nbsp; <strong>6.</strong> (&minus;2, 1)<br>
+              <strong>7.</strong> B (Square pyramid) &nbsp;|&nbsp; <strong>8.</strong> skewed; greater than<br>
+              <strong>9.</strong> 28 students &nbsp;|&nbsp; <strong>10.</strong> 7 units
+            </div>
+            <div>
+              <strong>11.</strong> 63 sq cm &nbsp;|&nbsp; <strong>12.</strong> 34 sq ft &nbsp;|&nbsp; <strong>13.</strong> 7.5 (or 7 1/2) cu ft<br>
+              <strong>14.</strong> 24 cubes (4&times;3&times;2) &nbsp;|&nbsp; <strong>15.</strong> 88 sq cm (2(24+12+8))<br>
+              <strong>16.</strong> 87 &nbsp;|&nbsp; <strong>17.</strong> Range = 20, IQR = 10<br>
+              <strong>18.</strong> 26 units (L=7, W=6) &nbsp;|&nbsp; <strong>19.</strong> 121.5 sq in. &nbsp;|&nbsp; <strong>20.</strong> 84
+            </div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 2 — Part 1 (NO CALCULATOR, Q1–10) &amp; Part 2 (CALCULATOR ALLOWED, Q11–20)</h3>
+          <div class="key-cols">
+            <div>
+              <strong>1.</strong> B &nbsp;|&nbsp; <strong>2.</strong> 19 &nbsp;|&nbsp; <strong>3.</strong> B (Average per year)<br>
+              <strong>4.</strong> 4 TVs &nbsp;|&nbsp; <strong>5.</strong> B (5+ tickets) &nbsp;|&nbsp; <strong>6.</strong> Rectangle<br>
+              <strong>7.</strong> B (Triangular prism) &nbsp;|&nbsp; <strong>8.</strong> C (Median)<br>
+              <strong>9.</strong> B (Median &amp; IQR) &nbsp;|&nbsp; <strong>10.</strong> 12 sq units
+            </div>
+            <div>
+              <strong>11.</strong> 50 sq in. &nbsp;|&nbsp; <strong>12.</strong> 13.5 (or 13 1/2) cu ft &nbsp;|&nbsp; <strong>13.</strong> 2.5 in.<br>
+              <strong>14.</strong> 56 sq ft (16 + 4&times;10) &nbsp;|&nbsp; <strong>15.</strong> 10<br>
+              <strong>16.</strong> 9 &nbsp;|&nbsp; <strong>17.</strong> 13<br>
+              <strong>18.</strong> 42 sq ft (48 &minus; 6) &nbsp;|&nbsp; <strong>19.</strong> 1.5 (or 3/2) cu units &nbsp;|&nbsp; <strong>20.</strong> 5 units
+            </div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h3>Ohio OST Historical Weighting Alignment (Spring 2021–2026)</h3>
+          <p style="margin:0;">Proportional allocation across 60 items: <strong>6.SP.5</strong> (11 Qs), <strong>6.G.3</strong> (8 Qs), <strong>6.G.4</strong> (8 Qs), <strong>6.G.2</strong> (7 Qs), <strong>6.SP.2</strong> (6 Qs), <strong>6.G.1</strong> (5 Qs), <strong>6.SP.1</strong> (5 Qs), <strong>6.SP.3</strong> (5 Qs), <strong>6.SP.4</strong> (5 Qs). Strict Ohio variation scope: range and IQR only (zero MAD).</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 Teacher Key</span>
+        <span>Teacher Key &middot; Page 10 of 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 11: TEACHER ANSWER KEY (DAY 3) -->
+    <section class="page teacher-key-page" id="page-11">
+      <div class="page-body">
+        <div class="teacher-banner">
+          <div>
+            <div class="teacher-banner-kicker">Teacher Answer Key (Do Not Distribute)</div>
+            <div class="teacher-banner-title">Week 30 OST Review — Day 3 Key</div>
+          </div>
+          <span class="std-badge" style="background:#ffffff;">Domains: 6.G, 6.SP</span>
+        </div>
+
+        <div class="key-section">
+          <h3>Day 3 — Part 1 (NO CALCULATOR, Q1–10) &amp; Part 2 (CALCULATOR ALLOWED, Q11–20)</h3>
+          <div class="key-cols">
+            <div>
+              <strong>1.</strong> A, C<br>
+              <strong>2.</strong> C (Uniform)<br>
+              <strong>3.</strong> variation; center<br>
+              <strong>4.</strong> A (Dot plot)<br>
+              <strong>5.</strong> 8 lessons<br>
+              <strong>6.</strong> 7 units<br>
+              <strong>7.</strong> 6 faces<br>
+              <strong>8.</strong> A (Half have &lt; 7 letters)<br>
+              <strong>9.</strong> 60 students (75% of 80)<br>
+              <strong>10.</strong> B (Mean 10.83 &lt; Median 11.5)
+            </div>
+            <div>
+              <strong>11.</strong> 8 cm<br>
+              <strong>12.</strong> 3/2 (or 1.5) cu m<br>
+              <strong>13.</strong> 1/64 cu in.<br>
+              <strong>14.</strong> 62 sq ft (2(15+10+6))<br>
+              <strong>15.</strong> 132 sq cm (2(6) + 30 + 40 + 50)<br>
+              <strong>16.</strong> 5 (40 &divide; 8)<br>
+              <strong>17.</strong> 12 (26 &minus; 14)<br>
+              <strong>18.</strong> 24 sq units (Base 6 &times; Height 4)<br>
+              <strong>19.</strong> 84 sq in. (24 + 2(18) + 2(12))<br>
+              <strong>20.</strong> 3 &deg;C (Mon range 9 &minus; Tue range 6)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Grade 6 Targeted Math Instruction &middot; Week 30 Teacher Key</span>
+        <span>Teacher Key &middot; Page 11 of 11</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggleTeacherKey');
+      const keyPages = document.querySelectorAll('.teacher-key-page');
+      const allPages = document.querySelectorAll('.page');
+      const badge = document.getElementById('pageSummaryBadge');
+      function updateVisibility() {
+        const showKey = toggle.checked;
+        keyPages.forEach(p => p.classList.toggle('hidden-key', !showKey));
+        allPages.forEach(p => p.classList.remove('last-visible'));
+        const visiblePages = Array.from(allPages).filter(p => !p.classList.contains('hidden-key'));
+        if (visiblePages.length > 0) visiblePages[visiblePages.length - 1].classList.add('last-visible');
+        badge.textContent = showKey ? '9 Student Pages · 2 Teacher Key Pages' : '9 Student Pages (Teacher Key Hidden)';
+      }
+      toggle.addEventListener('change', updateVisibility);
+      updateVisibility();
+    })();
+  </script>
+</body>
+</html>
